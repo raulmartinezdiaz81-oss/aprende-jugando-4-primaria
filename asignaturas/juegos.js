@@ -3,11 +3,9 @@
    - Conecta con window.JUEGOS_EDUCATIVOS y suma puntos al perfil de 4º.
    - Gran banco de preguntas sin repetición + pruebas de mates, relojes,
      áreas, compras, billetes/monedas, pago exacto y vueltas.
-   - "Ciudad Euro · Gran Metrópolis 4º PRO": fusión completa de Roblox Tycoon
-     4º (mapa 2.5D amplio con calles, rotonda/fuente, vehículos, globo,
-     edificios escalonados en 2.5D, teclado numérico, caja de billetes/monedas,
-     cofres de racha ×3/×5, tienda de mejoras urbanas y prestigio/rebirth)
-     + vestuario comprable, avatar Roblox paseante, personas y mascotas en vivo.
+   - "Roblox Tycoon 4º · Ciudad del Euro": extraído íntegramente desde
+     "Roblox Tycoon 4º - Ciudad del Euro (1)_4.html" y adaptado a
+     window.JUEGOS_EDUCATIVOS.
    ========================================================================= */
 (function () {
   window.JUEGOS_EDUCATIVOS = window.JUEGOS_EDUCATIVOS || [];
@@ -564,1717 +562,1734 @@
     }
   ));
 
-  // 11. CIUDAD EURO TYCOON 4º PRO: Fusión completa de Roblox Tycoon 4º + Mapa Amplio 2.5D + Vestuario + Ciudad Viva
+  // 11. ROBLOX TYCOON 4º: CIUDAD DEL EURO (Extraído de Roblox Tycoon 4º - Ciudad del Euro (1)_4.html)
   window.JUEGOS_EDUCATIVOS.push({
-    id: 'ciudad_euro_tycoon',
+    id: 'roblox_tycoon_ciudad_euro',
     icon: '🏙️',
-    name: 'Ciudad Euro · Gran Metrópolis 4º PRO',
-    desc: 'Mapa 2.5D gigante con avenidas, rotonda, vehículos y globo, edificios escalonados, vestuario comprable, avatar Roblox paseante, personas y mascotas en vivo, caja de billetes/monedas, teclado numérico y prestigio.',
-    badge: '€ · PRO Viva',
+    name: 'Roblox Tycoon 4º: Ciudad del Euro',
+    desc: 'Construye Ciudad del Euro en 2.5D, gestiona billetes y monedas, sube edificios, mejora la ciudad, haz prestigio y personaliza tu avatar Roblox.',
+    badge: '€ · 4º Primaria',
     subj: 'mates',
     bg: 'bg-mates',
     mount: function (container, api) {
-      const SAVE_KEY = 'ciudad_euro_tycoon_4p_pro_v6';
+      const STORAGE_KEY = 'roblox_tycoon_ciudad_euro_4p_v1';
 
-      const AVATAR_STYLES = [
-        { id: 'cap_blue', face: '😄', hat: '🧢', hatBg: '#2563eb', badge: 'Alcalde_4º' },
-        { id: 'crown_gold', face: '😎', hat: '👑', hatBg: '#d97706', badge: 'Magnate_4º' },
-        { id: 'hardhat_orange', face: '🤩', hat: '⛑️', hatBg: '#ea580c', badge: 'Arquitecto_4º' },
-        { id: 'star_purple', face: '🧠', hat: '🎓', hatBg: '#7c3aed', badge: 'Genio_4º' }
-      ];
-
-      const SKIN_PALETTES = [
-        { id: 'classic', label: 'Clásico', bg: '#fde68a', border: '#d97706' },
-        { id: 'sky', label: 'Cielo', bg: '#bae6fd', border: '#0284c7' },
-        { id: 'mint', label: 'Esmeralda', bg: '#bbf7d0', border: '#16a34a' },
-        { id: 'lilac', label: 'Lila', bg: '#e9d5ff', border: '#9333ea' },
-        { id: 'coral', label: 'Coral', bg: '#fecaca', border: '#e11d48' },
-        { id: 'gold', label: 'Oro Real', bg: '#fef08a', border: '#ca8a04' }
-      ];
-
-      const OUTFIT_PRESETS = [
-        { id: 'tee', label: 'Camiseta', icon: '👕', aura: '#38bdf8' },
-        { id: 'coat', label: 'Abrigo', icon: '🧥', aura: '#14b8a6' },
-        { id: 'sport', label: 'Deportivo', icon: '🎽', aura: '#f97316' },
-        { id: 'gala', label: 'Gala', icon: '👔', aura: '#a855f7' }
-      ];
-
-      const WARDROBE_DEF = [
-        { id: 'hat_party', slot: 'hat', icon: '🥳', name: 'Gorro de Fiesta', desc: 'Celebra cada acierto en la plaza.', cost: 16 },
-        { id: 'hat_top', slot: 'hat', icon: '🎩', name: 'Sombrero de Copa', desc: 'Elegancia clásica por el bulevar.', cost: 24 },
-        { id: 'hat_cowboy', slot: 'hat', icon: '🤠', name: 'Sombrero Vaquero', desc: 'Aventura pura en las avenidas.', cost: 32 },
-        { id: 'hat_chef', slot: 'hat', icon: '👨‍🍳', name: 'Gorro de Chef', desc: 'Listo para las tiendas y hornos.', cost: 40 },
-        { id: 'hat_pilot', slot: 'hat', icon: '🪖', name: 'Casco de Expedición', desc: 'Explorador urbano de 4º.', cost: 52 },
-
-        { id: 'hair_curly', slot: 'hair', icon: '🦱', name: 'Rizos con Estilo', desc: 'Volumen rizado sobre la cabeza.', cost: 15 },
-        { id: 'hair_blond', slot: 'hair', icon: '👱', name: 'Melena Rubia', desc: 'Peinado luminoso para pasear.', cost: 22 },
-        { id: 'hair_red', slot: 'hair', icon: '🧑‍🦰', name: 'Pelo Pelirrojo', desc: 'Toque pelirrojo muy llamativo.', cost: 30 },
-        { id: 'hair_snow', slot: 'hair', icon: '🦳', name: 'Pelo Plateado', desc: 'Look sabio y veterano.', cost: 38 },
-        { id: 'hair_bun', slot: 'hair', icon: '💁', name: 'Moño / Flequillo Pro', desc: 'Peinado ágil para recorrer calles.', cost: 46 },
-
-        { id: 'cloth_hoodie', slot: 'cloth', icon: '🧥', name: 'Cazadora Urbana', desc: 'Abrigo cómodo para toda la ciudad.', cost: 18 },
-        { id: 'cloth_jersey', slot: 'cloth', icon: '🎽', name: 'Equipación Deportiva', desc: 'Ideal para correr hacia el estadio.', cost: 26 },
-        { id: 'cloth_tie', slot: 'cloth', icon: '👔', name: 'Traje de Alcaldía', desc: 'Etiqueta oficial en Ciudad Euro.', cost: 36 },
-        { id: 'cloth_lab', slot: 'cloth', icon: '🥼', name: 'Bata Científica', desc: 'Lista para el Eco-Lab y Mates.', cost: 45 },
-        { id: 'cloth_vest', slot: 'cloth', icon: '🦺', name: 'Chaleco de Obras', desc: 'Supervisa nuevas construcciones.', cost: 56 },
-
-        { id: 'acc_glasses', slot: 'acc', icon: '🕶️', name: 'Gafas de Sol', desc: 'Estilo fresco bajo el sol del Euro.', cost: 20 },
-        { id: 'acc_medal', slot: 'acc', icon: '🏅', name: 'Medalla de Honor', desc: 'Distinción por logros en 4º.', cost: 34 },
-        { id: 'acc_backpack', slot: 'acc', icon: '🎒', name: 'Mochila de Retos', desc: 'Siempre cargada de cuadernos y euros.', cost: 48 }
-      ];
-
-      // 13 Parcelas distribuidas en el mapa amplio 2.5D (incluyendo las 10 asignaturas + compras + reloj + torre)
-      const PLOTS_DEF = [
-        { id: 'mates', name: 'Banco de Mates', short: 'MATES', subj: 'mates', icon: '🧮', color: '#f97316', roof: '#c2410c', baseCost: 12, growth: 1.48, perHit: 2.5, x: 11, y: 15 },
-        { id: 'compras', name: 'Supermercado Euro', short: 'SUPERMERCADO', subj: 'compras', icon: '🛒', color: '#10b981', roof: '#047857', baseCost: 16, growth: 1.48, perHit: 3.0, x: 31, y: 14 },
-        { id: 'lengua', name: 'Editorial Lengua', short: 'LENGUA', subj: 'lengua', icon: '📖', color: '#f43f5e', roof: '#be123c', baseCost: 22, growth: 1.5, perHit: 3.5, x: 69, y: 14 },
-        { id: 'valencia', name: 'Palau Valencià', short: 'VALENCIÀ', subj: 'valencia', icon: '🍊', color: '#84cc16', roof: '#4d7c0f', baseCost: 28, growth: 1.5, perHit: 4.0, x: 89, y: 15 },
-        { id: 'ingles', name: 'Airport Inglés', short: 'ENGLISH', subj: 'ingles', icon: '🇬🇧', color: '#0ea5e9', roof: '#0369a1', baseCost: 36, growth: 1.52, perHit: 4.5, x: 11, y: 50 },
-        { id: 'cmedio', name: 'Bio-Domo C. Medio', short: 'C. MEDIO', subj: 'cmedio', icon: '🌍', color: '#14b8a6', roof: '#0f766e', baseCost: 46, growth: 1.54, perHit: 5.2, x: 89, y: 50 },
-        { id: 'lectura', name: 'Biblioteca Central', short: 'BIBLIOTECA', subj: 'lectura', icon: '📚', color: '#6366f1', roof: '#4338ca', baseCost: 58, growth: 1.55, perHit: 6.0, x: 11, y: 84 },
-        { id: 'musica', name: 'Auditorio Música', short: 'MÚSICA', subj: 'musica', icon: '🎵', color: '#a855f7', roof: '#7e22ce', baseCost: 72, growth: 1.56, perHit: 6.8, x: 31, y: 85 },
-        { id: 'plastica', name: 'Museo Plástica', short: 'ARTE', subj: 'plastica', icon: '🎨', color: '#ec4899', roof: '#be185d', baseCost: 90, growth: 1.58, perHit: 7.6, x: 69, y: 85 },
-        { id: 'efisica', name: 'Estadio & Valores', short: 'ESTADIO', subj: 'efisica', icon: '⚽', color: '#eab308', roof: '#a16207', baseCost: 112, growth: 1.6, perHit: 8.5, x: 89, y: 84 },
-        { id: 'parque_mascotas', name: 'Parque de Mascotas', short: 'MASCOTAS', subj: 'cmedio', icon: '🐾', color: '#22c55e', roof: '#15803d', baseCost: 135, growth: 1.62, perHit: 9.5, x: 50, y: 17 },
-        { id: 'relojeria_central', name: 'Torre del Reloj', short: 'RELOJES', subj: 'mates', icon: '⏰', color: '#3b82f6', roof: '#1d4ed8', baseCost: 152, growth: 1.63, perHit: 10.5, x: 36, y: 50 },
-        { id: 'torre_euro', name: 'Torre del Euro', short: 'TORRE EURO', subj: 'compras', icon: '🏛️', color: '#f59e0b', roof: '#b45309', baseCost: 175, growth: 1.65, perHit: 12.0, x: 50, y: 82 }
-      ];
-
-      const CITIZENS_DEF = [
-        { id: 'vecino_bici', kind: 'person', emoji: '🚴', name: 'Ciclista de la Calle Mayor', desc: 'Recorre las avenidas y suma +1,00 € por acierto.', baseCost: 14, mult: 1.45, bonusHit: 1.0 },
-        { id: 'profesora_4', kind: 'person', emoji: '👩‍🏫', name: 'Profesora de 4º', desc: 'Pasea por el barrio escolar y suma +1,50 € por acierto.', baseCost: 24, mult: 1.5, bonusHit: 1.5 },
-        { id: 'bombero_euro', kind: 'person', emoji: '🧑‍🚒', name: 'Bombero de Ciudad Euro', desc: 'Patrulla con seguridad y suma +2,20 € por acierto.', baseCost: 38, mult: 1.55, bonusHit: 2.2 },
-        { id: 'panadero_euro', kind: 'person', emoji: '🧑‍🍳', name: 'Panadero del Bulevar', desc: 'Reparte por las tiendas y suma +2,80 € por acierto.', baseCost: 54, mult: 1.58, bonusHit: 2.8 },
-        { id: 'perrito_max', kind: 'animal', emoji: '🐕', name: 'Perrito Max', desc: 'Corre feliz por las aceras y suma +1,20 € por acierto.', baseCost: 18, mult: 1.48, bonusHit: 1.2 },
-        { id: 'gatito_misi', kind: 'animal', emoji: '🐈', name: 'Gatito Misi', desc: 'Merodea junto a las tiendas y suma +1,60 € por acierto.', baseCost: 28, mult: 1.52, bonusHit: 1.6 },
-        { id: 'patito_lago', kind: 'animal', emoji: '🦆', name: 'Patito del Bulevar', desc: 'Acompaña a los paseantes y suma +2,50 € por acierto.', baseCost: 46, mult: 1.58, bonusHit: 2.5 },
-        { id: 'conejito_lulu', kind: 'animal', emoji: '🐇', name: 'Conejito Lulú', desc: 'Salta por las zonas verdes y suma +3,10 € por acierto.', baseCost: 66, mult: 1.62, bonusHit: 3.1 }
-      ];
-
-      const UPGRADES_DEF = [
-        { id: 'caja_rapida', name: 'Caja Registradora Turbo', desc: '+1,50 € extra por cada respuesta acertada.', baseCost: 20, mult: 1.65, addHit: 1.5 },
-        { id: 'racha_turbo', name: 'Tarjeta Cliente VIP (Racha)', desc: 'Aumenta el bonus extra al encadenar aciertos.', baseCost: 42, mult: 1.75, streakBonus: 0.8 },
-        { id: 'recompensa_euro', name: 'Bono de Compras y Vueltas', desc: '+3,50 € extra en pruebas de compras y vueltas.', baseCost: 60, mult: 1.8, shopBonus: 3.5 },
-        { id: 'red_metro', name: 'Red de Transporte Urbano', desc: '+35% extra al aporte de cada edificio por nivel.', baseCost: 75, mult: 1.82, metroMult: 0.35 },
-        { id: 'parque_solar', name: 'Central Solar Ecológica', desc: '+2,50 € extra fijos a cada acierto en la ciudad.', baseCost: 85, mult: 1.85, solarHit: 2.5 }
-      ];
-
-      function defaultState() {
-        const levels = {};
-        PLOTS_DEF.forEach(function (p) { levels[p.id] = 0; });
-        const citizens = {};
-        CITIZENS_DEF.forEach(function (c) { citizens[c.id] = 0; });
-        const upg = {};
-        UPGRADES_DEF.forEach(function (u) { upg[u.id] = 0; });
-        const ownedWardrobe = {};
-        WARDROBE_DEF.forEach(function (w) { ownedWardrobe[w.id] = false; });
-        return {
-          euros: 25.0,
-          totalEarned: 25.0,
-          totalSpent: 0.0,
-          streak: 0,
-          bestStreak: 0,
-          prestige: 1,
-          uniqueCount: 0,
-          avatarIdx: 0,
-          mayorName: 'Alcalde_4º',
-          skinIdx: 0,
-          outfitIdx: 0,
-          showMayorWalker: true,
-          ownedWardrobe: ownedWardrobe,
-          equippedWardrobe: { hat: null, hair: null, cloth: null, acc: null },
-          soundOn: true,
-          mapExpanded: true,
-          selectedPlotId: 'mates',
-          levels: levels,
-          citizens: citizens,
-          upgrades: upg,
-          history: ['Inicio en Ciudad Euro PRO con 25,00 €']
-        };
+      /* ===================================================================
+         1. UTILIDADES DE FORMATEO EN EUROS (CÉNTIMOS ENTEROS PARA EXACTITUD)
+         =================================================================== */
+      function formatEuros(cents) {
+        const val = Math.round(cents);
+        const sign = val < 0 ? '-' : '';
+        const abs = Math.abs(val);
+        const euros = Math.floor(abs / 100);
+        const rem = String(abs % 100).padStart(2, '0');
+        return sign + euros.toLocaleString('es-ES') + ',' + rem + ' €';
       }
 
-      let tycoon = defaultState();
-      try {
-        const raw = localStorage.getItem(SAVE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          const def = defaultState();
-          tycoon = Object.assign({}, def, parsed);
-          tycoon.levels = Object.assign({}, def.levels, parsed.levels || {});
-          tycoon.citizens = Object.assign({}, def.citizens, parsed.citizens || {});
-          tycoon.upgrades = Object.assign({}, def.upgrades, parsed.upgrades || {});
-          tycoon.ownedWardrobe = Object.assign({}, def.ownedWardrobe, parsed.ownedWardrobe || {});
-          tycoon.equippedWardrobe = Object.assign({}, def.equippedWardrobe, parsed.equippedWardrobe || {});
-          if (typeof tycoon.skinIdx !== 'number') tycoon.skinIdx = 0;
-          if (typeof tycoon.outfitIdx !== 'number') tycoon.outfitIdx = 0;
-          if (typeof tycoon.showMayorWalker !== 'boolean') tycoon.showMayorWalker = true;
-          if (!tycoon.selectedPlotId) tycoon.selectedPlotId = 'mates';
-          tycoon.history = Array.isArray(parsed.history) ? parsed.history.slice(0, 10) : def.history;
-        }
-      } catch (e) {}
+      function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
 
+      function pick(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const t = a[i];
+          a[i] = a[j];
+          a[j] = t;
+        }
+        return a;
+      }
+
+      /* ===================================================================
+         2. LAS 10 PARCELAS DE CONSTRUCCIÓN DE 4º DE PRIMARIA (CON COORDENADAS EN EL MAPA)
+         =================================================================== */
+      const BUILDINGS = [
+        { id: 'mates', name: 'Banco de Mates', subject: 'Mates', icon: '🧮', color: '#f97316', roof: '#c2410c', baseCostCents: 2000, bonusCents: 250, mapX: 115, mapY: 118 },
+        { id: 'compras', name: 'Supermercado Euro', subject: 'Compras y Euros', icon: '🛒', color: '#10b981', roof: '#047857', baseCostCents: 3500, bonusCents: 400, mapX: 255, mapY: 108 },
+        { id: 'lengua', name: 'Editorial Lengua', subject: 'Lengua', icon: '📖', color: '#f43f5e', roof: '#be123c', baseCostCents: 5500, bonusCents: 600, mapX: 405, mapY: 108 },
+        { id: 'valencia', name: 'Palau Valencià', subject: 'Valencià', icon: '🍊', color: '#84cc16', roof: '#4d7c0f', baseCostCents: 8000, bonusCents: 850, mapX: 540, mapY: 122 },
+        { id: 'ingles', name: 'Airport Inglés', subject: 'Inglés', icon: '🇬🇧', color: '#0ea5e9', roof: '#0369a1', baseCostCents: 11500, bonusCents: 1150, mapX: 105, mapY: 245 },
+        { id: 'cmedio', name: 'Bio-Domo C. Medio', subject: 'C. Medio', icon: '🌍', color: '#14b8a6', roof: '#0f766e', baseCostCents: 16000, bonusCents: 1550, mapX: 535, mapY: 245 },
+        { id: 'lectura', name: 'Biblioteca Central', subject: 'Lectura', icon: '📚', color: '#6366f1', roof: '#4338ca', baseCostCents: 22000, bonusCents: 2100, mapX: 115, mapY: 365 },
+        { id: 'musica', name: 'Auditorio Música', subject: 'Música', icon: '🎵', color: '#a855f7', roof: '#7e22ce', baseCostCents: 30000, bonusCents: 2800, mapX: 255, mapY: 372 },
+        { id: 'plastica', name: 'Museo Plástica', subject: 'Plástica', icon: '🎨', color: '#ec4899', roof: '#be185d', baseCostCents: 41000, bonusCents: 3700, mapX: 405, mapY: 372 },
+        { id: 'efisica', name: 'Estadio & Valores', subject: 'E. Física y Valores', icon: '⚽', color: '#eab308', roof: '#a16207', baseCostCents: 55000, bonusCents: 4900, mapX: 540, mapY: 365 }
+      ];
+
+      const SHOP_UPGRADES = [
+        { id: 'caja_rapida', name: 'Caja Registradora Turbo', icon: '💶', desc: 'Aumenta +30% el premio base en euros de cada prueba acertada.', baseCostCents: 4500, scale: 1.75, maxLevel: 12 },
+        { id: 'red_metro', name: 'Red de Transporte Urbano', icon: '🚌', desc: 'Aumenta +35% los ingresos que aportan tus edificios construidos.', baseCostCents: 7500, scale: 1.8, maxLevel: 12 },
+        { id: 'bonus_racha', name: 'Tarjeta Cliente VIP (Racha)', icon: '🔥', desc: 'Multiplica más rápido tus euros por cada acierto consecutivo.', baseCostCents: 11000, scale: 1.85, maxLevel: 8 },
+        { id: 'parque_solar', name: 'Central Solar Ecológica', icon: '☀️', desc: 'Añade paneles solares y +5,00 € extra fijos a cada acierto.', baseCostCents: 16000, scale: 1.9, maxLevel: 8 },
+        { id: 'robot_alcalde', name: 'Asistente Robótico (×2 €)', icon: '🤖', desc: 'Duplica (×2) TODOS los euros que ganas en cualquier prueba.', baseCostCents: 45000, scale: 2, maxLevel: 1 }
+      ];
+
+      /* ===================================================================
+         3. ESTADO PERSISTENTE DEL JUGADOR
+         =================================================================== */
+      const defaultState = {
+        playerName: 'Alcalde_4º',
+        eurosCents: 1500, // Empieza con 15,00 €
+        totalEarnedCents: 1500,
+        totalSpentCents: 0,
+        prestige: 1,
+        streak: 0,
+        bestStreak: 0,
+        uniqueSolved: 0,
+        soundOn: true,
+        selectedPlotId: 'mates',
+        cityFilter: 'both',
+        transactions: [
+          { type: 'in', label: 'Subvención inicial de Alcalde', amountCents: 1500, time: 'Inicio' }
+        ],
+        levels: {},
+        upgrades: {
+          caja_rapida: 0,
+          red_metro: 0,
+          bonus_racha: 0,
+          parque_solar: 0,
+          robot_alcalde: 0
+        },
+        avatar: {
+          skin: '#fde047',
+          hat: 'cap_blue',
+          face: 'smile',
+          shirt: '#2563eb'
+        }
+      };
+
+      let state = loadState();
       const seenSignatures = new Set();
-      let activeTab = 'city';
-      let shopSection = 'wardrobe';
-      let currentChallenge = null;
-      let challengeMode = 'choice'; // 'choice' | 'keypad_int' | 'keypad_eur' | 'cash_builder'
+      let activeQuizSubj = 'mixto';
+      let currentQuestion = null;
+      let questionLocked = false;
       let keypadBuffer = '';
       let cashBuilderCents = 0;
-      let modalType = null;
-      let walkerEntities = [];
-      let animFrameId = null;
-      let lastMapClickMsg = '';
 
-      function bindInstantTap(el, handler) {
-        if (!el) return;
-        let lastFireTs = 0;
-        const trigger = function (ev) {
-          const now = Date.now();
-          if (now - lastFireTs < 180) return;
-          lastFireTs = now;
-          if (ev && ev.cancelable) ev.preventDefault();
-          handler(ev);
-        };
-        el.addEventListener('pointerup', trigger, { passive: false });
-        el.addEventListener('click', trigger, { passive: false });
-      }
-
-      function fmtEur(val) {
-        return Number(val || 0).toFixed(2).replace('.', ',') + ' €';
-      }
-
-      function logHistory(msg) {
-        tycoon.history.unshift(msg);
-        if (tycoon.history.length > 10) tycoon.history.length = 10;
-      }
-
-      function saveTycoon() {
+      function loadState() {
         try {
-          localStorage.setItem(SAVE_KEY, JSON.stringify(tycoon));
-        } catch (e) {}
-      }
-
-      function playTone(kind) {
-        if (!tycoon.soundOn) return;
-        try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
-          const ctx = new AudioCtx();
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          if (kind === 'ok') {
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(523.25, ctx.currentTime);
-            osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.08);
-          } else if (kind === 'build') {
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(440, ctx.currentTime);
-            osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.09);
-          } else {
-            osc.type = 'sawtooth';
-            osc.frequency.setValueAtTime(220, ctx.currentTime);
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            return Object.assign({}, defaultState, p, {
+              levels: Object.assign({}, p.levels || {}),
+              upgrades: Object.assign({}, defaultState.upgrades, p.upgrades || {}),
+              avatar: Object.assign({}, defaultState.avatar, p.avatar || {}),
+              transactions: Array.isArray(p.transactions) ? p.transactions : defaultState.transactions
+            });
           }
-          gain.gain.setValueAtTime(0.06, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
-          osc.start();
-          osc.stop(ctx.currentTime + 0.21);
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {}
       }
 
-      function getEquippedSummary() {
-        const baseAv = AVATAR_STYLES[tycoon.avatarIdx % AVATAR_STYLES.length];
-        const skin = SKIN_PALETTES[(tycoon.skinIdx || 0) % SKIN_PALETTES.length];
-        const outfit = OUTFIT_PRESETS[(tycoon.outfitIdx || 0) % OUTFIT_PRESETS.length];
-
-        const hatItem = tycoon.equippedWardrobe.hat
-          ? WARDROBE_DEF.find(function (w) { return w.id === tycoon.equippedWardrobe.hat; })
-          : null;
-        const hairItem = tycoon.equippedWardrobe.hair
-          ? WARDROBE_DEF.find(function (w) { return w.id === tycoon.equippedWardrobe.hair; })
-          : null;
-        const clothItem = tycoon.equippedWardrobe.cloth
-          ? WARDROBE_DEF.find(function (w) { return w.id === tycoon.equippedWardrobe.cloth; })
-          : null;
-        const accItem = tycoon.equippedWardrobe.acc
-          ? WARDROBE_DEF.find(function (w) { return w.id === tycoon.equippedWardrobe.acc; })
-          : null;
-
-        return {
-          baseAv: baseAv,
-          skin: skin,
-          outfit: outfit,
-          hatIcon: hatItem ? hatItem.icon : baseAv.hat,
-          hatName: hatItem ? hatItem.name : 'Gorra Base',
-          hairIcon: hairItem ? hairItem.icon : '',
-          hairName: hairItem ? hairItem.name : 'Sin peinado extra',
-          clothIcon: clothItem ? clothItem.icon : outfit.icon,
-          clothName: clothItem ? clothItem.name : outfit.label,
-          accIcon: accItem ? accItem.icon : '',
-          accName: accItem ? accItem.name : 'Sin complemento',
-          walkerEmoji: hatItem ? hatItem.icon : (hairItem ? hairItem.icon : (clothItem ? clothItem.icon : baseAv.face))
-        };
+      function recordTransaction(type, label, amountCents) {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        state.transactions.unshift({
+          type: type,
+          label: label,
+          amountCents: amountCents,
+          time: hh + ':' + mm
+        });
+        if (state.transactions.length > 15) {
+          state.transactions.length = 15;
+        }
       }
 
-      function getOwnedWardrobeCount() {
-        return Object.keys(tycoon.ownedWardrobe || {}).filter(function (k) {
-          return !!tycoon.ownedWardrobe[k];
-        }).length;
+      /* ===================================================================
+         4. SONIDOS SINTETIZADOS WEB AUDIO API (SIN ARCHIVOS EXTERNOS)
+         =================================================================== */
+      let audioCtx = null;
+      function playTone(freq, type, dur, delay) {
+        if (!state.soundOn) return;
+        try {
+          if (!audioCtx) {
+            const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return;
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type || 'sine';
+          const t = audioCtx.currentTime + (delay || 0);
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.08, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(t);
+          osc.stop(t + dur);
+        } catch (e) {}
       }
 
-      function getPlotCost(plot) {
-        const lv = tycoon.levels[plot.id] || 0;
-        return Math.round(plot.baseCost * Math.pow(plot.growth, lv) * 100) / 100;
+      function sfxCash() {
+        playTone(660, 'triangle', 0.1, 0);
+        playTone(990, 'triangle', 0.18, 0.08);
       }
 
-      function getCitizenCost(cit) {
-        const count = tycoon.citizens[cit.id] || 0;
-        return Math.round(cit.baseCost * Math.pow(cit.mult, count) * 100) / 100;
+      function sfxBuild() {
+        playTone(330, 'square', 0.08, 0);
+        playTone(440, 'square', 0.08, 0.07);
+        playTone(660, 'square', 0.16, 0.14);
       }
 
-      function getUpgradeCost(upg) {
-        const lv = tycoon.upgrades[upg.id] || 0;
-        return Math.round(upg.baseCost * Math.pow(upg.mult, lv) * 100) / 100;
+      function sfxWrong() {
+        playTone(210, 'sawtooth', 0.18, 0);
+        playTone(170, 'sawtooth', 0.22, 0.12);
+      }
+
+      /* ===================================================================
+         5. CÁLCULOS ECONÓMICOS (100% EN CÉNTIMOS DE EURO)
+         =================================================================== */
+      function getUpgradeCostCents(b) {
+        const lvl = state.levels[b.id] || 0;
+        return Math.round((b.baseCostCents * Math.pow(1.48, lvl)) / 25) * 25;
+      }
+
+      function getBuildingHitBonusCents(b) {
+        const lvl = state.levels[b.id] || 0;
+        if (lvl === 0) return 0;
+        const metroMult = 1 + (state.upgrades.red_metro * 0.35);
+        return Math.round(b.bonusCents * lvl * metroMult * state.prestige);
+      }
+
+      function getTotalBuildingsBonusCents() {
+        return BUILDINGS.reduce(function (acc, b) { return acc + getBuildingHitBonusCents(b); }, 0);
+      }
+
+      function getCityTotalLevel() {
+        return BUILDINGS.reduce(function (acc, b) { return acc + (state.levels[b.id] || 0); }, 0);
       }
 
       function getBuiltCount() {
-        return PLOTS_DEF.filter(function (p) { return (tycoon.levels[p.id] || 0) > 0; }).length;
+        return BUILDINGS.filter(function (b) { return (state.levels[b.id] || 0) > 0; }).length;
       }
 
-      function getTotalBuildingLevels() {
-        return PLOTS_DEF.reduce(function (acc, p) { return acc + (tycoon.levels[p.id] || 0); }, 0);
+      function getRewardPerHitCents() {
+        const baseCents = 450 + (state.upgrades.parque_solar * 500) + getTotalBuildingsBonusCents();
+        const cajaMult = 1 + (state.upgrades.caja_rapida * 0.30);
+        const robotMult = state.upgrades.robot_alcalde > 0 ? 2 : 1;
+        const streakStep = 0.15 + (state.upgrades.bonus_racha * 0.08);
+        const streakMult = 1 + Math.min(2.5, state.streak * streakStep);
+        const raw = baseCents * cajaMult * robotMult * streakMult * state.prestige;
+        return Math.round(raw / 5) * 5;
       }
 
-      function getPeopleCount() {
-        return CITIZENS_DEF
-          .filter(function (c) { return c.kind === 'person'; })
-          .reduce(function (acc, c) { return acc + (tycoon.citizens[c.id] || 0); }, 0);
-      }
-
-      function getAnimalsCount() {
-        return CITIZENS_DEF
-          .filter(function (c) { return c.kind === 'animal'; })
-          .reduce(function (acc, c) { return acc + (tycoon.citizens[c.id] || 0); }, 0);
-      }
-
-      function getCityAdvanceInfo() {
-        const score = getTotalBuildingLevels() * 3 + getPeopleCount() * 2 + getAnimalsCount() * 2 + getOwnedWardrobeCount() * 2;
-        const stages = [
-          { min: 0, max: 6, label: 'Aldea en Obras', icon: '🚧', nextTarget: 7 },
-          { min: 7, max: 16, label: 'Pueblo del Euro', icon: '🏘️', nextTarget: 17 },
-          { min: 17, max: 32, label: 'Villa Comercial', icon: '🏙️', nextTarget: 33 },
-          { min: 33, max: 52, label: 'Ciudad Próspera', icon: '🌆', nextTarget: 53 },
-          { min: 53, max: 78, label: 'Gran Metrópolis Euro', icon: '🌃', nextTarget: 79 },
-          { min: 79, max: 9999, label: 'Capital Legendaria 4º PRO', icon: '👑', nextTarget: 120 }
-        ];
-        const st = stages.find(function (s) { return score >= s.min && score <= s.max; }) || stages[0];
-        const span = Math.max(1, st.nextTarget - st.min);
-        const pct = Math.min(100, Math.max(4, Math.round(((score - st.min) / span) * 100)));
-        return {
-          score: score,
-          label: st.label,
-          icon: st.icon,
-          pct: pct,
-          nextTarget: st.nextTarget
-        };
-      }
-
-      function getRewardPerHit(isShopChallenge) {
-        const metroMult = 1 + (tycoon.upgrades.red_metro || 0) * 0.35;
-        let base = 2.5 + (tycoon.upgrades.parque_solar || 0) * 2.5;
-        PLOTS_DEF.forEach(function (p) {
-          const lv = tycoon.levels[p.id] || 0;
-          if (lv > 0) base += p.perHit * lv * metroMult;
-        });
-        CITIZENS_DEF.forEach(function (c) {
-          const cnt = tycoon.citizens[c.id] || 0;
-          if (cnt > 0) base += c.bonusHit * cnt;
-        });
-        base += getOwnedWardrobeCount() * 0.25;
-
-        const cajaLv = tycoon.upgrades.caja_rapida || 0;
-        const rachaLv = tycoon.upgrades.racha_turbo || 0;
-        const shopLv = tycoon.upgrades.recompensa_euro || 0;
-
-        base += cajaLv * 1.5;
-        const streakExtra = tycoon.streak * (0.4 + rachaLv * 0.8);
-        const shopExtra = isShopChallenge ? (2.5 + shopLv * 3.5) : 0;
-        const total = (base + streakExtra + shopExtra) * (tycoon.prestige || 1);
-        return Math.round(total * 100) / 100;
-      }
-
-      function getPrestigeCost() {
-        return Math.round(220 * Math.pow(2.1, (tycoon.prestige || 1) - 1) * 100) / 100;
-      }
-
-      function getNextRecommendedPlot() {
-        const unbuilt = PLOTS_DEF.filter(function (p) { return (tycoon.levels[p.id] || 0) === 0; });
-        const pool = unbuilt.length ? unbuilt : PLOTS_DEF;
-        return pool.slice().sort(function (a, b) { return getPlotCost(a) - getPlotCost(b); })[0];
-      }
-
-      function getCashBreakdown(amount) {
-        let cents = Math.round(Math.max(0, amount) * 100);
-        const denoms = [
-          { label: '50 €', c: 5000 },
-          { label: '20 €', c: 2000 },
-          { label: '10 €', c: 1000 },
-          { label: '5 €', c: 500 },
-          { label: '2 €', c: 200 },
-          { label: '1 €', c: 100 },
-          { label: '0,50 €', c: 50 },
-          { label: '0,20 €', c: 20 },
-          { label: '0,10 €', c: 10 },
-          { label: '0,05 €', c: 5 }
-        ];
-        const out = [];
-        denoms.forEach(function (d) {
-          if (cents >= d.c) {
-            const count = Math.floor(cents / d.c);
-            cents -= count * d.c;
-            out.push(count + '× ' + d.label);
+      /* ===================================================================
+         6. GENERADOR INFINITO SIN REPETICIONES (10 ASIGNATURAS + CAJA EUROS)
+         =================================================================== */
+      function buildUniqueQuestion(requestedSubj) {
+        for (let attempt = 0; attempt < 35; attempt++) {
+          const subj = requestedSubj === 'mixto' ? pick(BUILDINGS).id : requestedSubj;
+          const qObj = generateForSubject(subj);
+          const sig = subj + '::' + qObj.q + '::' + String(qObj.answer);
+          if (!seenSignatures.has(sig) || attempt === 34) {
+            seenSignatures.add(sig);
+            if (seenSignatures.size > 400) {
+              const first = seenSignatures.values().next().value;
+              seenSignatures.delete(first);
+            }
+            return qObj;
           }
-        });
-        if (cents > 0) out.push(cents + ' cént.');
-        return out.length ? out : ['0,00 €'];
+        }
       }
 
-      function generateUniqueChallenge(preferredSubj, forcedInteractiveType) {
-        for (let attempt = 0; attempt < 50; attempt++) {
-          let ch = null;
+      function renderEuroTokensHTML(tokens) {
+        return tokens.map(function (t) {
+          if (t >= 500) {
+            const bg = t === 5000 ? 'bg-amber-200 border-amber-500 text-amber-950'
+              : t === 2000 ? 'bg-sky-200 border-sky-500 text-sky-950'
+              : t === 1000 ? 'bg-rose-200 border-rose-500 text-rose-950'
+              : 'bg-slate-200 border-slate-500 text-slate-900';
+            return '<span class="euro-bill ' + bg + ' px-2.5 py-1 text-xs">💵 ' + (t / 100) + ' €</span>';
+          } else {
+            const lbl = t >= 100 ? ((t / 100) + ' €') : (t + ' cent.');
+            return '<span class="euro-coin bg-amber-300 border-amber-600 text-amber-950 px-2.5 py-1 text-xs">🪙 ' + lbl + '</span>';
+          }
+        }).join('');
+      }
 
-          if (forcedInteractiveType === 'cash_builder') {
-            const eurosPart = api.randInt(2, 24);
-            const centsPart = api.pick([10, 20, 30, 50, 70, 80]);
+      function generateForSubject(subj) {
+        /* -----------------------------------------------------------------
+           1. COMPRAS Y EUROS (CAJA REGISTRADORA, BILLETES Y CAMBIO)
+           ----------------------------------------------------------------- */
+        if (subj === 'compras') {
+          const mode = randInt(1, 4);
+          const itemsCatalog = [
+            { name: 'cuaderno de cuadrícula', price: 245 },
+            { name: 'estuche escolar', price: 680 },
+            { name: 'caja de rotuladores', price: 435 },
+            { name: 'mochila deportiva', price: 1850 },
+            { name: 'balón de fútbol', price: 1290 },
+            { name: 'libro de aventuras', price: 975 },
+            { name: 'botella reutilizable', price: 540 },
+            { name: 'bocadillo y zumo', price: 360 },
+            { name: 'pack de cromos', price: 185 },
+            { name: 'juego de mesa', price: 1425 }
+          ];
+
+          if (mode === 1) {
+            const pool = [2000, 1000, 500, 200, 200, 100, 50, 50, 20, 10, 5];
+            const count = randInt(4, 6);
+            const chosen = [];
+            let sum = 0;
+            for (let i = 0; i < count; i++) {
+              const v = pick(pool);
+              chosen.push(v);
+              sum += v;
+            }
+            const ok = formatEuros(sum);
+            const opts = shuffle([
+              ok,
+              formatEuros(sum + 100),
+              formatEuros(Math.max(50, sum - 50)),
+              formatEuros(sum + 250)
+            ]);
+            return {
+              subj: 'compras',
+              inputMode: 'choice',
+              topic: 'Contar billetes y monedas (€)',
+              q: '¿Cuánto dinero hay en total en la caja registradora?',
+              euroVisualTitle: 'Cuenta los billetes y monedas:',
+              euroTokens: chosen,
+              options: opts,
+              answer: ok,
+              expl: 'Sumando todos los billetes y monedas obtenemos exactamente ' + ok + '.'
+            };
+          } else if (mode === 2) {
+            const it1 = pick(itemsCatalog);
+            let it2 = pick(itemsCatalog);
+            while (it2.name === it1.name) it2 = pick(itemsCatalog);
+            const total = it1.price + it2.price;
+            const bill = total < 1000 ? 1000 : (total < 2000 ? 2000 : 5000);
+            const change = bill - total;
+            const ok = formatEuros(change);
+            const opts = shuffle([
+              ok,
+              formatEuros(change + 100),
+              formatEuros(Math.max(10, change - 100)),
+              formatEuros(total)
+            ]);
+            return {
+              subj: 'compras',
+              inputMode: 'choice',
+              topic: 'Compras y Cambio (€)',
+              story: 'Compras un ' + it1.name + ' (' + formatEuros(it1.price) + ') y un ' + it2.name + ' (' + formatEuros(it2.price) + '). Pagas con un billete de ' + (bill / 100) + ' €.',
+              q: '¿Cuánto dinero te tienen que devolver de cambio?',
+              euroVisualTitle: 'Billete entregado en caja:',
+              euroTokens: [bill],
+              options: opts,
+              answer: ok,
+              expl: 'Total compra: ' + formatEuros(it1.price) + ' + ' + formatEuros(it2.price) + ' = ' + formatEuros(total) + '. Cambio: ' + formatEuros(bill) + ' − ' + formatEuros(total) + ' = ' + ok + '.'
+            };
+          } else if (mode === 3) {
+            const eurosPart = randInt(3, 28);
+            const centsPart = pick([10, 20, 30, 40, 50, 60, 70, 80, 90]);
             const targetCents = eurosPart * 100 + centsPart;
-            ch = {
-              sig: 'cash_build_' + targetCents + '_' + api.randInt(1, 99),
+            return {
               subj: 'compras',
-              isShop: true,
-              mode: 'cash_builder',
-              tag: '💶 Caja Registradora · Pago Exacto',
-              q: 'Pulsa los billetes y monedas para entregar exactamente ' + fmtEur(targetCents / 100) + ':',
-              targetCents: targetCents,
-              ans: fmtEur(targetCents / 100),
-              exp: 'Importe exacto a entregar en caja: ' + fmtEur(targetCents / 100) + '.'
-            };
-          } else if (forcedInteractiveType === 'keypad_int') {
-            const a = api.randInt(14, 95);
-            const b = api.randInt(3, 9);
-            const c = api.randInt(4, 25);
-            const ans = a * b - c;
-            ch = {
-              sig: 'kp_int_' + a + '_' + b + '_' + c,
-              subj: 'mates',
-              isShop: false,
-              mode: 'keypad_int',
-              tag: '⌨️ Teclado Numérico · Cálculo 4º',
-              q: 'Teclea el resultado exacto: (' + a + ' × ' + b + ') − ' + c + ' = ?',
-              numAns: ans,
-              ans: String(ans),
-              exp: a + ' × ' + b + ' = ' + (a * b) + '; luego ' + (a * b) + ' − ' + c + ' = ' + ans + '.'
-            };
-          } else if (forcedInteractiveType === 'keypad_eur') {
-            const p1 = api.randInt(2, 12) * 100 + api.pick([25, 50, 75, 40]);
-            const p2 = api.randInt(1, 8) * 100 + api.pick([15, 30, 50, 60]);
-            const sumCents = p1 + p2;
-            ch = {
-              sig: 'kp_eur_' + p1 + '_' + p2,
-              subj: 'compras',
-              isShop: true,
-              mode: 'keypad_eur',
-              tag: '⌨️ Caja con Decimales (€)',
-              q: 'Suma ' + fmtEur(p1 / 100) + ' + ' + fmtEur(p2 / 100) + ' y teclea el total (ej. 8,50):',
-              targetCents: sumCents,
-              ans: fmtEur(sumCents / 100),
-              exp: fmtEur(p1 / 100) + ' + ' + fmtEur(p2 / 100) + ' = ' + fmtEur(sumCents / 100) + '.'
+              inputMode: 'cash_builder',
+              topic: 'Pagar importe exacto en caja',
+              q: 'Pulsa los billetes y monedas necesarios para pagar exactamente ' + formatEuros(targetCents) + ':',
+              answer: targetCents,
+              expl: 'El importe exacto de la compra era ' + formatEuros(targetCents) + '.'
             };
           } else {
-            const modeRoll = api.randInt(1, 100);
-            if (preferredSubj === 'compras' || modeRoll <= 34) {
-              const items = [
-                { name: 'cuaderno de 4º', price: 3.4 },
-                { name: 'caja de rotuladores', price: 4.8 },
-                { name: 'compás geométrico', price: 5.25 },
-                { name: 'mochila escolar', price: 18.5 },
-                { name: 'balón de fútbol', price: 12.6 },
-                { name: 'libro de aventuras', price: 9.75 },
-                { name: 'flauta dulce', price: 7.3 },
-                { name: 'estuche completo', price: 6.45 },
-                { name: 'correa para mascota', price: 8.2 },
-                { name: 'sombrero de moda', price: 11.4 }
-              ];
-              const item = items[api.randInt(0, items.length - 1)];
-              const paid = item.price <= 10 ? api.pick([10, 20]) : api.pick([20, 50]);
-              const change = Math.round((paid - item.price) * 100) / 100;
-              const correctStr = fmtEur(change);
-              const pool = new Set([correctStr]);
-              while (pool.size < 4) {
-                const delta = api.pick([-2.5, -1.2, -0.5, 0.5, 1.0, 1.5, 2.25]);
-                const cand = Math.round((change + delta) * 100) / 100;
-                if (cand >= 0 && cand < paid) pool.add(fmtEur(cand));
-              }
-              const opts = api.shuffle(Array.from(pool));
-              ch = {
-                sig: 'shop_' + item.name + '_' + item.price + '_' + paid + '_' + api.randInt(1, 9),
-                subj: 'compras',
-                isShop: true,
-                mode: 'choice',
-                tag: '🛒 Compras y Vueltas (€)',
-                q: 'Compras un/a ' + item.name + ' de ' + fmtEur(item.price) + ' y pagas con ' + paid + ',00 €. ¿Cuánto te devuelven?',
-                opts: opts,
-                ans: opts.indexOf(correctStr),
-                exp: paid + ',00 € − ' + fmtEur(item.price) + ' = ' + fmtEur(change) + ' de vuelta.'
-              };
-            } else {
-              const subj = preferredSubj || PLOTS_DEF[api.randInt(0, PLOTS_DEF.length - 1)].subj;
-              if (subj === 'mates') {
-                const kind = api.randInt(1, 6);
-                if (kind === 1) {
-                  const a = api.randInt(12, 95);
-                  const b = api.randInt(4, 12);
-                  const c = api.randInt(5, 35);
-                  const ans = a * b - c;
-                  const pool = new Set([ans]);
-                  while (pool.size < 4) {
-                    const cand = ans + api.pick([-25, -12, -6, 6, 12, 24]);
-                    if (cand > 0) pool.add(cand);
-                  }
-                  const opts = api.shuffle(Array.from(pool));
-                  ch = {
-                    sig: 'm_comb_' + a + '_' + b + '_' + c,
-                    subj: 'mates',
-                    isShop: false,
-                    mode: 'choice',
-                    tag: '🧮 Cálculo Combinado · 4º',
-                    q: 'Resuelve: (' + a + ' × ' + b + ') − ' + c + ' = ?',
-                    opts: opts,
-                    ans: opts.indexOf(ans),
-                    exp: 'Primero ' + a + ' × ' + b + ' = ' + (a * b) + ', y luego − ' + c + ' = ' + ans + '.'
-                  };
-                } else if (kind === 2) {
-                  const d = api.randInt(4, 9);
-                  const qVal = api.randInt(20, 85);
-                  const rem = api.randInt(1, d - 1);
-                  const total = d * qVal + rem;
-                  const correctStr = qVal + ' (resto ' + rem + ')';
-                  const pool = new Set([correctStr]);
-                  while (pool.size < 4) {
-                    const altQ = Math.max(5, qVal + api.pick([-8, -4, 4, 7]));
-                    const altR = api.randInt(0, d - 1);
-                    pool.add(altQ + ' (resto ' + altR + ')');
-                  }
-                  const opts = api.shuffle(Array.from(pool));
-                  ch = {
-                    sig: 'm_div_' + total + '_' + d,
-                    subj: 'mates',
-                    isShop: false,
-                    mode: 'choice',
-                    tag: '➗ División con Resto · 4º',
-                    q: 'Divide ' + total + ' ÷ ' + d + ':',
-                    opts: opts,
-                    ans: opts.indexOf(correctStr),
-                    exp: total + ' = (' + d + ' × ' + qVal + ') + ' + rem + '.'
-                  };
-                } else if (kind === 3) {
-                  const n1 = api.randInt(1, 5);
-                  const n2 = api.randInt(1, 4);
-                  const den = api.pick([6, 8, 10, 12]);
-                  const sum = n1 + n2;
-                  const ansStr = sum + '/' + den;
-                  const pool = new Set([ansStr]);
-                  while (pool.size < 4) {
-                    const altNum = Math.max(1, sum + api.pick([-2, -1, 1, 2, 3]));
-                    const altDen = api.pick([den, den * 2]);
-                    pool.add(altNum + '/' + altDen);
-                  }
-                  const opts = api.shuffle(Array.from(pool));
-                  ch = {
-                    sig: 'm_frac_' + n1 + '_' + n2 + '_' + den,
-                    subj: 'mates',
-                    isShop: false,
-                    mode: 'choice',
-                    tag: '🍕 Fracciones · 4º',
-                    q: 'Suma las fracciones: ' + n1 + '/' + den + ' + ' + n2 + '/' + den,
-                    opts: opts,
-                    ans: opts.indexOf(ansStr),
-                    exp: 'Mismo denominador (' + den + '): sumamos ' + n1 + ' + ' + n2 + ' = ' + sum + '/' + den + '.'
-                  };
-                } else if (kind === 4) {
-                  const side = api.randInt(6, 24);
-                  const perim = side * 4;
-                  const pool = new Set([perim]);
-                  while (pool.size < 4) {
-                    const cand = perim + api.pick([-12, -8, -4, 4, 8, 12]);
-                    if (cand > 0) pool.add(cand);
-                  }
-                  const opts = api.shuffle(Array.from(pool));
-                  ch = {
-                    sig: 'm_perim_' + side,
-                    subj: 'mates',
-                    isShop: false,
-                    mode: 'choice',
-                    tag: '📐 Geometría · Perímetro 4º',
-                    q: '¿Cuál es el perímetro de un cuadrado de ' + side + ' cm de lado?',
-                    opts: opts,
-                    ans: opts.indexOf(perim),
-                    exp: 'El perímetro de un cuadrado es 4 × ' + side + ' cm = ' + perim + ' cm.'
-                  };
-                } else if (kind === 5) {
-                  const clocks = [
-                    { h: 3, m: 15, txt: 'Las tres y cuarto (3:15)' },
-                    { h: 6, m: 30, txt: 'Las seis y media (6:30)' },
-                    { h: 8, m: 45, txt: 'Las nueve menos cuarto (8:45)' },
-                    { h: 11, m: 10, txt: 'Las once y diez (11:10)' },
-                    { h: 4, m: 50, txt: 'Las cinco menos diez (4:50)' },
-                    { h: 7, m: 20, txt: 'Las siete y veinte (7:20)' }
-                  ];
-                  const cl = clocks[api.randInt(0, clocks.length - 1)];
-                  const pool = new Set([cl.txt]);
-                  clocks.forEach(function (other) {
-                    if (pool.size < 4 && other.txt !== cl.txt) pool.add(other.txt);
-                  });
-                  const opts = api.shuffle(Array.from(pool));
-                  ch = {
-                    sig: 'm_clock_' + cl.h + '_' + cl.m,
-                    subj: 'mates',
-                    isShop: false,
-                    mode: 'choice',
-                    tag: '⏰ Relojes y Horas · 4º',
-                    q: 'Un reloj digital marca ' + String(cl.h).padStart(2, '0') + ':' + String(cl.m).padStart(2, '0') + '. ¿Cómo se lee?',
-                    opts: opts,
-                    ans: opts.indexOf(cl.txt),
-                    exp: String(cl.h).padStart(2, '0') + ':' + String(cl.m).padStart(2, '0') + ' corresponde a "' + cl.txt + '".'
-                  };
-                } else {
-                  const w = api.randInt(4, 12);
-                  const h = api.randInt(3, 10);
-                  const area = w * h;
-                  const ansStr = area + ' cm²';
-                  const pool = new Set([ansStr]);
-                  while (pool.size < 4) {
-                    const altA = area + api.pick([-12, -8, -4, 4, 8, 10, 14]);
-                    if (altA > 0) pool.add(altA + ' cm²');
-                  }
-                  const opts = api.shuffle(Array.from(pool));
-                  ch = {
-                    sig: 'm_area_' + w + '_' + h,
-                    subj: 'mates',
-                    isShop: false,
-                    mode: 'choice',
-                    tag: '🟩 Área de Figuras · 4º',
-                    q: '¿Cuál es el área de un rectángulo de ' + w + ' cm de base por ' + h + ' cm de altura?',
-                    opts: opts,
-                    ans: opts.indexOf(ansStr),
-                    exp: 'Área = base × altura = ' + w + ' × ' + h + ' = ' + area + ' cm².'
-                  };
-                }
-              } else if (subj === 'valencia') {
-                const vBank = [
-                  { id: 'v1', q: 'Com s’escriu "el castillo" en valencià?', opts: ['el castell', 'lo castillo', 'el castill', 'la castell'], ans: 0, exp: 'En valencià és "el castell".' },
-                  { id: 'v2', q: 'Tria la forma correcta: "Ells ___ a casa prompte."', opts: ['tornen', 'tornan', 'tornen.', 'tornen!'], ans: 0, exp: 'La 3a persona del plural en present acaba en -en: tornen.' },
-                  { id: 'v3', q: 'Com es diu "la playa" en valencià?', opts: ['la platja', 'la playa', 'el platja', 'la plaça'], ans: 0, exp: '"Playa" en valencià és "la platja".' },
-                  { id: 'v4', q: 'Completa: "L’aigua del riu és ___."', opts: ['neta', 'net', 'nete', 'netes'], ans: 0, exp: 'L’aigua és femení singular: neta.' },
-                  { id: 'v5', q: 'Com es diu "los lunes" en valencià?', opts: ['els dilluns', 'los dilluns', 'els dillunsos', 'el dilluns'], ans: 0, exp: 'Els dies de la setmana invariables: els dilluns.' },
-                  { id: 'v6', q: 'Com es diu "el perro" en valencià?', opts: ['el gos', 'el perro', 'la gossa', 'el gat'], ans: 0, exp: '"Perro" en valencià és "el gos".' }
-                ];
-                const v = vBank[api.randInt(0, vBank.length - 1)];
-                ch = { sig: v.id, subj: 'valencia', isShop: false, mode: 'choice', tag: '🍊 Valencià · 4t', q: v.q, opts: v.opts, ans: v.ans, exp: v.exp };
-              } else if (subj === 'ingles') {
-                const iBank = [
-                  { id: 'i1', q: 'How do you say "panadería" in English?', opts: ['bakery', 'library', 'hospital', 'museum'], ans: 0, exp: 'Bakery = panadería.' },
-                  { id: 'i2', q: 'Choose the right verb: "We ___ football on Mondays."', opts: ['play', 'plays', 'playing', 'are play'], ans: 0, exp: 'With "we", use base verb "play".' },
-                  { id: 'i3', q: 'What time is "half past four"?', opts: ['4:30', '4:15', '3:30', '5:30'], ans: 0, exp: 'Half past four = las cuatro y media (4:30).' },
-                  { id: 'i4', q: 'Opposite of "tall" is:', opts: ['short', 'fast', 'loud', 'clean'], ans: 0, exp: 'Tall (alto) ↔ short (bajo/corto).' },
-                  { id: 'i5', q: 'How do you say "perro" in English?', opts: ['dog', 'cat', 'duck', 'bird'], ans: 0, exp: 'Dog = perro.' }
-                ];
-                const item = iBank[api.randInt(0, iBank.length - 1)];
-                ch = { sig: item.id, subj: 'ingles', isShop: false, mode: 'choice', tag: '🇬🇧 English · 4th', q: item.q, opts: item.opts, ans: item.ans, exp: item.exp };
-              } else {
-                const gBank = [
-                  { id: 'g1', subj: 'lengua', tag: '📖 Lengua · 4º', q: '¿Qué tipo de palabra es "camión"?', opts: ['Aguda con tilde', 'Llana sin tilde', 'Esdrújula', 'Aguda sin tilde'], ans: 0, exp: 'Ca-mión: aguda acabada en -n → lleva tilde.' },
-                  { id: 'g2', subj: 'lectura', tag: '📚 Lectura · 4º', q: '¿Cómo se llama quien escribe un libro?', opts: ['Autor/a', 'Personaje', 'Portada', 'Capítulo'], ans: 0, exp: 'El autor o autora es quien redacta la obra.' },
-                  { id: 'g3', subj: 'cmedio', tag: '🌿 C. Medio · 4º', q: '¿Qué órgano bombea la sangre por todo el cuerpo?', opts: ['El corazón', 'El estómago', 'El pulmón', 'El hígado'], ans: 0, exp: 'El corazón impulsa la sangre a través de los vasos sanguíneos.' },
-                  { id: 'g4', subj: 'musica', tag: '🎵 Música · 4º', q: '¿Cuántos tiempos tiene un compás de 3/4?', opts: ['3 tiempos', '2 tiempos', '4 tiempos', '6 tiempos'], ans: 0, exp: 'El numerador 3 indica 3 pulsos o tiempos por compás.' },
-                  { id: 'g5', subj: 'plastica', tag: '🎨 Plástica · 4º', q: '¿Cuáles son los tres colores primarios pigmento?', opts: ['Cian, magenta y amarillo', 'Verde, naranja y violeta', 'Blanco, gris y negro', 'Rojo, marrón y rosa'], ans: 0, exp: 'Los colores primarios básicos son amarillo, cian/azul y magenta/rojo.' },
-                  { id: 'g6', subj: 'efisica', tag: '⚽ E. Física · 4º', q: '¿Qué es importante hacer antes de un esfuerzo físico?', opts: ['Calentar', 'Dormir de golpe', 'Correr sin parar', 'No beber agua'], ans: 0, exp: 'Calentar prepara los músculos y articulaciones.' }
-                ];
-                const filtered = gBank.filter(function (x) { return x.subj === subj; });
-                const pickObj = filtered.length ? filtered[0] : gBank[api.randInt(0, gBank.length - 1)];
-                ch = { sig: pickObj.id + '_' + attempt, subj: pickObj.subj, isShop: false, mode: 'choice', tag: pickObj.tag, q: pickObj.q, opts: pickObj.opts, ans: pickObj.ans, exp: pickObj.exp };
-              }
-            }
-          }
-
-          if (ch && !seenSignatures.has(ch.sig)) {
-            seenSignatures.add(ch.sig);
-            tycoon.uniqueCount++;
-            return ch;
+            const it1 = pick(itemsCatalog);
+            const it2 = pick(itemsCatalog);
+            const total = it1.price + it2.price;
+            return {
+              subj: 'compras',
+              inputMode: 'keypad_euros',
+              topic: 'Suma de precios con decimales',
+              q: '¿Cuánto cuestan en total un ' + it1.name + ' (' + formatEuros(it1.price) + ') y un ' + it2.name + ' (' + formatEuros(it2.price) + ')?',
+              answer: total,
+              expl: formatEuros(it1.price) + ' + ' + formatEuros(it2.price) + ' = ' + formatEuros(total) + '.'
+            };
           }
         }
-        seenSignatures.clear();
-        return generateUniqueChallenge(preferredSubj, forcedInteractiveType);
-      }
 
-      function getBuildingVisual(plot, lv) {
-        if (lv <= 0) {
-          return { stage: 'SOLAR', art: '🚧', color: '#f59e0b', badgeBg: 'rgba(15,23,42,0.88)', heightPx: 0 };
+        /* -----------------------------------------------------------------
+           2. MATES 4º PRIMARIA (COMBINADAS, 3 CIFRAS, DIVISIONES, FRACCIONES)
+           ----------------------------------------------------------------- */
+        if (subj === 'mates') {
+          const m = randInt(1, 5);
+          if (m === 1) {
+            const d = randInt(2, 7);
+            const diff = randInt(2, 6);
+            const c = d + diff;
+            const b = randInt(3, 8);
+            const a = b * diff + randInt(5, 30);
+            const res = a - b * diff;
+            return {
+              subj: 'mates',
+              inputMode: 'keypad_int',
+              topic: 'Operaciones combinadas (4º)',
+              q: 'Calcula respetando el orden:  ' + a + ' − ' + b + ' × (' + c + ' − ' + d + ')',
+              answer: res,
+              expl: '1.º Paréntesis (' + c + '−' + d + '=' + diff + '). 2.º Multiplicación (' + b + '×' + diff + '=' + (b * diff) + '). 3.º Resta: ' + a + ' − ' + (b * diff) + ' = ' + res + '.'
+            };
+          } else if (m === 2) {
+            const fa = randInt(124, 895);
+            const fb = randInt(3, 9);
+            const res = fa * fb;
+            return {
+              subj: 'mates',
+              inputMode: 'keypad_int',
+              topic: 'Multiplicación de 3 cifras',
+              q: 'Calcula el producto:  ' + fa + ' × ' + fb,
+              answer: res,
+              expl: fa + ' × ' + fb + ' = ' + res + '.'
+            };
+          } else if (m === 3) {
+            const div = randInt(3, 9);
+            const coc = randInt(115, 480);
+            const dividendo = div * coc;
+            return {
+              subj: 'mates',
+              inputMode: 'keypad_int',
+              topic: 'División exacta (4º)',
+              q: 'Calcula el cociente exacto:  ' + dividendo + ' ÷ ' + div,
+              answer: coc,
+              expl: dividendo + ' ÷ ' + div + ' = ' + coc + ' (porque ' + div + ' × ' + coc + ' = ' + dividendo + ').'
+            };
+          } else if (m === 4) {
+            const cent = randInt(2, 9) * 100;
+            const n = cent + randInt(-38, 38);
+            const mult = randInt(3, 8);
+            const est = cent * mult;
+            const ok = cent + ' × ' + mult + ' = ' + est.toLocaleString('es-ES');
+            const opts = shuffle([
+              ok,
+              (cent + 100) + ' × ' + mult + ' = ' + ((cent + 100) * mult).toLocaleString('es-ES'),
+              (cent - 100) + ' × ' + mult + ' = ' + ((cent - 100) * mult).toLocaleString('es-ES'),
+              cent + ' × 10 = ' + (cent * 10).toLocaleString('es-ES')
+            ]);
+            return {
+              subj: 'mates',
+              inputMode: 'choice',
+              topic: 'Estimación de productos',
+              q: 'Estima aproximando a las centenas:  ' + n + ' × ' + mult,
+              options: opts,
+              answer: ok,
+              expl: n + ' se aproxima a ' + cent + '. Por tanto, ' + ok + '.'
+            };
+          } else {
+            const den = pick([3, 4, 5, 6]);
+            const num = randInt(1, den - 1);
+            const unit = randInt(4, 12);
+            const total = den * unit;
+            const res = num * unit;
+            return {
+              subj: 'mates',
+              inputMode: 'keypad_int',
+              topic: 'Fracción de una cantidad',
+              q: '¿Cuánto es ' + num + '/' + den + ' de ' + total + '?',
+              answer: res,
+              expl: 'Dividimos ' + total + ' ÷ ' + den + ' = ' + unit + ' y multiplicamos por ' + num + ': ' + unit + ' × ' + num + ' = ' + res + '.'
+            };
+          }
         }
-        const heightPx = Math.min(44, 14 + lv * 8);
-        if (lv === 1) {
-          return { stage: 'NV. 1', art: plot.icon, color: '#4ade80', badgeBg: 'rgba(20,83,45,0.94)', heightPx: heightPx };
-        }
-        if (lv === 2) {
-          return { stage: 'NV. 2', art: '🏢', color: '#38bdf8', badgeBg: 'rgba(12,74,110,0.94)', heightPx: heightPx };
-        }
-        return { stage: 'NV. ' + lv, art: '🏙️', color: '#facc15', badgeBg: 'rgba(113,63,18,0.96)', heightPx: heightPx };
-      }
 
-      function rebuildWalkers() {
-        const list = [];
-        const waypoints = [
-          { x: 11, y: 33 }, { x: 31, y: 33 }, { x: 50, y: 33 }, { x: 69, y: 33 }, { x: 89, y: 33 },
-          { x: 89, y: 68 }, { x: 69, y: 68 }, { x: 50, y: 68 }, { x: 31, y: 68 }, { x: 11, y: 68 },
-          { x: 24, y: 50 }, { x: 76, y: 50 }
+        /* -----------------------------------------------------------------
+           3. LENGUA CASTELLANA 4º PRIMARIA
+           ----------------------------------------------------------------- */
+        if (subj === 'lengua') {
+          const bank = [
+            { t: 'Acentuación', q: '¿Cuál de estas palabras es ESDRÚJULA y lleva siempre tilde?', ok: 'Brújula', bad: ['Camión', 'Árbol', 'Ventana'], e: 'Brújula tiene la sílaba tónica en la antepenúltima sílaba (brú-ju-la).' },
+            { t: 'Acentuación', q: '¿Por qué lleva tilde la palabra "canción"?', ok: 'Porque es aguda y termina en -n', bad: ['Porque es llana terminada en -n', 'Porque es esdrújula', 'Porque tiene diptongo'], e: 'Las palabras agudas llevan tilde cuando acaban en vocal, -n o -s.' },
+            { t: 'Prefijos y sufijos', q: '¿Qué prefijo indica lo contrario en "deshacer" o "desordenar"?', ok: 'des-', bad: ['-ar', 'hacer', 'in-'], e: 'El prefijo des- se añade delante de la raíz para formar el antónimo.' },
+            { t: 'Determinantes', q: 'En la frase "Aquellos niños juegan en el parque", ¿qué tipo de palabra es "Aquellos"?', ok: 'Determinante demostrativo', bad: ['Determinante posesivo', 'Adjetivo calificativo', 'Verbo en pasado'], e: 'Aquellos señala distancia lejana y acompaña al sustantivo niños.' },
+            { t: 'Verbos · Tiempos', q: '¿En qué tiempo verbal está "Mañana visitaremos el castillo"?', ok: 'Futuro', bad: ['Presente', 'Pretérito perfecto', 'Infinitivo'], e: 'Visitaremos expresa una acción que ocurrirá más adelante (futuro).' },
+            { t: 'Ortografía b/v', q: '¿Cuál de estas formas verbales está escrita CORRECTAMENTE?', ok: 'Estuvimos', bad: ['Estubimos', 'Estuvímos', 'Hestuvimos'], e: 'Todas las formas del verbo estar en pasado se escriben con v (estuve, estuvimos).' },
+            { t: 'Sustantivos', q: '¿Cuál es el sustantivo COLECTIVO de un conjunto de abejas?', ok: 'Enjambre', bad: ['Rebaño', 'Bandada', 'Cardumen'], e: 'Enjambre nombra en singular a un grupo de abejas.' },
+            { t: 'Gentilicios', q: '¿Cuál es el gentilicio de una persona nacida en Alicante?', ok: 'Alicantino / Alicantina', bad: ['Alicantense', 'Valenciano', 'Alacantí'], e: 'En castellano, el gentilicio de Alicante es alicantino/a.' }
+          ];
+          const item = pick(bank);
+          const opts = shuffle([item.ok].concat(item.bad));
+          return { subj: 'lengua', inputMode: 'choice', topic: item.t, q: item.q, options: opts, answer: item.ok, expl: item.e };
+        }
+
+        /* -----------------------------------------------------------------
+           4. VALENCIÀ 4t PRIMÀRIA
+           ----------------------------------------------------------------- */
+        if (subj === 'valencia') {
+          const bank = [
+            { t: 'Apòstrof', q: 'Com s’escriu correctament amb l’article davant de "escola"?', ok: 'L’escola', bad: ['La escola', 'El escola', 'Les escola'], e: 'Davant de substantiu femení singular començat per vocal s’apostrofa: l’escola.' },
+            { t: 'Contraccions', q: 'Quina contracció es forma amb "de + el" davant de consonant (ex: ___ parc)?', ok: 'Del parc', bad: ['De el parc', 'D’el parc', 'Al parc'], e: 'La preposició de + l’article el es contrau en del (del parc).' },
+            { t: 'Accentuació', q: 'Quina d’aquestes paraules porta accent obert (è / ò)?', ok: 'Cafè', bad: ['Camí', 'Màquina', 'Cançó'], e: 'Cafè porta accent greu o obert sobre la e final.' },
+            { t: 'Vocabulari 4t', q: 'Com es diu en valencià "tardor" en castellà?', ok: 'Otoño', bad: ['Primavera', 'Invierno', 'Verano'], e: 'Les quatre estacions són: primavera, estiu, tardor i hivern.' },
+            { t: 'Ortografia', q: 'Com s’escriu correctament el plural de "peix"?', ok: 'Peixos', bad: ['Peixes', 'Peixs', 'Pexos'], e: 'Els mots acabats en -ix formen el plural afegint -os: peixos.' },
+            { t: 'Verbs en present', q: 'Completa la frase: "Nosaltres ______ a l’escola cada matí."', ok: 'anem', bad: ['vaig', 'van', 'aneu'], e: 'La primera persona del plural (nosaltres) del verb anar és anem.' },
+            { t: 'Dies de la setmana', q: 'Quin dia va just després de dimecres?', ok: 'Dijous', bad: ['Dimarts', 'Divendres', 'Dissabte'], e: 'Dilluns, dimarts, dimecres, dijous, divendres, dissabte i diumenge.' }
+          ];
+          const item = pick(bank);
+          const opts = shuffle([item.ok].concat(item.bad));
+          return { subj: 'valencia', inputMode: 'choice', topic: item.t, q: item.q, options: opts, answer: item.ok, expl: item.e };
+        }
+
+        /* -----------------------------------------------------------------
+           5. INGLÉS 4º PRIMARIA
+           ----------------------------------------------------------------- */
+        if (subj === 'ingles') {
+          const bank = [
+            { t: 'Telling the time', q: 'How do you say "Son las tres y media" in English?', ok: 'It is half past three', bad: ['It is three o’clock', 'It is quarter to three', 'It is half past four'], e: '"Half past" significa "y media".' },
+            { t: 'Present Continuous', q: 'Complete: "She ___ reading a comic book now."', ok: 'is', bad: ['are', 'am', 'do'], e: 'Con he/she/it usamos "is" + verbo terminado en -ing.' },
+            { t: 'There is / There are', q: 'Complete: "___ two supermarkets in my town."', ok: 'There are', bad: ['There is', 'Is there', 'There has'], e: 'Para plural (two supermarkets) usamos "There are".' },
+            { t: 'Places in Town', q: 'Where do you go to borrow books?', ok: 'To the library', bad: ['To the bakery', 'To the hospital', 'To the cinema'], e: 'Library significa biblioteca (bookshop es librería).' },
+            { t: 'Prepositions', q: 'The cat is ___ the table (debajo de la mesa).', ok: 'under', bad: ['on', 'in', 'behind'], e: 'Under = debajo de; on = encima; in = dentro; behind = detrás.' },
+            { t: 'Numbers up to 100', q: 'What number is "seventy-eight"?', ok: '78', bad: ['68', '87', '17'], e: 'Seventy (70) + eight (8) = 78.' }
+          ];
+          const item = pick(bank);
+          const opts = shuffle([item.ok].concat(item.bad));
+          return { subj: 'ingles', inputMode: 'choice', topic: item.t, q: item.q, options: opts, answer: item.ok, expl: item.e };
+        }
+
+        /* -----------------------------------------------------------------
+           6. CONOCIMIENTO DEL MEDIO 4º PRIMARIA
+           ----------------------------------------------------------------- */
+        if (subj === 'cmedio') {
+          const bank = [
+            { t: 'Comunidad Valenciana', q: '¿Cuáles son las tres provincias de la Comunidad Valenciana?', ok: 'Castellón, Valencia y Alicante', bad: ['Alicante, Murcia y Valencia', 'Castellón, Teruel y Alicante', 'Valencia, Albacete y Castellón'], e: 'De norte a sur: Castellón, Valencia y Alicante.' },
+            { t: 'Ríos de España', q: '¿Qué río pasa por la ciudad de Valencia y desemboca en el mar Mediterráneo?', ok: 'El río Turia', bad: ['El río Ebro', 'El río Duero', 'El río Guadalquivir'], e: 'El río Turia nace en Teruel y desemboca en Valencia.' },
+            { t: 'Cuerpo Humano', q: '¿Qué aparato se encarga de llevar el oxígeno y los nutrientes por todo el cuerpo a través de la sangre?', ok: 'Aparato circulatorio', bad: ['Aparato digestivo', 'Aparato locomotor', 'Aparato excretor'], e: 'El corazón, los vasos sanguíneos y la sangre forman el aparato circulatorio.' },
+            { t: 'Ecosistemas', q: 'En una cadena alimentaria, ¿qué son las plantas que fabrican su propio alimento?', ok: 'Productores', bad: ['Consumidores primarios', 'Descomponedores', 'Depredadores'], e: 'Las plantas realizan la fotosíntesis y son los productores del ecosistema.' },
+            { t: 'Materia y Energía', q: '¿Cuál de estas fuentes de energía es RENOVABLE y limpia?', ok: 'La energía solar', bad: ['El carbón', 'El petróleo', 'El gas natural'], e: 'La luz del Sol (solar) y el viento (eólica) son energías renovables.' },
+            { t: 'La Tierra y el Universo', q: '¿Cuánto tarda la Tierra en dar una vuelta completa alrededor del Sol (traslación)?', ok: '365 días y 6 horas (1 año)', bad: ['24 horas (1 día)', '28 días', '12 horas'], e: 'El movimiento de traslación dura un año y origina las estaciones.' }
+          ];
+          const item = pick(bank);
+          const opts = shuffle([item.ok].concat(item.bad));
+          return { subj: 'cmedio', inputMode: 'choice', topic: item.t, q: item.q, options: opts, answer: item.ok, expl: item.e };
+        }
+
+        /* -----------------------------------------------------------------
+           7. COMPRENSIÓN LECTORA (MICRO-HISTORIAS DINÁMICAS INFINITAS)
+           ----------------------------------------------------------------- */
+        if (subj === 'lectura') {
+          const names = ['Lucía', 'Mateo', 'Valeria', 'Hugo', 'Martina', 'Daniel'];
+          const places = ['el parque de El Palmeral', 'la biblioteca municipal', 'el museo arqueológico', 'el mercado central'];
+          const objects = ['una brújula antigua', 'un plano del tesoro', 'un cuaderno de bocetos', 'una llave dorada'];
+          const times = ['a las diez de la mañana', 'después de merendar', 'el sábado por la tarde', 'antes de comer'];
+          const n = pick(names);
+          const p = pick(places);
+          const o = pick(objects);
+          const tm = pick(times);
+
+          const story = n + ' fue ' + tm + ' a ' + p + ' acompañando a su abuelo. Mientras caminaban junto a la fuente principal, descubrieron ' + o + ' encima de un banco de piedra y decidieron llevarlo a la oficina de objetos perdidos.';
+          const qType = randInt(1, 3);
+          if (qType === 1) {
+            const opts = shuffle([o, 'una mochila azul', 'un reloj de arena', 'una moneda romana']);
+            return { subj: 'lectura', inputMode: 'choice', topic: 'Comprensión Lectora', story: story, q: '¿Qué objeto encontraron ' + n + ' y su abuelo?', options: opts, answer: o, expl: 'En el texto se indica claramente que descubrieron ' + o + '.' };
+          } else if (qType === 2) {
+            const opts = shuffle([p, 'la estación de tren', 'el puerto deportivo', 'el polideportivo']);
+            return { subj: 'lectura', inputMode: 'choice', topic: 'Comprensión Lectora', story: story, q: '¿Dónde ocurrió la historia?', options: opts, answer: p, expl: 'El relato sucede en ' + p + '.' };
+          } else {
+            const opts = shuffle(['A la oficina de objetos perdidos', 'A su colegio', 'A una tienda de regalos', 'Se lo quedaron en casa']);
+            return { subj: 'lectura', inputMode: 'choice', topic: 'Comprensión Lectora', story: story, q: '¿Qué decidieron hacer con lo que encontraron?', options: opts, answer: 'A la oficina de objetos perdidos', expl: 'Actuaron con civismo llevándolo a objetos perdidos.' };
+          }
+        }
+
+        /* -----------------------------------------------------------------
+           8. MÚSICA 4º PRIMARIA
+           ----------------------------------------------------------------- */
+        if (subj === 'musica') {
+          const bank = [
+            { t: 'Figuras rítmicas', q: '¿Cuántos tiempos dura una BLANCA en un compás de 4/4?', ok: '2 tiempos', bad: ['1 tiempo', '4 tiempos', 'Medio tiempo'], e: 'La redonda dura 4, la blanca 2, la negra 1 y la corchea medio tiempo.' },
+            { t: 'Familias de instrumentos', q: '¿A qué familia pertenece la trompeta?', ok: 'Viento metal', bad: ['Viento madera', 'Cuerda frotada', 'Percusión'], e: 'La trompeta, el trombón y la tuba son de viento metal.' },
+            { t: 'Lectura musical', q: '¿Cuántas líneas y cuántos espacios tiene un pentagrama?', ok: '5 líneas y 4 espacios', bad: ['4 líneas y 5 espacios', '6 líneas y 5 espacios', '5 líneas y 5 espacios'], e: 'Penta significa cinco: 5 líneas horizontales y 4 espacios.' },
+            { t: 'Cualidades del sonido', q: '¿Qué cualidad del sonido nos permite distinguir si una nota es aguda o grave?', ok: 'La altura', bad: ['La intensidad', 'La duración', 'El timbre'], e: 'La altura diferencia sonidos agudos y graves; la intensidad, fuertes y suaves.' }
+          ];
+          const item = pick(bank);
+          const opts = shuffle([item.ok].concat(item.bad));
+          return { subj: 'musica', inputMode: 'choice', topic: item.t, q: item.q, options: opts, answer: item.ok, expl: item.e };
+        }
+
+        /* -----------------------------------------------------------------
+           9. PLÁSTICA 4º PRIMARIA
+           ----------------------------------------------------------------- */
+        if (subj === 'plastica') {
+          const bank = [
+            { t: 'Teoría del color', q: '¿Qué color secundario obtenemos al mezclar azul cian y amarillo?', ok: 'Verde', bad: ['Naranja', 'Violeta', 'Marrón'], e: 'Azul + amarillo = verde; rojo + amarillo = naranja; azul + rojo = violeta.' },
+            { t: 'Colores cálidos y fríos', q: '¿Cuál de estos grupos está formado solo por colores CÁLIDOS?', ok: 'Rojo, naranja y amarillo', bad: ['Azul, verde y violeta', 'Azul, amarillo y negro', 'Verde, gris y blanco'], e: 'Los colores cálidos recuerdan al fuego y al sol: rojo, naranja y amarillo.' },
+            { t: 'Geometría en el arte', q: 'Cuando dividimos un dibujo por la mitad y ambos lados son iguales como en un espejo, hay...', ok: 'Simetría', bad: ['Perspectiva', 'Textura', 'Contraste'], e: 'El eje de simetría divide la figura en dos mitades idénticas.' },
+            { t: 'Volumen 3D', q: '¿Qué cuerpo geométrico tiene 6 caras cuadradas iguales como un dado de Roblox?', ok: 'El cubo', bad: ['La esfera', 'El cilindro', 'El cono'], e: 'El cubo (hexaedro) tiene 6 caras cuadradas, 12 aristas y 8 vértices.' }
+          ];
+          const item = pick(bank);
+          const opts = shuffle([item.ok].concat(item.bad));
+          return { subj: 'plastica', inputMode: 'choice', topic: item.t, q: item.q, options: opts, answer: item.ok, expl: item.e };
+        }
+
+        /* -----------------------------------------------------------------
+           10. EDUCACIÓN FÍSICA Y VALORES CÍVICOS 4º PRIMARIA
+           ----------------------------------------------------------------- */
+        const bankEF = [
+          { t: 'Educación Física', q: '¿Por qué es importante hacer calentamiento antes de practicar deporte?', ok: 'Para preparar músculos y articulaciones y evitar lesiones', bad: ['Para cansarnos antes del partido', 'Para no tener que beber agua', 'Solo sirve en invierno'], e: 'El calentamiento activa el corazón y prepara el cuerpo de forma segura.' },
+          { t: 'Hábitos Saludables', q: '¿Qué bebida es la mejor para hidratarse durante y después del ejercicio?', ok: 'Agua', bad: ['Refrescos azucarados', 'Bebidas energéticas', 'Zumos industriales'], e: 'El agua hidrata sin azúcares añadidos.' },
+          { t: 'Seguridad Vial', q: 'Si vas en bicicleta o patinete por la ciudad, ¿qué elemento es obligatorio para proteger la cabeza?', ok: 'El casco homologado', bad: ['Unas gafas de sol', 'Una gorra de tela', 'Unos auriculares'], e: 'El casco protege la cabeza ante cualquier caída.' },
+          { t: 'Valores y Convivencia', q: 'En un juego de equipo, si un compañero falla un pase, ¿cuál es la actitud deportiva?', ok: 'Animarle y seguir jugando juntos', bad: ['Echarle la culpa', 'Dejar de pasarle el balón', 'Enfadarse y abandonar'], e: 'El compañerismo y el juego limpio son la base del deporte.' }
         ];
-        let idxCounter = 0;
-
-        if (tycoon.showMayorWalker) {
-          const eq = getEquippedSummary();
-          list.push({
-            id: 'mayor_avatar_0',
-            emoji: eq.walkerEmoji,
-            kind: 'mayor',
-            label: tycoon.mayorName,
-            x: 50,
-            y: 33,
-            tx: 89,
-            ty: 33,
-            speed: 0.16,
-            wpIndex: 4,
-            waypoints: waypoints
-          });
-          idxCounter++;
-        }
-
-        CITIZENS_DEF.forEach(function (cit) {
-          const cnt = Math.min(4, tycoon.citizens[cit.id] || 0);
-          for (let i = 0; i < cnt; i++) {
-            const wpStart = waypoints[(idxCounter * 2) % waypoints.length];
-            const wpTarget = waypoints[(idxCounter * 2 + 3) % waypoints.length];
-            list.push({
-              id: cit.id + '_' + i,
-              emoji: cit.emoji,
-              kind: cit.kind,
-              label: cit.name,
-              x: wpStart.x,
-              y: wpStart.y,
-              tx: wpTarget.x,
-              ty: wpTarget.y,
-              speed: cit.kind === 'animal' ? (0.14 + (idxCounter % 3) * 0.03) : (0.1 + (idxCounter % 3) * 0.025),
-              wpIndex: (idxCounter * 2 + 3) % waypoints.length,
-              waypoints: waypoints
-            });
-            idxCounter++;
-          }
-        });
-        walkerEntities = list;
+        const item = pick(bankEF);
+        const opts = shuffle([item.ok].concat(item.bad));
+        return { subj: 'efisica', inputMode: 'choice', topic: item.t, q: item.q, options: opts, answer: item.ok, expl: item.e };
       }
 
-      function startWalkerLoop() {
-        if (animFrameId) cancelAnimationFrame(animFrameId);
-        let lastTs = performance.now();
+      /* ===================================================================
+         7. RENDERIZADO DEL MAPA VISUAL 2.5D DE LA CIUDAD (EVOLUCIONA EN VIVO)
+         =================================================================== */
+      function getCityRankName(totalLvl) {
+        if (totalLvl === 0) return 'Solar Inicial';
+        if (totalLvl < 5) return 'Barrio en Obras';
+        if (totalLvl < 12) return 'Pueblo Próspero';
+        if (totalLvl < 22) return 'Ciudad Moderna';
+        if (totalLvl < 35) return 'Metrópoli del Euro';
+        return 'Mega-Capital Voxel';
+      }
 
-        function tick(now) {
-          const dt = Math.min(0.05, (now - lastTs) / 1000);
-          lastTs = now;
+      function renderBuildingOnMapSVG(b, lvl, isSelected) {
+        const x = b.mapX;
+        const y = b.mapY;
+        const ring = isSelected
+          ? '<ellipse cx="' + x + '" cy="' + (y + 12) + '" rx="42" ry="18" fill="none" stroke="#facc15" stroke-width="3.5" stroke-dasharray="6 3"/>'
+          : '';
 
-          const mapLayer = container.querySelector('#tyc-walkers-layer');
-          if (mapLayer && tycoon.mapExpanded && activeTab === 'city' && walkerEntities.length > 0) {
-            const nodes = mapLayer.querySelectorAll('[data-walker]');
-            walkerEntities.forEach(function (w, idx) {
-              const dx = w.tx - w.x;
-              const dy = w.ty - w.y;
-              const dist = Math.hypot(dx, dy);
-              if (dist < 1.2) {
-                w.wpIndex = (w.wpIndex + 1) % w.waypoints.length;
-                w.tx = w.waypoints[w.wpIndex].x;
-                w.ty = w.waypoints[w.wpIndex].y;
-              } else {
-                const stepDist = w.speed * 60 * dt;
-                w.x += (dx / dist) * stepDist;
-                w.y += (dy / dist) * stepDist;
-              }
-              const el = nodes[idx];
-              if (el) {
-                const bob = Math.abs(Math.sin(now * 0.01 + idx)) * 3;
-                el.style.left = w.x.toFixed(1) + '%';
-                el.style.top = (w.y - bob * 0.35).toFixed(1) + '%';
-                el.style.transform = 'translate(-50%,-50%) scaleX(' + (dx < -0.2 ? '-1' : '1') + ')';
-              }
-            });
-          }
-          animFrameId = requestAnimationFrame(tick);
+        if (lvl === 0) {
+          return [
+            '<g class="map-plot-node cursor-pointer" data-map-plot="' + b.id + '">',
+              ring,
+              '<ellipse cx="' + x + '" cy="' + (y + 10) + '" rx="34" ry="14" fill="#d97706" stroke="#92400e" stroke-width="2"/>',
+              '<rect x="' + (x - 24) + '" y="' + (y - 4) + '" width="48" height="10" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="1.5"/>',
+              '<path d="M' + (x - 16) + ' ' + (y - 4) + ' l6 10 M' + (x - 4) + ' ' + (y - 4) + ' l6 10 M' + (x + 8) + ' ' + (y - 4) + ' l6 10" stroke="#0f172a" stroke-width="2.5"/>',
+              '<rect x="' + (x - 26) + '" y="' + (y + 15) + '" width="52" height="15" rx="5" fill="#0f172a" opacity="0.88"/>',
+              '<text x="' + x + '" y="' + (y + 25) + '" text-anchor="middle" fill="#fde047" font-size="8.5" font-weight="900">' + b.icon + ' ' + formatEuros(getUpgradeCostCents(b)) + '</text>',
+            '</g>'
+          ].join('');
         }
 
-        animFrameId = requestAnimationFrame(tick);
+        const h = Math.min(82, 24 + lvl * 13);
+        const w = lvl >= 3 ? 46 : 40;
+        const topY = y + 8 - h;
+        const goldTrim = lvl >= 4 ? '<rect x="' + (x - w / 2 - 2) + '" y="' + (topY - 4) + '" width="' + (w + 4) + '" height="5" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="1.2"/>' : '';
+        const antenna = lvl >= 3 ? '<line x1="' + x + '" y1="' + (topY - 6) + '" x2="' + x + '" y2="' + (topY - 20) + '" stroke="#0f172a" stroke-width="2.5"/><circle cx="' + x + '" cy="' + (topY - 21) + '" r="3.5" fill="#ef4444"/>' : '';
+
+        let windows = '';
+        const rows = Math.min(4, lvl);
+        for (let r = 0; r < rows; r++) {
+          const wy = topY + 12 + r * 14;
+          windows += [
+            '<rect x="' + (x - w / 2 + 6) + '" y="' + wy + '" width="9" height="8" rx="1.5" fill="#fef08a" stroke="#0f172a" stroke-width="1"/>',
+            '<rect x="' + (x + w / 2 - 15) + '" y="' + wy + '" width="9" height="8" rx="1.5" fill="#fef08a" stroke="#0f172a" stroke-width="1"/>'
+          ].join('');
+        }
+
+        return [
+          '<g class="map-plot-node cursor-pointer" data-map-plot="' + b.id + '">',
+            ring,
+            '<ellipse cx="' + x + '" cy="' + (y + 12) + '" rx="36" ry="14" fill="rgba(15,23,42,0.28)"/>',
+            antenna,
+            '<rect x="' + (x - w / 2) + '" y="' + topY + '" width="' + w + '" height="' + h + '" rx="4" fill="' + b.color + '" stroke="#0f172a" stroke-width="2"/>',
+            '<polygon points="' + (x + w / 2) + ',' + topY + ' ' + (x + w / 2 + 10) + ',' + (topY - 6) + ' ' + (x + w / 2 + 10) + ',' + (y + 2) + ' ' + (x + w / 2) + ',' + (y + 8) + '" fill="' + b.roof + '" stroke="#0f172a" stroke-width="1.8"/>',
+            '<polygon points="' + (x - w / 2) + ',' + topY + ' ' + (x - w / 2 + 10) + ',' + (topY - 6) + ' ' + (x + w / 2 + 10) + ',' + (topY - 6) + ' ' + (x + w / 2) + ',' + topY + '" fill="#ffffff" fill-opacity="0.35" stroke="#0f172a" stroke-width="1.8"/>',
+            goldTrim,
+            windows,
+            '<rect x="' + (x - 6) + '" y="' + (y - 4) + '" width="12" height="12" rx="2" fill="#1e293b"/>',
+            '<rect x="' + (x - 24) + '" y="' + (y + 14) + '" width="48" height="15" rx="5" fill="#0f172a"/>',
+            '<text x="' + x + '" y="' + (y + 24.5) + '" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="900">' + b.icon + ' Nv.' + lvl + '</text>',
+          '</g>'
+        ].join('');
+      }
+
+      /* ===================================================================
+         8. RENDERIZADO DE AVATAR ROBLOX Y TARJETAS DE PARCELAS
+         =================================================================== */
+      function renderRobloxAvatarSVG(svgEl, fullBody) {
+        if (!svgEl) return;
+        const skin = state.avatar.skin;
+        const hat = state.avatar.hat;
+        const face = state.avatar.face;
+        const shirt = state.avatar.shirt;
+
+        let hatSvg = '';
+        if (hat === 'cap_blue') {
+          hatSvg = '<rect x="20" y="4" width="40" height="12" rx="4" fill="#2563eb" stroke="#0f172a" stroke-width="2.5"/><rect x="20" y="12" width="50" height="5" rx="2" fill="#1d4ed8" stroke="#0f172a" stroke-width="2"/>';
+        } else if (hat === 'crown') {
+          hatSvg = '<polygon points="22,15 22,4 31,10 40,2 49,10 58,4 58,15" fill="#facc15" stroke="#0f172a" stroke-width="2.2"/>';
+        } else if (hat === 'headphones') {
+          hatSvg = '<path d="M18 28 V16 A22 22 0 0 1 62 16 V28" fill="none" stroke="#ef4444" stroke-width="5"/><rect x="13" y="20" width="7" height="14" rx="3" fill="#0f172a"/><rect x="60" y="20" width="7" height="14" rx="3" fill="#0f172a"/>';
+        } else if (hat === 'viking') {
+          hatSvg = '<path d="M20 16 A20 14 0 0 1 60 16 Z" fill="#94a3b8" stroke="#0f172a" stroke-width="2.5"/><polygon points="20,14 10,6 16,18" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/><polygon points="60,14 70,6 64,18" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>';
+        }
+
+        let faceSvg = '';
+        if (face === 'cool') {
+          faceSvg = '<rect x="24" y="22" width="13" height="7" rx="1.5" fill="#0f172a"/><rect x="43" y="22" width="13" height="7" rx="1.5" fill="#0f172a"/><line x1="37" y1="24" x2="43" y2="24" stroke="#0f172a" stroke-width="2.5"/><path d="M31 36 Q40 41 49 36" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>';
+        } else if (face === 'hero') {
+          faceSvg = '<circle cx="31" cy="25" r="3" fill="#0f172a"/><circle cx="49" cy="25" r="3" fill="#0f172a"/><path d="M29 34 Q40 44 51 34 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>';
+        } else if (face === 'wink') {
+          faceSvg = '<circle cx="31" cy="25" r="3" fill="#0f172a"/><path d="M45 25 L53 25" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/><path d="M31 35 Q40 41 49 35" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>';
+        } else {
+          faceSvg = '<circle cx="31" cy="25" r="3" fill="#0f172a"/><circle cx="49" cy="25" r="3" fill="#0f172a"/><path d="M31 35 Q40 41 49 35" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>';
+        }
+
+        const bodySvg = fullBody ? [
+          '<rect x="22" y="48" width="36" height="22" rx="4" fill="' + shirt + '" stroke="#0f172a" stroke-width="2.5"/>',
+          '<rect x="11" y="49" width="9" height="19" rx="3" fill="' + skin + '" stroke="#0f172a" stroke-width="2.2"/>',
+          '<rect x="60" y="49" width="9" height="19" rx="3" fill="' + skin + '" stroke="#0f172a" stroke-width="2.2"/>',
+          '<rect x="24" y="70" width="14" height="14" rx="2" fill="#1e293b" stroke="#0f172a" stroke-width="2.2"/>',
+          '<rect x="42" y="70" width="14" height="14" rx="2" fill="#1e293b" stroke="#0f172a" stroke-width="2.2"/>'
+        ].join('') : '';
+
+        svgEl.innerHTML = [
+          bodySvg,
+          '<rect x="20" y="14" width="40" height="32" rx="7" fill="' + skin + '" stroke="#0f172a" stroke-width="2.8"/>',
+          faceSvg,
+          hatSvg
+        ].join('');
+      }
+
+      function decomposeCentsIntoEuroTokens(cents) {
+        let rem = Math.max(0, Math.round(cents));
+        const denoms = [5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5];
+        const tokens = [];
+        for (let i = 0; i < denoms.length; i++) {
+          const d = denoms[i];
+          while (rem >= d && tokens.length < 18) {
+            tokens.push(d);
+            rem -= d;
+          }
+        }
+        return tokens;
       }
 
       container.innerHTML = [
         '<style>',
-          '.tyc4-shell,.tyc4-shell button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;}',
-          '.tyc4-shell{background:linear-gradient(180deg,#0f172a 0%,#1e293b 100%);color:#f8fafc;border:2px solid #334155;border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box;width:100%;max-width:100%;overflow:hidden;}',
-          '.tyc4-mayor{background:rgba(15,23,42,0.85);border:1.5px solid #475569;border-radius:16px;padding:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}',
-          '.tyc4-mayor-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1;}',
-          '.tyc4-avatar-box{position:relative;width:58px;height:62px;border-radius:14px;background:#fef08a;border:2.5px solid #0f172a;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 0 #0f172a;}',
-          '.tyc4-hat-pill{position:absolute;top:-9px;right:-7px;font-size:0.95rem;border-radius:99px;padding:1px 4px;border:1.5px solid #0f172a;}',
-          '.tyc4-acc-pill{position:absolute;bottom:-7px;right:-6px;font-size:0.8rem;background:#0f172a;color:#fff;border-radius:99px;padding:1px 4px;border:1.5px solid #fde047;}',
-          '.tyc4-advance-box{background:rgba(15,23,42,0.88);border:1.5px solid #38bdf8;border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;}',
-          '.tyc4-progress-track{width:100%;height:12px;border-radius:99px;background:#090d16;border:1px solid #334155;overflow:hidden;}',
-          '.tyc4-progress-fill{height:100%;background:linear-gradient(90deg,#22c55e 0%,#38bdf8 60%,#facc15 100%);border-radius:99px;transition:width 0.35s ease;}',
-          '.tyc4-hud-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}',
-          '.tyc4-hud-card{border-radius:14px;padding:9px 8px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;transition:transform 0.1s ease;}',
-          '.tyc4-hud-card:active{transform:scale(0.98);}',
-          '.tyc4-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#090d16;padding:6px;border-radius:14px;border:1px solid #334155;}',
-          '.tyc4-tab{border:none;border-radius:10px;padding:8px 6px;font-weight:900;font-size:0.78rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#1e293b;color:#cbd5e1;}',
-          '.tyc4-tab.is-active{background:#16a34a;color:#ffffff;box-shadow:0 2px 0 #14532d;}',
-          '.tyc4-map-btn{width:100%;padding:11px 14px;border-radius:14px;border:2px solid #4ade80;background:linear-gradient(90deg,#15803d 0%,#0f766e 100%);color:#ffffff;font-weight:900;font-size:0.9rem;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 4px 12px rgba(21,128,61,0.35);}',
-          '@keyframes tycDriveRoad{0%{left:-14%;}100%{left:108%;}}',
-          '@keyframes tycFloatBalloon{0%,100%{transform:translate(-50%,0px);}50%{transform:translate(-50%,-7px);}}',
-          '.tyc4-map-frame{position:relative;width:100%;height:420px;border-radius:20px;border:3px solid #0f172a;background:linear-gradient(180deg,#7dd3fc 0%,#bae6fd 14%,#4ade80 14%,#22c55e 60%,#15803d 100%);overflow:hidden;box-shadow:inset 0 0 28px rgba(0,0,0,0.22);}',
-          '.tyc4-sky-strip{position:absolute;left:0;right:0;top:0;height:14%;background:linear-gradient(180deg,#38bdf8 0%,#bae6fd 100%);border-bottom:2px solid #15803d;z-index:1;}',
-          '.tyc4-balloon{position:absolute;top:2%;left:78%;z-index:2;font-size:1.25rem;animation:tycFloatBalloon 3.4s ease-in-out infinite;pointer-events:none;}',
-          '.tyc4-road-h1{position:absolute;left:0;right:0;top:33%;height:18px;background:#334155;border-top:2px solid #94a3b8;border-bottom:2px solid #94a3b8;z-index:1;}',
-          '.tyc4-road-h2{position:absolute;left:0;right:0;top:68%;height:18px;background:#334155;border-top:2px solid #94a3b8;border-bottom:2px solid #94a3b8;z-index:1;}',
-          '.tyc4-road-v1{position:absolute;top:14%;bottom:0;left:22%;width:18px;background:#334155;border-left:2px solid #94a3b8;border-right:2px solid #94a3b8;z-index:1;}',
-          '.tyc4-road-v2{position:absolute;top:14%;bottom:0;left:78%;width:18px;background:#334155;border-left:2px solid #94a3b8;border-right:2px solid #94a3b8;z-index:1;}',
-          '.tyc4-car{position:absolute;top:33.5%;z-index:3;font-size:1.05rem;animation:tycDriveRoad 12s linear infinite;pointer-events:none;}',
-          '.tyc4-car2{position:absolute;top:68.5%;z-index:3;font-size:1.05rem;animation:tycDriveRoad 16s linear infinite reverse;pointer-events:none;}',
-          '.tyc4-roundabout{position:absolute;left:50%;top:50.5%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:99px;background:#38bdf8;border:3px dashed #fde047;box-shadow:0 0 0 4px #475569;display:flex;align-items:center;justify-content:center;font-size:1.15rem;z-index:2;}',
-          '.tyc4-plot-pin{position:absolute;transform:translate(-50%,-50%);z-index:4;border:2px solid #fde047;border-radius:12px;padding:3px 5px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:62px;max-width:90px;box-shadow:0 5px 12px rgba(0,0,0,0.38);transition:transform 0.12s ease;}',
-          '.tyc4-plot-pin:hover{transform:translate(-50%,-55%) scale(1.06);}',
-          '.tyc4-plot-tower{width:76%;border-radius:6px 6px 2px 2px;border:1.5px solid rgba(15,23,42,0.7);display:flex;align-items:center;justify-content:center;font-size:1.1rem;line-height:1;box-shadow:3px -3px 0 rgba(15,23,42,0.32);}',
-          '.tyc4-walker{position:absolute;z-index:6;font-size:1.25rem;line-height:1;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.45));}',
-          '.tyc4-walker.is-mayor{font-size:1.48rem;z-index:7;filter:drop-shadow(0 0 7px rgba(250,204,21,0.98));}',
-          '.tyc4-plots-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:10px;}',
-          '.tyc4-subnav{display:flex;gap:6px;flex-wrap:wrap;}',
-          '.tyc4-subbtn{padding:7px 11px;border-radius:10px;border:1.5px solid #475569;background:#1e293b;color:#e2e8f0;font-weight:900;font-size:0.74rem;cursor:pointer;}',
-          '.tyc4-subbtn.is-active{background:#0284c7;border-color:#7dd3fc;color:#fff;}',
-          '@media (max-width:540px){',
-            '.tyc4-hud-card{flex-direction:column;align-items:flex-start;gap:3px;padding:8px 6px;}',
-            '.tyc4-hud-val{font-size:0.86rem !important;}',
-            '.tyc4-map-frame{height:430px;}',
-            '.tyc4-plot-pin{min-width:56px;max-width:78px;padding:2px 4px;}',
-            '.tyc4-tab{font-size:0.7rem;padding:7px 3px;}',
-          '}',
-          '@media (orientation:landscape) and (max-height:540px){',
-            '.tyc4-map-frame{height:280px;}',
-          '}',
+          '.tycoon-root,.tycoon-root *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;touch-action:manipulation;}',
+          '.tycoon-root{font-family:"Fredoka","Inter",system-ui,sans-serif;background:linear-gradient(180deg,#0ea5e9 0%,#38bdf8 35%,#e0f2fe 100%);color:#0f172a;border-radius:24px;border:3px solid #0f172a;padding:8px 10px 14px;position:relative;overflow-x:hidden;}',
+          '.tycoon-root .roblox-studs{background-image:radial-gradient(rgba(255,255,255,0.24) 22%,transparent 24%),radial-gradient(rgba(0,0,0,0.14) 22%,transparent 24%);background-size:20px 20px;background-position:0 0,2px 2px;}',
+          '.tycoon-root .roblox-btn{transition:transform 0.08s ease,box-shadow 0.08s ease,filter 0.12s ease;cursor:pointer;}',
+          '.tycoon-root .roblox-btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 rgba(15,23,42,0.5) !important;}',
+          '.tycoon-root .roblox-btn:disabled{opacity:0.52;cursor:not-allowed;}',
+          '.tycoon-root .tab-view{display:none;}',
+          '.tycoon-root .tab-view.active{display:flex;flex-direction:column;gap:12px;}',
+          '@keyframes tycoonDriveHorizontal{0%{transform:translateX(-60px);}100%{transform:translateX(680px);}}',
+          '@keyframes tycoonFloatBalloon{0%,100%{transform:translateY(0px);}50%{transform:translateY(-8px);}}',
+          '@keyframes tycoonAvatarHop{0%,100%{transform:translateY(0px);}50%{transform:translateY(-5px);}}',
+          '@keyframes tycoonBuildPop{0%{transform:scale(0.92);}60%{transform:scale(1.04);}100%{transform:scale(1);}}',
+          '.tycoon-root .anim-car{animation:tycoonDriveHorizontal 14s linear infinite;}',
+          '.tycoon-root .anim-balloon{animation:tycoonFloatBalloon 3.4s ease-in-out infinite;}',
+          '.tycoon-root .anim-avatar{animation:tycoonAvatarHop 1.4s ease-in-out infinite;}',
+          '.tycoon-root .build-pop{animation:tycoonBuildPop 0.28s ease;}',
+          '.tycoon-root .euro-bill{border-radius:10px;border-width:2px;border-bottom-width:4px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(15,23,42,0.25);}',
+          '.tycoon-root .euro-coin{border-radius:9999px;border-width:2px;border-bottom-width:4px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(15,23,42,0.25);}',
+          '.tycoon-root .hud-stat-val{font-size:clamp(0.86rem,3.6vw,1.12rem);white-space:nowrap;line-height:1.1;}',
+          '.tycoon-root .hud-stat-lbl{font-size:clamp(0.56rem,2.2vw,0.68rem);white-space:nowrap;line-height:1.1;}',
         '</style>',
 
-        '<div class="tyc4-shell">',
-          '<div class="tyc4-mayor">',
-            '<div class="tyc4-mayor-left">',
-              '<div id="tyc-avatar-badge" class="tyc4-avatar-box"></div>',
-              '<div style="min-width:0;flex:1;">',
-                '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">',
-                  '<span id="tyc-mayor-name" style="font-weight:900;font-size:0.98rem;color:#fff;">' + tycoon.mayorName + '</span>',
-                  '<button type="button" id="tyc-open-avatar" style="background:#0284c7;color:#fff;border:none;border-radius:7px;padding:2px 7px;font-size:0.68rem;font-weight:900;cursor:pointer;">AVATAR</button>',
-                  '<button type="button" id="tyc-open-wardrobe" style="background:#7c3aed;color:#fff;border:none;border-radius:7px;padding:2px 7px;font-size:0.68rem;font-weight:900;cursor:pointer;">👗 ROPA (' + getOwnedWardrobeCount() + '/' + WARDROBE_DEF.length + ')</button>',
-                  '<span id="tyc-unique-badge" style="background:#1e3a8a;color:#bfdbfe;padding:2px 8px;border-radius:99px;font-size:0.68rem;font-weight:800;">🧠 Únicas: ' + tycoon.uniqueCount + '</span>',
+        '<div class="tycoon-root">',
+          '<header style="position:sticky;top:0;z-index:30;padding:4px 0 6px;">',
+            '<div style="max-width:56rem;margin:0 auto;background:rgba(15,23,42,0.95);backdrop-filter:blur(12px);color:#fff;border-radius:16px;border:2px solid #334155;box-shadow:0 20px 25px -5px rgba(0,0,0,0.25);padding:8px;display:flex;flex-direction:column;gap:8px;">',
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">',
+                '<button type="button" data-nav="avatar" style="display:flex;align-items:center;gap:8px;background:#1e293b;border:1px solid #475569;padding:6px 10px;border-radius:12px;text-align:left;min-width:0;cursor:pointer;color:#fff;">',
+                  '<div id="hud-avatar-box" style="width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;border:2px solid #fcd34d;flex-shrink:0;background:#fde047;">',
+                    '<svg id="hud-avatar-svg" viewBox="14 2 52 48" style="width:32px;height:32px;"></svg>',
+                  '</div>',
+                  '<div style="min-width:0;">',
+                    '<div style="display:flex;align-items:center;gap:6px;">',
+                      '<span id="hud-player-name" style="font-weight:700;font-size:0.875rem;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Alcalde_4º</span>',
+                      '<span style="font-size:10px;background:#38bdf8;color:#020617;font-weight:900;padding:2px 6px;border-radius:4px;text-transform:uppercase;flex-shrink:0;">Avatar</span>',
+                    '</div>',
+                    '<div style="font-size:11px;font-weight:700;display:flex;align-items:center;gap:6px;color:#fcd34d;">',
+                      '<span>🌟 Prestigio ×<span id="hud-prestige-mult">1</span></span>',
+                      '<span style="color:#64748b;">•</span>',
+                      '<span style="color:#6ee7b7;">🏙️ Ciudad Nv.<span id="hud-city-level">0</span></span>',
+                    '</div>',
+                  '</div>',
+                '</button>',
+                '<div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">',
+                  '<button type="button" id="btn-toggle-sound" aria-label="Sonido" style="background:#1e293b;border:1px solid #475569;border-radius:12px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:1.125rem;cursor:pointer;color:#fff;">🔊</button>',
                 '</div>',
-                '<div id="tyc-mayor-subline" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px;font-size:0.75rem;font-weight:800;color:#cbd5e1;"></div>',
+              '</div>',
+              '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;">',
+                '<button type="button" id="btn-hud-wallet" class="roblox-btn" style="background:#1e293b;border:2px solid rgba(52,211,153,0.85);border-radius:12px;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">',
+                  '<div style="display:flex;align-items:center;justify-content:center;gap:4px;width:100%;"><span style="font-size:0.875rem;flex-shrink:0;">💶</span><span id="hud-euros" class="hud-stat-val" style="font-weight:900;color:#6ee7b7;">15,00 €</span></div>',
+                  '<div class="hud-stat-lbl" style="text-transform:uppercase;letter-spacing:-0.025em;color:rgba(209,250,229,0.9);font-weight:800;margin-top:2px;">Cartera <span style="color:#6ee7b7;">▸</span></div>',
+                '</button>',
+                '<button type="button" id="btn-hud-streak" class="roblox-btn" style="background:#1e293b;border:2px solid rgba(251,191,36,0.85);border-radius:12px;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">',
+                  '<div style="display:flex;align-items:center;justify-content:center;gap:4px;width:100%;"><span style="font-size:0.875rem;flex-shrink:0;">⚡</span><span id="hud-reward-hit" class="hud-stat-val" style="font-weight:900;color:#fcd34d;">+4,50 €</span></div>',
+                  '<div class="hud-stat-lbl" style="text-transform:uppercase;letter-spacing:-0.025em;color:rgba(254,243,199,0.9);font-weight:800;margin-top:2px;">Racha <span id="hud-streak-mini" style="color:#fcd34d;">0🔥</span> ▸</div>',
+                '</button>',
+                '<button type="button" id="btn-hud-buildings" class="roblox-btn" style="background:#1e293b;border:2px solid rgba(56,189,248,0.85);border-radius:12px;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">',
+                  '<div style="display:flex;align-items:center;justify-content:center;gap:4px;width:100%;"><span style="font-size:0.875rem;flex-shrink:0;">🏗️</span><span id="hud-buildings-count" class="hud-stat-val" style="font-weight:900;color:#7dd3fc;">0/10</span></div>',
+                  '<div class="hud-stat-lbl" style="text-transform:uppercase;letter-spacing:-0.025em;color:rgba(224,242,254,0.9);font-weight:800;margin-top:2px;">Construir <span style="color:#7dd3fc;">▸</span></div>',
+                '</button>',
               '</div>',
             '</div>',
-            '<button type="button" id="tyc-sound-btn" style="background:#1e293b;border:1.5px solid #64748b;color:#f8fafc;border-radius:12px;width:40px;height:40px;font-size:1.1rem;cursor:pointer;flex-shrink:0;" title="Sonido">' + (tycoon.soundOn ? '🔊' : '🔇') + '</button>',
+          '</header>',
+
+          '<main style="max-width:56rem;margin:0 auto;padding:8px 2px 0;">',
+            '<section id="view-city" class="tab-view active">',
+              '<div style="background:rgba(255,255,255,0.95);border-radius:16px;border:2px solid rgba(15,23,42,0.15);box-shadow:0 4px 6px -1px rgba(0,0,0,0.1);padding:12px;display:flex;flex-direction:column;gap:10px;">',
+                '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:0.75rem;font-weight:800;flex-wrap:wrap;">',
+                  '<span style="color:#334155;">🧠 Pruebas únicas superadas: <strong id="unique-solved-count" style="color:#4338ca;font-size:0.875rem;">0</strong></span>',
+                  '<span style="background:#fef3c7;color:#451a03;padding:2px 10px;border-radius:9999px;">🔥 Racha: <span id="hud-streak">0</span></span>',
+                '</div>',
+                '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;">',
+                  '<button type="button" id="btn-work-mixto" class="roblox-btn" style="background:#fbbf24;color:#020617;font-weight:900;padding:10px 14px;border-radius:16px;border:2px solid #d97706;box-shadow:0 4px 0 #b45309;display:flex;align-items:center;justify-content:space-between;gap:8px;">',
+                    '<div style="display:flex;align-items:center;gap:8px;text-align:left;"><span style="font-size:1.5rem;">⛏️</span><div><div style="font-size:0.85rem;line-height:1.15;">Trabajo Mixto 4º Primaria</div><div style="font-size:11px;font-weight:700;color:#451a03;">Gana <span class="preview-reward-txt">+4,50 €</span> por acierto</div></div></div>',
+                    '<span style="background:#0f172a;color:#fcd34d;font-size:11px;font-weight:900;padding:4px 8px;border-radius:12px;flex-shrink:0;">JUGAR ▶</span>',
+                  '</button>',
+                  '<button type="button" id="btn-work-caja" class="roblox-btn" style="background:#10b981;color:#020617;font-weight:900;padding:10px 14px;border-radius:16px;border:2px solid #047857;box-shadow:0 4px 0 #15803d;display:flex;align-items:center;justify-content:space-between;gap:8px;">',
+                    '<div style="display:flex;align-items:center;gap:8px;text-align:left;"><span style="font-size:1.5rem;">🛒</span><div><div style="font-size:0.85rem;line-height:1.15;">Caja y Compras (€)</div><div style="font-size:11px;font-weight:700;color:#022c22;">Billetes, vueltas y cambio</div></div></div>',
+                    '<span style="background:#0f172a;color:#6ee7b7;font-size:11px;font-weight:900;padding:4px 8px;border-radius:12px;flex-shrink:0;">CAJA ▶</span>',
+                  '</button>',
+                '</div>',
+                '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-top:4px;border-top:1px solid #e2e8f0;">',
+                  '<button type="button" data-city-filter="both" class="city-filter-btn" style="background:#0f172a;color:#fff;font-weight:800;font-size:11px;padding:6px;border-radius:12px;border:none;cursor:pointer;">🗺️ Mapa + Parcelas</button>',
+                  '<button type="button" data-city-filter="map" class="city-filter-btn" style="background:#f1f5f9;color:#334155;font-weight:800;font-size:11px;padding:6px;border-radius:12px;border:none;cursor:pointer;">🏙️ Solo Mapa 2.5D</button>',
+                  '<button type="button" data-city-filter="plots" class="city-filter-btn" style="background:#f1f5f9;color:#334155;font-weight:800;font-size:11px;padding:6px;border-radius:12px;border:none;cursor:pointer;">🏗️ Solo Parcelas</button>',
+                '</div>',
+              '</div>',
+
+              '<div id="city-map-wrapper" style="background:#bae6fd;border-radius:24px;border:4px solid #0f172a;box-shadow:0 7px 0 #0f172a;overflow:hidden;">',
+                '<div style="background:#0f172a;color:#fff;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;">',
+                  '<span style="font-size:0.75rem;font-weight:900;letter-spacing:0.025em;">🗺️ MAPA DE CIUDAD DEL EURO · <span id="map-rank-title" style="color:#fcd34d;">Aldea Inicial</span></span>',
+                  '<span style="font-size:10px;font-weight:700;color:#7dd3fc;">Toca cualquier edificio del mapa</span>',
+                '</div>',
+                '<div style="position:relative;width:100%;background:linear-gradient(180deg,#7dd3fc 0%,#bae6fd 50%,#6ee7b7 100%);">',
+                  '<svg id="city-world-svg" viewBox="0 0 640 430" style="width:100%;height:auto;display:block;"></svg>',
+                '</div>',
+              '</div>',
+
+              '<div id="city-plots-wrapper" class="roblox-studs" style="background-color:rgba(34,197,94,0.95);border-radius:24px;border:4px solid #166534;box-shadow:0 7px 0 #14532d;padding:12px;">',
+                '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap;">',
+                  '<span style="background:#0f172a;color:#fff;font-size:0.75rem;font-weight:800;padding:4px 12px;border-radius:9999px;">🏗️ Parcelas de Construcción (4º Primaria)</span>',
+                  '<span style="background:#fff;color:#0f172a;font-size:11px;font-weight:800;padding:4px 10px;border-radius:9999px;">Compra para ganar más €</span>',
+                '</div>',
+                '<div id="plots-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;"></div>',
+              '</div>',
+            '</section>',
+
+            '<section id="view-shop" class="tab-view">',
+              '<div style="background:#fff;border-radius:24px;border:4px solid #0f172a;box-shadow:0 6px 0 #0f172a;overflow:hidden;">',
+                '<div style="background:#4f46e5;color:#fff;padding:14px 16px;border-bottom:4px solid #0f172a;display:flex;align-items:center;justify-content:space-between;">',
+                  '<div style="display:flex;align-items:center;gap:10px;"><span style="font-size:1.5rem;">🏦</span><div><div style="font-size:10px;text-transform:uppercase;font-weight:900;letter-spacing:0.05em;color:#c7d2fe;">Inversión Urbana</div><h2 style="font-weight:900;font-size:1.125rem;line-height:1.25;margin:0;">Tienda de Mejoras de la Ciudad</h2></div></div>',
+                  '<span style="background:#3730a3;font-size:0.75rem;font-weight:800;padding:4px 10px;border-radius:12px;border:1px solid #818cf8;">Paga con €</span>',
+                '</div>',
+                '<div id="shop-list" style="padding:14px;display:flex;flex-direction:column;gap:12px;"></div>',
+              '</div>',
+            '</section>',
+
+            '<section id="view-rebirth" class="tab-view">',
+              '<div style="background:#fff;border-radius:24px;border:4px solid #0f172a;box-shadow:0 6px 0 #0f172a;overflow:hidden;">',
+                '<div style="background:#c026d3;color:#fff;padding:14px 16px;border-bottom:4px solid #0f172a;display:flex;align-items:center;gap:10px;"><span style="font-size:1.5rem;">👑</span><div><div style="font-size:10px;text-transform:uppercase;font-weight:900;letter-spacing:0.05em;color:#f5d0fe;">Progresión Infinita</div><h2 style="font-weight:900;font-size:1.125rem;line-height:1.25;margin:0;">Prestigio de Alcalde (Rebirth)</h2></div></div>',
+                '<div style="padding:16px;display:flex;flex-direction:column;gap:16px;text-align:center;">',
+                  '<div style="font-size:2.25rem;">🏙️🌟👑</div>',
+                  '<p style="font-size:0.875rem;font-weight:700;color:#334155;line-height:1.6;margin:0;">Cuando la suma de niveles de tus edificios llegue a <strong style="color:#a21caf;">Ciudad Nivel <span id="rebirth-req-lvl">12</span></strong>, puedes ascender de rango: reinicias tus parcelas con <strong style="color:#059669;">20,00 €</strong> iniciales y ganas un <strong style="color:#d97706;">Multiplicador Permanente ×<span id="rebirth-next-mult">2</span></strong> en todos tus premios en euros.</p>',
+                  '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#f1f5f9;border-radius:16px;padding:12px;border:2px solid #e2e8f0;">',
+                    '<div><div style="font-size:11px;font-weight:700;color:#64748b;">Nivel Ciudad</div><div id="rebirth-cur-lvl" style="font-size:1.25rem;font-weight:900;color:#0f172a;">0</div></div>',
+                    '<div><div style="font-size:11px;font-weight:700;color:#64748b;">Necesario</div><div id="rebirth-target-lvl" style="font-size:1.25rem;font-weight:900;color:#c026d3;">12</div></div>',
+                    '<div><div style="font-size:11px;font-weight:700;color:#64748b;">Nuevo Multi</div><div style="font-size:1.25rem;font-weight:900;color:#d97706;">×<span id="rebirth-preview-mult">2</span></div></div>',
+                  '</div>',
+                  '<button type="button" id="btn-do-rebirth" class="roblox-btn" style="width:100%;background:#d946ef;color:#fff;font-weight:900;padding:14px;border-radius:16px;border:2px solid #86198f;box-shadow:0 5px 0 #701a75;font-size:1rem;">🌟 ¡Ascender y Activar Prestigio!</button>',
+                '</div>',
+              '</div>',
+            '</section>',
+
+            '<section id="view-avatar" class="tab-view">',
+              '<div style="background:#fff;border-radius:24px;border:4px solid #0f172a;box-shadow:0 6px 0 #0f172a;overflow:hidden;">',
+                '<div style="background:#1e293b;color:#fff;padding:14px 16px;border-bottom:4px solid #0f172a;display:flex;align-items:center;gap:10px;"><span style="font-size:1.5rem;">🧱</span><div><div style="font-size:10px;text-transform:uppercase;font-weight:900;letter-spacing:0.05em;color:#cbd5e1;">Personalización</div><h2 style="font-weight:900;font-size:1.125rem;line-height:1.25;margin:0;">Mi Avatar Roblox & Estadísticas</h2></div></div>',
+                '<div style="padding:16px;display:flex;flex-direction:column;gap:14px;">',
+                  '<div style="display:flex;flex-direction:column;align-items:center;gap:8px;background:#e0f2fe;border-radius:16px;padding:14px;border:2px solid #7dd3fc;"><svg id="editor-avatar-svg" viewBox="0 0 80 88" style="width:96px;height:96px;"></svg><input type="text" id="input-player-name" maxlength="16" placeholder="Tu nombre de Alcalde..." style="text-align:center;font-weight:900;font-size:1rem;padding:6px 12px;border-radius:12px;border:2px solid #94a3b8;background:#fff;width:224px;" /></div>',
+                  '<div><div style="font-size:0.75rem;font-weight:900;text-transform:uppercase;color:#64748b;margin-bottom:4px;">Color de Piel</div><div id="picker-skin" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;"></div></div>',
+                  '<div><div style="font-size:0.75rem;font-weight:900;text-transform:uppercase;color:#64748b;margin-bottom:4px;">Accesorio / Gorra</div><div id="picker-hat" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;"></div></div>',
+                  '<div><div style="font-size:0.75rem;font-weight:900;text-transform:uppercase;color:#64748b;margin-bottom:4px;">Expresión</div><div id="picker-face" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;"></div></div>',
+                  '<div><div style="font-size:0.75rem;font-weight:900;text-transform:uppercase;color:#64748b;margin-bottom:4px;">Camiseta</div><div id="picker-shirt" style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px;"></div></div>',
+                  '<button type="button" id="btn-save-avatar" class="roblox-btn" style="width:100%;background:#10b981;color:#020617;font-weight:900;padding:12px;border-radius:16px;border:2px solid #047857;box-shadow:0 4px 0 #15803d;">✅ Guardar Avatar</button>',
+                  '<div style="background:#f1f5f9;border-radius:16px;padding:12px;border:2px solid #e2e8f0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;"><div><div style="font-size:10px;font-weight:800;color:#64748b;text-transform:uppercase;">Pruebas Únicas</div><div id="stat-solved" style="font-size:1.125rem;font-weight:900;color:#4338ca;">0</div></div><div><div style="font-size:10px;font-weight:800;color:#64748b;text-transform:uppercase;">Mejor Racha</div><div id="stat-best-streak" style="font-size:1.125rem;font-weight:900;color:#d97706;">0</div></div><div><div style="font-size:10px;font-weight:800;color:#64748b;text-transform:uppercase;">Total Ganado</div><div id="stat-total-earned" style="font-size:1rem;font-weight:900;color:#059669;">0,00 €</div></div></div>',
+                  '<div style="padding-top:8px;border-top:1px solid #e2e8f0;"><button type="button" id="btn-reset-game" style="width:100%;padding:10px;border-radius:12px;border:2px solid #fda4af;background:#fff1f2;color:#be123c;font-weight:800;font-size:0.75rem;cursor:pointer;">🗑️ Reiniciar ciudad desde cero</button><div id="reset-confirm-panel" style="display:none;margin-top:8px;padding:10px;border-radius:12px;background:#ffe4e6;border:1px solid #fda4af;text-align:center;"><div style="font-size:0.75rem;font-weight:900;color:#881337;margin-bottom:8px;">¿Seguro que quieres borrar la ciudad y empezar de nuevo?</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button type="button" id="btn-cancel-reset" style="padding:6px;border-radius:8px;background:#fff;font-weight:700;font-size:0.75rem;border:1px solid #cbd5e1;cursor:pointer;">Cancelar</button><button type="button" id="btn-confirm-reset" style="padding:6px;border-radius:8px;background:#e11d48;color:#fff;font-weight:900;font-size:0.75rem;border:none;cursor:pointer;">Sí, reiniciar</button></div></div></div>',
+                '</div>',
+              '</div>',
+            '</section>',
+          '</main>',
+
+          '<nav id="bottom-nav" style="margin-top:14px;padding:8px;background:rgba(15,23,42,0.95);border-radius:16px;border:2px solid #334155;">',
+            '<div style="max-width:56rem;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;">',
+              '<button type="button" data-nav="city" class="nav-tab-btn roblox-btn" style="background:#10b981;color:#020617;font-weight:900;padding:8px 4px;border-radius:12px;border:2px solid #047857;box-shadow:0 3px 0 #15803d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;"><span style="font-size:1rem;">🏙️</span><span>Ciudad</span></button>',
+              '<button type="button" data-nav="shop" class="nav-tab-btn roblox-btn" style="background:#1e293b;color:#e2e8f0;font-weight:900;padding:8px 4px;border-radius:12px;border:2px solid #475569;box-shadow:0 3px 0 #334155;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;"><span style="font-size:1rem;">🏦</span><span>Mejoras</span></button>',
+              '<button type="button" data-nav="rebirth" class="nav-tab-btn roblox-btn" style="background:#1e293b;color:#e2e8f0;font-weight:900;padding:8px 4px;border-radius:12px;border:2px solid #475569;box-shadow:0 3px 0 #334155;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;"><span style="font-size:1rem;">👑</span><span>Prestigio</span></button>',
+              '<button type="button" data-nav="avatar" class="nav-tab-btn roblox-btn" style="background:#1e293b;color:#e2e8f0;font-weight:900;padding:8px 4px;border-radius:12px;border:2px solid #475569;box-shadow:0 3px 0 #334155;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;"><span style="font-size:1rem;">🧱</span><span>Avatar</span></button>',
+            '</div>',
+          '</nav>',
+
+          '<div id="modal-quiz" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,0.8);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:10px;overflow-y:auto;">',
+            '<div style="background:#fff;width:100%;max-width:32rem;border-radius:24px;border:4px solid #0f172a;box-shadow:0 8px 0 #0f172a;overflow:hidden;margin:auto;">',
+              '<div style="background:#0284c7;color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:4px solid #0f172a;">',
+                '<div style="display:flex;align-items:center;gap:8px;min-width:0;"><span id="quiz-subj-icon" style="font-size:1.25rem;background:rgba(255,255,255,0.2);padding:6px;border-radius:12px;flex-shrink:0;">🧮</span><div style="min-width:0;"><div id="quiz-mode-label" style="font-size:10px;text-transform:uppercase;font-weight:900;letter-spacing:0.05em;color:#e0f2fe;">Contrato Ciudad del Euro · 4º</div><div id="quiz-subj-title" style="font-weight:900;font-size:0.95rem;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Mates</div></div></div>',
+                '<div style="display:flex;align-items:center;gap:6px;flex-shrink:0;"><span id="quiz-streak-pill" style="background:#fbbf24;color:#020617;font-weight:900;font-size:11px;padding:4px 8px;border-radius:9999px;border:2px solid #0f172a;">🔥 ×1</span><button type="button" id="btn-close-quiz" style="background:rgba(15,23,42,0.55);color:#fff;width:32px;height:32px;border-radius:12px;font-weight:900;border:none;cursor:pointer;">✕</button></div>',
+              '</div>',
+              '<div style="padding:14px;display:flex;flex-direction:column;gap:12px;">',
+                '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:700;color:#475569;"><span id="quiz-topic-badge" style="background:#e0e7ff;color:#3730a3;padding:2px 8px;border-radius:8px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Tema 4º</span><span style="flex-shrink:0;">Recompensa: <strong style="color:#047857;" id="quiz-reward-preview">+4,50 €</strong></span></div>',
+                '<div id="quiz-story-box" style="display:none;background:#eef2ff;border-left:4px solid #4f46e5;border-radius:12px;padding:10px;font-size:0.8rem;font-weight:600;color:#1e1b4b;line-height:1.4;"></div>',
+                '<div style="background:#f1f5f9;border:2px solid #cbd5e1;border-radius:16px;padding:12px;text-align:center;"><p id="quiz-question-text" style="font-size:0.95rem;font-weight:900;color:#0f172a;line-height:1.35;margin:0;">Cargando reto...</p></div>',
+                '<div id="quiz-euro-visual" style="display:none;background:#ecfdf5;border:2px solid #6ee7b7;border-radius:16px;padding:10px;flex-direction:column;gap:8px;"><div style="font-size:11px;font-weight:900;color:#064e3b;text-transform:uppercase;text-align:center;" id="quiz-euro-visual-title">Dinero en la caja</div><div id="quiz-euro-items" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;"></div></div>',
+                '<div id="quiz-options-grid" style="display:grid;grid-template-columns:1fr;gap:8px;"></div>',
+                '<div id="quiz-keypad-area" style="display:none;flex-direction:column;align-items:center;gap:8px;">',
+                  '<div style="display:flex;align-items:center;justify-content:center;gap:8px;background:#0f172a;color:#6ee7b7;padding:8px 16px;border-radius:16px;border:2px solid #334155;width:100%;max-width:20rem;"><span id="quiz-keypad-display" style="font-size:1.5rem;font-weight:900;letter-spacing:0.04em;">0</span><span id="quiz-keypad-unit" style="font-size:1.125rem;font-weight:900;color:#fcd34d;">€</span></div>',
+                  '<div id="quiz-keypad-buttons" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;max-width:20rem;">',
+                    '<button type="button" data-k="1" class="roblox-btn" style="height:44px;border-radius:12px;background:#f1f5f9;border:2px solid #cbd5e1;font-weight:900;font-size:1.125rem;">1</button>',
+                    '<button type="button" data-k="2" class="roblox-btn" style="height:44px;border-radius:12px;background:#f1f5f9;border:2px solid #cbd5e1;font-weight:900;font-size:1.125rem;">2</button>',
+                    '<button type="button" data-k="3" class="roblox-btn" style="height:44px;border-radius:12px;background:#f1f5f9;border:2px solid #cbd5e1;font-weight:900;font-size:1.125rem;">3</button>',
+                    '<button type="button" data-k="4" class="roblox-btn" style="height:44px;border-radius:12px;background:#f1f5f9;border:2px solid #cbd5e1;font-weight:900;font-size:1.125rem;">4</button>',
+                    '<button type="button" data-k="5" class="roblox-btn" style="height:44px;border-radius:12px;background:#f1f5f9;border:2px solid #cbd5e1;font-weight:900;font-size:1.125rem;">5</button>',
+                    '<button type="button" data-k="6" class="roblox-btn" style="height:44px;border-radius:12px;background:#f1f5f9;border:2px solid #cbd5e1;font-weight:900;font-size:1.125rem;">6</button>',
+                    '<button type="button" data-k="7" class="roblox-btn" style="height:44px;border-radius:12px;background:#f1f5f9;border:2px solid #cbd5e1;font-weight:900;font-size:1.125rem;">7</button>',
+                    '<button type="button" data-k="8" class="roblox-btn" style="height:44px;border-radius:12px;background:#f1f5f9;border:2px solid #cbd5e1;font-weight:900;font-size:1.125rem;">8</button>',
+                    '<button type="button" data-k="9" class="roblox-btn" style="height:44px;border-radius:12px;background:#f1f5f9;border:2px solid #cbd5e1;font-weight:900;font-size:1.125rem;">9</button>',
+                    '<button type="button" data-k="," class="roblox-btn" style="height:44px;border-radius:12px;background:#fef3c7;border:2px solid #fbbf24;font-weight:900;font-size:1.25rem;">,</button>',
+                    '<button type="button" data-k="0" class="roblox-btn" style="height:44px;border-radius:12px;background:#f1f5f9;border:2px solid #cbd5e1;font-weight:900;font-size:1.125rem;">0</button>',
+                    '<button type="button" data-k="DEL" class="roblox-btn" style="height:44px;border-radius:12px;background:#ffe4e6;border:2px solid #fda4af;color:#9f1239;font-weight:900;font-size:0.75rem;">⌫ BORRAR</button>',
+                  '</div>',
+                  '<button type="button" id="btn-keypad-submit" class="roblox-btn" style="width:100%;max-width:20rem;background:#0ea5e9;color:#fff;font-weight:900;padding:10px;border-radius:12px;border:2px solid #0369a1;box-shadow:0 3px 0 #0369a1;font-size:0.875rem;">✔ Comprobar Resultado</button>',
+                '</div>',
+                '<div id="quiz-cash-builder" style="display:none;flex-direction:column;gap:8px;">',
+                  '<div style="background:#0f172a;color:#fff;border-radius:16px;padding:10px;display:flex;align-items:center;justify-content:space-between;"><span style="font-size:0.75rem;font-weight:700;color:#cbd5e1;">Has puesto en el mostrador:</span><span id="cash-builder-total" style="font-size:1.125rem;font-weight:900;color:#6ee7b7;">0,00 €</span></div>',
+                  '<div id="cash-denoms-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">',
+                    '<button type="button" data-cents="2000" class="roblox-btn euro-bill" style="background:#bae6fd;border-color:#0ea5e9;color:#082f49;padding:8px;font-size:0.75rem;">20 €</button>',
+                    '<button type="button" data-cents="1000" class="roblox-btn euro-bill" style="background:#fecdd3;border-color:#f43f5e;color:#4c0519;padding:8px;font-size:0.75rem;">10 €</button>',
+                    '<button type="button" data-cents="500" class="roblox-btn euro-bill" style="background:#e2e8f0;border-color:#64748b;color:#0f172a;padding:8px;font-size:0.75rem;">5 €</button>',
+                    '<button type="button" data-cents="200" class="roblox-btn euro-coin" style="background:#fde68a;border-color:#f59e0b;color:#451a03;padding:8px;font-size:0.75rem;">2 €</button>',
+                    '<button type="button" data-cents="100" class="roblox-btn euro-coin" style="background:#fef08a;border-color:#eab308;color:#422006;padding:8px;font-size:0.75rem;">1 €</button>',
+                    '<button type="button" data-cents="50" class="roblox-btn euro-coin" style="background:#fcd34d;border-color:#d97706;color:#451a03;padding:8px;font-size:0.75rem;">50 c.</button>',
+                    '<button type="button" data-cents="20" class="roblox-btn euro-coin" style="background:#fcd34d;border-color:#d97706;color:#451a03;padding:8px;font-size:0.75rem;">20 c.</button>',
+                    '<button type="button" data-cents="10" class="roblox-btn euro-coin" style="background:#fcd34d;border-color:#d97706;color:#451a03;padding:8px;font-size:0.75rem;">10 c.</button>',
+                  '</div>',
+                  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">',
+                    '<button type="button" id="btn-cash-clear" class="roblox-btn" style="background:#ffe4e6;border:2px solid #fda4af;color:#9f1239;font-weight:900;padding:8px;border-radius:12px;font-size:0.75rem;">🗑️ Vaciar</button>',
+                    '<button type="button" id="btn-cash-submit" class="roblox-btn" style="background:#10b981;border:2px solid #047857;color:#020617;font-weight:900;padding:8px;border-radius:12px;font-size:0.75rem;">💶 Entregar Dinero</button>',
+                  '</div>',
+                '</div>',
+                '<div id="quiz-feedback" style="display:none;border-radius:16px;padding:12px;border:2px solid transparent;font-size:0.8rem;font-weight:700;"><div id="quiz-fb-title" style="font-weight:900;font-size:0.875rem;margin-bottom:2px;"></div><div id="quiz-fb-expl" style="line-height:1.35;"></div></div>',
+                '<button type="button" id="btn-quiz-next" class="roblox-btn" style="width:100%;background:#10b981;color:#020617;font-weight:900;font-size:0.875rem;padding:12px 16px;border-radius:12px;border:2px solid #047857;box-shadow:0 4px 0 #15803d;">⚡ Siguiente Prueba (Nuevo Reto)</button>',
+              '</div>',
+            '</div>',
           '</div>',
 
-          '<div class="tyc4-advance-box" id="tyc-advance-panel"></div>',
-
-          '<div class="tyc4-hud-grid">',
-            '<button type="button" id="tyc-open-wallet" class="tyc4-hud-card" style="background:#064e3b;border:2px solid #10b981;color:#ecfdf5;">',
-              '<span style="font-size:1.25rem;flex-shrink:0;">💶</span>',
-              '<span style="min-width:0;flex:1;">',
-                '<span style="display:block;font-size:0.62rem;font-weight:900;text-transform:uppercase;color:#6ee7b7;">Cartera ▸</span>',
-                '<span id="tyc-hud-euros" class="tyc4-hud-val" style="display:block;font-size:0.98rem;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + fmtEur(tycoon.euros) + '</span>',
-              '</span>',
-            '</button>',
-            '<button type="button" id="tyc-open-streak" class="tyc4-hud-card" style="background:#451a03;border:2px solid #f59e0b;color:#fffbeb;">',
-              '<span style="font-size:1.25rem;flex-shrink:0;">⚡</span>',
-              '<span style="min-width:0;flex:1;">',
-                '<span style="display:block;font-size:0.62rem;font-weight:900;text-transform:uppercase;color:#fcd34d;">Acierto / Racha ▸</span>',
-                '<span id="tyc-hud-hit" class="tyc4-hud-val" style="display:block;font-size:0.9rem;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">+' + fmtEur(getRewardPerHit(false)) + ' · 🔥' + tycoon.streak + '</span>',
-              '</span>',
-            '</button>',
-            '<button type="button" id="tyc-open-build" class="tyc4-hud-card" style="background:#1e1b4b;border:2px solid #818cf8;color:#eef2ff;">',
-              '<span style="font-size:1.25rem;flex-shrink:0;">🏗️</span>',
-              '<span style="min-width:0;flex:1;">',
-                '<span style="display:block;font-size:0.62rem;font-weight:900;text-transform:uppercase;color:#a5b4fc;">Edificios ▸</span>',
-                '<span id="tyc-hud-built" class="tyc4-hud-val" style="display:block;font-size:0.94rem;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + getBuiltCount() + '/' + PLOTS_DEF.length + ' · Nv.' + getTotalBuildingLevels() + '</span>',
-              '</span>',
-            '</button>',
+          '<div id="modal-wallet" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,0.8);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:10px;overflow-y:auto;">',
+            '<div style="background:#fff;width:100%;max-width:28rem;border-radius:24px;border:4px solid #0f172a;box-shadow:0 8px 0 #0f172a;overflow:hidden;margin:auto;">',
+              '<div style="background:#059669;color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:4px solid #0f172a;"><div style="display:flex;align-items:center;gap:8px;"><span style="font-size:1.5rem;">💶</span><div><div style="font-size:10px;text-transform:uppercase;font-weight:900;letter-spacing:0.05em;color:#d1fae5;">Contabilidad Municipal</div><h3 style="font-weight:900;font-size:1rem;line-height:1.25;margin:0;">Tu Cartera en Euros (€)</h3></div></div><button type="button" data-close-hud-modal="modal-wallet" style="background:rgba(15,23,42,0.5);color:#fff;width:32px;height:32px;border-radius:12px;font-weight:900;border:none;cursor:pointer;">✕</button></div>',
+              '<div style="padding:16px;display:flex;flex-direction:column;gap:12px;">',
+                '<div style="background:#ecfdf5;border:2px solid #34d399;border-radius:16px;padding:12px;text-align:center;"><div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#065f46;">Saldo Disponible en Caja</div><div id="wallet-modal-balance" style="font-size:1.875rem;font-weight:900;color:#047857;margin-top:2px;">15,00 €</div></div>',
+                '<div style="background:#f8fafc;border:2px solid #e2e8f0;border-radius:16px;padding:10px;"><div style="font-size:11px;font-weight:900;color:#475569;text-transform:uppercase;margin-bottom:6px;text-align:center;">Así se forma tu dinero en billetes y monedas:</div><div id="wallet-modal-breakdown" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;"></div></div>',
+                '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;"><div style="background:#f1f5f9;border-radius:12px;padding:8px;border:1px solid #e2e8f0;"><div style="font-size:10px;font-weight:800;color:#64748b;text-transform:uppercase;">Ganado</div><div id="wallet-stat-earned" style="font-size:0.875rem;font-weight:900;color:#047857;margin-top:2px;">15,00 €</div></div><div style="background:#f1f5f9;border-radius:12px;padding:8px;border:1px solid #e2e8f0;"><div style="font-size:10px;font-weight:800;color:#64748b;text-transform:uppercase;">Invertido</div><div id="wallet-stat-spent" style="font-size:0.875rem;font-weight:900;color:#be123c;margin-top:2px;">0,00 €</div></div><div style="background:#f1f5f9;border-radius:12px;padding:8px;border:1px solid #e2e8f0;"><div style="font-size:10px;font-weight:800;color:#64748b;text-transform:uppercase;">Aciertos</div><div id="wallet-stat-solved" style="font-size:0.875rem;font-weight:900;color:#4338ca;margin-top:2px;">0</div></div></div>',
+                '<div style="background:#f8fafc;border:2px solid #e2e8f0;border-radius:16px;padding:10px;"><div style="font-size:11px;font-weight:900;color:#334155;text-transform:uppercase;margin-bottom:6px;">📋 Últimos movimientos de caja</div><div id="wallet-history-list" style="display:flex;flex-direction:column;gap:4px;max-height:144px;overflow-y:auto;font-size:0.75rem;"></div></div>',
+                '<button type="button" id="btn-wallet-go-shop" class="roblox-btn" style="width:100%;background:#10b981;color:#020617;font-weight:900;padding:12px;border-radius:16px;border:2px solid #047857;box-shadow:0 4px 0 #15803d;font-size:0.875rem;">🛒 Practicar Compras y Cambio (€)</button>',
+              '</div>',
+            '</div>',
           '</div>',
 
-          '<div class="tyc4-tabs">',
-            '<button type="button" class="tyc4-tab is-active" data-tyctab="city">🏙️ Ciudad</button>',
-            '<button type="button" class="tyc4-tab" data-tyctab="challenge">🎯 Reto (€)</button>',
-            '<button type="button" class="tyc4-tab" data-tyctab="shop">👗 Tienda PRO</button>',
-            '<button type="button" class="tyc4-tab" data-tyctab="prestige">👑 ×' + tycoon.prestige + '</button>',
+          '<div id="modal-streak" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,0.8);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:10px;overflow-y:auto;">',
+            '<div style="background:#fff;width:100%;max-width:28rem;border-radius:24px;border:4px solid #0f172a;box-shadow:0 8px 0 #0f172a;overflow:hidden;margin:auto;">',
+              '<div style="background:#f59e0b;color:#020617;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:4px solid #0f172a;"><div style="display:flex;align-items:center;gap:8px;"><span style="font-size:1.5rem;">⚡</span><div><div style="font-size:10px;text-transform:uppercase;font-weight:900;letter-spacing:0.05em;color:#451a03;">Fórmula de Ingresos</div><h3 style="font-weight:900;font-size:1rem;line-height:1.25;margin:0;">Ganancia por Acierto & Racha</h3></div></div><button type="button" data-close-hud-modal="modal-streak" style="background:rgba(15,23,42,0.2);color:#020617;width:32px;height:32px;border-radius:12px;font-weight:900;border:none;cursor:pointer;">✕</button></div>',
+              '<div style="padding:16px;display:flex;flex-direction:column;gap:12px;">',
+                '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;"><div style="background:#fffbeb;border:2px solid #fbbf24;border-radius:16px;padding:10px;"><div style="font-size:10px;font-weight:900;text-transform:uppercase;color:#92400e;">Racha Actual</div><div id="streak-modal-current" style="font-size:1.5rem;font-weight:900;color:#d97706;margin-top:2px;">0 🔥</div></div><div style="background:#eef2ff;border:2px solid #a5b4fc;border-radius:16px;padding:10px;"><div style="font-size:10px;font-weight:900;text-transform:uppercase;color:#3730a3;">Mejor Racha</div><div id="streak-modal-best" style="font-size:1.5rem;font-weight:900;color:#4338ca;margin-top:2px;">0 🏆</div></div></div>',
+                '<div style="background:#f8fafc;border:2px solid #e2e8f0;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px;font-size:0.75rem;font-weight:700;">',
+                  '<div style="font-size:11px;font-weight:900;text-transform:uppercase;color:#64748b;margin-bottom:2px;">Cálculo exacto de tu premio actual:</div>',
+                  '<div style="display:flex;justify-content:space-between;"><span style="color:#475569;">• Sueldo base inicial + Central Solar:</span><span id="calc-base-val" style="font-weight:900;color:#0f172a;">4,50 €</span></div>',
+                  '<div style="display:flex;justify-content:space-between;"><span style="color:#475569;">• Bonus por tus edificios construidos:</span><span id="calc-buildings-val" style="font-weight:900;color:#047857;">+0,00 €</span></div>',
+                  '<div style="display:flex;justify-content:space-between;"><span style="color:#475569;">• Multiplicador Caja Turbo + Robot:</span><span id="calc-upgrades-mult" style="font-weight:900;color:#4338ca;">×1,00</span></div>',
+                  '<div style="display:flex;justify-content:space-between;"><span style="color:#475569;">• Bonus por Racha actual (<span id="calc-streak-n">0</span> seguidos):</span><span id="calc-streak-mult" style="font-weight:900;color:#d97706;">×1,00</span></div>',
+                  '<div style="display:flex;justify-content:space-between;"><span style="color:#475569;">• Multiplicador de Prestigio:</span><span id="calc-prestige-mult" style="font-weight:900;color:#a21caf;">×1</span></div>',
+                  '<div style="border-top:2px dashed #cbd5e1;padding-top:6px;margin-top:4px;display:flex;justify-content:space-between;align-items:center;font-size:0.875rem;"><span style="font-weight:900;color:#0f172a;">TOTAL POR CADA ACIERTO:</span><span id="calc-total-val" style="font-weight:900;color:#047857;font-size:1rem;">+4,50 €</span></div>',
+                '</div>',
+                '<div style="background:#f0f9ff;border:2px solid #7dd3fc;border-radius:16px;padding:10px;font-size:0.75rem;font-weight:700;color:#082f49;line-height:1.35;">🎁 <strong>Premios Extra de Racha:</strong> Cada <strong>3 aciertos seguidos</strong> recibes un extra automático en euros, y cada <strong>5 aciertos seguidos</strong> abres un <strong>Cofre Bonus Municipal</strong> con premio doble.</div>',
+                '<button type="button" id="btn-streak-go-play" class="roblox-btn" style="width:100%;background:#fbbf24;color:#020617;font-weight:900;padding:12px;border-radius:16px;border:2px solid #d97706;box-shadow:0 4px 0 #b45309;font-size:0.875rem;">⚡ Hacer Reto Mixto y Subir Racha</button>',
+              '</div>',
+            '</div>',
           '</div>',
 
-          '<div id="tyc-body" style="display:flex;flex-direction:column;gap:12px;min-width:0;"></div>',
-          '<div id="tyc-modal-slot"></div>',
+          '<div id="modal-buildings" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,0.8);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:10px;overflow-y:auto;">',
+            '<div style="background:#fff;width:100%;max-width:28rem;border-radius:24px;border:4px solid #0f172a;box-shadow:0 8px 0 #0f172a;overflow:hidden;margin:auto;">',
+              '<div style="background:#0284c7;color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:4px solid #0f172a;"><div style="display:flex;align-items:center;gap:8px;"><span style="font-size:1.5rem;">🏗️</span><div><div style="font-size:10px;text-transform:uppercase;font-weight:900;letter-spacing:0.05em;color:#e0f2fe;">Plan Urbanístico 4º Primaria</div><h3 style="font-weight:900;font-size:1rem;line-height:1.25;margin:0;">Edificios & Próxima Obra</h3></div></div><button type="button" data-close-hud-modal="modal-buildings" style="background:rgba(15,23,42,0.5);color:#fff;width:32px;height:32px;border-radius:12px;font-weight:900;border:none;cursor:pointer;">✕</button></div>',
+              '<div style="padding:16px;display:flex;flex-direction:column;gap:12px;">',
+                '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;"><div style="background:#f0f9ff;border:2px solid #7dd3fc;border-radius:16px;padding:8px;"><div style="font-size:10px;font-weight:900;text-transform:uppercase;color:#075985;">Solares Construidos</div><div id="bldg-modal-built" style="font-size:1.25rem;font-weight:900;color:#082f49;">0 / 10</div></div><div style="background:#ecfdf5;border:2px solid #6ee7b7;border-radius:16px;padding:8px;"><div style="font-size:10px;font-weight:900;text-transform:uppercase;color:#047857;">Nivel Total Ciudad</div><div id="bldg-modal-level" style="font-size:1.25rem;font-weight:900;color:#064e3b;">0</div></div></div>',
+                '<div id="next-build-card" style="background:#fffbeb;border:2px solid #fbbf24;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;"><div style="display:flex;align-items:center;justify-content:space-between;"><span style="font-size:10px;font-weight:900;text-transform:uppercase;background:#fcd34d;color:#451a03;padding:2px 8px;border-radius:9999px;">🎯 ¿Qué toca construir ahora?</span><span id="next-build-icon" style="font-size:1.25rem;">🧮</span></div><div><div id="next-build-title" style="font-weight:900;color:#0f172a;font-size:0.9rem;">Banco de Mates (Mates)</div><div id="next-build-status" style="font-size:0.75rem;font-weight:700;color:#334155;margin-top:2px;">Coste: 20,00 € · Tienes: 15,00 €</div></div><button type="button" id="btn-next-build-action" class="roblox-btn" style="width:100%;background:#10b981;color:#020617;font-weight:900;padding:10px;border-radius:12px;border:2px solid #047857;box-shadow:0 3px 0 #15803d;font-size:0.8rem;">🏗️ Construir ahora</button></div>',
+                '<div style="background:#f8fafc;border:2px solid #e2e8f0;border-radius:16px;padding:10px;"><div style="font-size:11px;font-weight:900;text-transform:uppercase;color:#475569;margin-bottom:6px;">Estado de los 10 edificios de la ciudad:</div><div id="bldg-modal-list" style="display:flex;flex-direction:column;gap:6px;max-height:176px;overflow-y:auto;"></div></div>',
+              '</div>',
+            '</div>',
+          '</div>',
+
+          '<div id="toast-banner" style="position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:10000;background:rgba(15,23,42,0.95);color:#fff;font-weight:800;font-size:0.75rem;padding:8px 16px;border-radius:9999px;border:2px solid #34d399;box-shadow:0 10px 15px -3px rgba(0,0,0,0.2);opacity:0;pointer-events:none;transition:opacity 0.2s ease;max-width:92vw;text-align:center;">Mensaje</div>',
         '</div>'
       ].join('');
 
-      const bodyEl = container.querySelector('#tyc-body');
-      const modalSlot = container.querySelector('#tyc-modal-slot');
+      function $(id) {
+        return container.querySelector('#' + id);
+      }
+      function $all(sel) {
+        return Array.from(container.querySelectorAll(sel));
+      }
 
-      function refreshAdvancePanel() {
-        const adv = getCityAdvanceInfo();
-        const advPanel = container.querySelector('#tyc-advance-panel');
-        if (!advPanel) return;
-        advPanel.innerHTML = [
-          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">',
-            '<span style="font-size:0.84rem;font-weight:900;color:#e0f2fe;">' + adv.icon + ' Avance Ciudad Euro: <span style="color:#fde047;">' + adv.label + '</span></span>',
-            '<span style="font-size:0.74rem;font-weight:800;color:#bae6fd;">Progreso ' + adv.pct + '% · Pts Ciudad: ' + adv.score + '</span>',
-          '</div>',
-          '<div class="tyc4-progress-track">',
-            '<div class="tyc4-progress-fill" style="width:' + adv.pct + '%;"></div>',
-          '</div>'
+      function renderCityMapSVG() {
+        const svg = $('city-world-svg');
+        const totalLvl = getCityTotalLevel();
+        const builtCount = getBuiltCount();
+        $('map-rank-title').textContent = getCityRankName(totalLvl);
+
+        const sel = BUILDINGS.find(function (b) { return b.id === state.selectedPlotId; }) || BUILDINGS[0];
+
+        const trees = builtCount >= 1 ? [
+          '<g>',
+            '<rect x="44" y="168" width="6" height="12" fill="#78350f"/>',
+            '<rect x="35" y="150" width="24" height="20" rx="5" fill="#15803d" stroke="#0f172a" stroke-width="1.5"/>',
+            '<rect x="588" y="172" width="6" height="12" fill="#78350f"/>',
+            '<rect x="579" y="154" width="24" height="20" rx="5" fill="#16a34a" stroke="#0f172a" stroke-width="1.5"/>',
+          '</g>'
+        ].join('') : '';
+
+        const fountain = totalLvl >= 4 ? [
+          '<g>',
+            '<ellipse cx="320" cy="242" rx="34" ry="18" fill="#38bdf8" stroke="#0f172a" stroke-width="2.5"/>',
+            '<ellipse cx="320" cy="240" rx="22" ry="11" fill="#bae6fd"/>',
+            '<path d="M320 240 Q312 222 306 232 M320 240 Q328 222 334 232" stroke="#ffffff" stroke-width="2.5" fill="none"/>',
+          '</g>'
+        ].join('') : [
+          '<circle cx="320" cy="242" r="24" fill="#94a3b8" stroke="#0f172a" stroke-width="2.5"/>',
+          '<circle cx="320" cy="242" r="10" fill="#facc15"/>'
+        ].join('');
+
+        const car = builtCount >= 2 ? [
+          '<g class="anim-car">',
+            '<rect x="0" y="173" width="34" height="12" rx="3" fill="#ef4444" stroke="#0f172a" stroke-width="1.8"/>',
+            '<rect x="6" y="166" width="20" height="8" rx="2" fill="#fecaca" stroke="#0f172a" stroke-width="1.5"/>',
+            '<circle cx="8" cy="186" r="4" fill="#0f172a"/>',
+            '<circle cx="26" cy="186" r="4" fill="#0f172a"/>',
+          '</g>'
+        ].join('') : '';
+
+        const balloon = totalLvl >= 8 ? [
+          '<g class="anim-balloon">',
+            '<ellipse cx="485" cy="48" rx="18" ry="22" fill="#f43f5e" stroke="#0f172a" stroke-width="2"/>',
+            '<path d="M477 68 L480 78 L490 78 L493 68" stroke="#0f172a" stroke-width="1.5" fill="#d97706"/>',
+            '<text x="485" y="52" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">€</text>',
+          '</g>'
+        ].join('') : '';
+
+        const buildingsMarkup = BUILDINGS.map(function (b) {
+          return renderBuildingOnMapSVG(b, state.levels[b.id] || 0, b.id === state.selectedPlotId);
+        }).join('');
+
+        const avX = Math.min(595, Math.max(45, sel.mapX + 34));
+        const avY = sel.mapY + 4;
+        const avatarOnMap = [
+          '<g class="anim-avatar" transform="translate(' + (avX - 14) + ', ' + (avY - 26) + ')">',
+            '<rect x="7" y="16" width="14" height="12" rx="2" fill="' + state.avatar.shirt + '" stroke="#0f172a" stroke-width="1.6"/>',
+            '<rect x="6" y="2" width="16" height="14" rx="3" fill="' + state.avatar.skin + '" stroke="#0f172a" stroke-width="1.6"/>',
+            '<circle cx="11" cy="8" r="1.4" fill="#0f172a"/><circle cx="17" cy="8" r="1.4" fill="#0f172a"/>',
+            '<path d="M11 12 Q14 14.5 17 12" stroke="#0f172a" stroke-width="1.4" fill="none"/>',
+            '<rect x="8" y="28" width="5" height="7" fill="#1e293b"/><rect x="15" y="28" width="5" height="7" fill="#1e293b"/>',
+          '</g>'
+        ].join('');
+
+        svg.innerHTML = [
+          '<rect x="0" y="0" width="640" height="62" fill="#7dd3fc"/>',
+          '<g fill="#ffffff" opacity="0.9"><rect x="55" y="16" width="54" height="14" rx="5"/><rect x="68" y="10" width="28" height="10" rx="4"/><rect x="290" y="14" width="64" height="15" rx="5"/><rect x="306" y="8" width="32" height="10" rx="4"/></g>',
+          balloon,
+          '<rect x="14" y="54" width="612" height="362" rx="22" fill="#4ade80" stroke="#15803d" stroke-width="4"/>',
+          '<rect x="24" y="166" width="592" height="26" rx="6" fill="#334155"/>',
+          '<rect x="24" y="294" width="592" height="26" rx="6" fill="#334155"/>',
+          '<rect x="307" y="64" width="26" height="342" rx="6" fill="#334155"/>',
+          '<line x1="36" y1="179" x2="604" y2="179" stroke="#f8fafc" stroke-width="2" stroke-dasharray="10 10"/>',
+          '<line x1="36" y1="307" x2="604" y2="307" stroke="#f8fafc" stroke-width="2" stroke-dasharray="10 10"/>',
+          '<line x1="320" y1="74" x2="320" y2="396" stroke="#f8fafc" stroke-width="2" stroke-dasharray="10 10"/>',
+          fountain,
+          trees,
+          car,
+          buildingsMarkup,
+          avatarOnMap
         ].join('');
       }
 
-      function refreshTopHud() {
-        const eq = getEquippedSummary();
-        const eurEl = container.querySelector('#tyc-hud-euros');
-        const hitEl = container.querySelector('#tyc-hud-hit');
-        const builtEl = container.querySelector('#tyc-hud-built');
-        const uniqEl = container.querySelector('#tyc-unique-badge');
-        const nameEl = container.querySelector('#tyc-mayor-name');
-        const subEl = container.querySelector('#tyc-mayor-subline');
-        const avBadge = container.querySelector('#tyc-avatar-badge');
-        const sndBtn = container.querySelector('#tyc-sound-btn');
-        const wardBtn = container.querySelector('#tyc-open-wardrobe');
-
-        if (eurEl) eurEl.textContent = fmtEur(tycoon.euros);
-        if (hitEl) hitEl.textContent = '+' + fmtEur(getRewardPerHit(false)) + ' · 🔥' + tycoon.streak;
-        if (builtEl) builtEl.textContent = getBuiltCount() + '/' + PLOTS_DEF.length + ' · Nv.' + getTotalBuildingLevels();
-        if (uniqEl) uniqEl.textContent = '🧠 Únicas: ' + tycoon.uniqueCount;
-        if (nameEl) nameEl.textContent = tycoon.mayorName;
-        if (wardBtn) wardBtn.textContent = '👗 ROPA (' + getOwnedWardrobeCount() + '/' + WARDROBE_DEF.length + ')';
-        if (subEl) {
-          subEl.innerHTML = [
-            '<span>⭐ Prestigio ×' + tycoon.prestige + '</span>',
-            '<span>🚶 ' + getPeopleCount() + ' · 🐾 ' + getAnimalsCount() + '</span>',
-            '<span style="color:#fde047;">' + eq.hatIcon + ' ' + eq.clothIcon + (eq.hairIcon ? (' ' + eq.hairIcon) : '') + (eq.accIcon ? (' ' + eq.accIcon) : '') + '</span>'
-          ].join('');
-        }
-        if (avBadge) {
-          avBadge.style.background = eq.skin.bg;
-          avBadge.style.borderColor = eq.skin.border;
-          avBadge.innerHTML = [
-            (eq.hairIcon ? '<span style="font-size:0.78rem;line-height:0.9;">' + eq.hairIcon + '</span>' : ''),
-            '<span style="font-size:1.45rem;line-height:1;">' + eq.baseAv.face + '</span>',
-            '<span style="font-size:0.85rem;line-height:1;">' + eq.clothIcon + '</span>',
-            '<span id="tyc-hat-badge" class="tyc4-hat-pill" style="background:' + eq.baseAv.hatBg + ';">' + eq.hatIcon + '</span>',
-            (eq.accIcon ? '<span class="tyc4-acc-pill">' + eq.accIcon + '</span>' : '')
-          ].join('');
-        }
-        if (sndBtn) sndBtn.textContent = tycoon.soundOn ? '🔊' : '🔇';
-        refreshAdvancePanel();
-        saveTycoon();
+      function renderHUD() {
+        $('hud-player-name').textContent = state.playerName;
+        $('hud-prestige-mult').textContent = state.prestige;
+        $('hud-city-level').textContent = getCityTotalLevel();
+        $('hud-euros').textContent = formatEuros(state.eurosCents);
+        const rewardFormatted = '+' + formatEuros(getRewardPerHitCents());
+        $('hud-reward-hit').textContent = rewardFormatted;
+        $('hud-streak-mini').textContent = state.streak + '🔥';
+        $all('.preview-reward-txt').forEach(function (el) { el.textContent = rewardFormatted; });
+        $('hud-buildings-count').textContent = getBuiltCount() + '/10';
+        $('unique-solved-count').textContent = state.uniqueSolved;
+        $('hud-streak').textContent = state.streak;
+        $('btn-toggle-sound').textContent = state.soundOn ? '🔊' : '🔇';
+        renderRobloxAvatarSVG($('hud-avatar-svg'), false);
       }
 
-      function buyOrUpgradePlot(plotId) {
-        const plot = PLOTS_DEF.find(function (p) { return p.id === plotId; });
-        if (!plot) return;
-        tycoon.selectedPlotId = plot.id;
-        const cost = getPlotCost(plot);
-        if (tycoon.euros + 0.0001 < cost) {
-          lastMapClickMsg = 'Te faltan ' + fmtEur(cost - tycoon.euros) + ' para ' + plot.name + '. ¡Responde este reto para ganarlos!';
-          activeTab = 'challenge';
-          challengeMode = 'choice';
-          currentChallenge = generateUniqueChallenge(plot.subj);
-          renderAll();
-          return;
-        }
-        tycoon.euros = Math.round((tycoon.euros - cost) * 100) / 100;
-        tycoon.totalSpent = Math.round((tycoon.totalSpent + cost) * 100) / 100;
-        tycoon.levels[plot.id] = (tycoon.levels[plot.id] || 0) + 1;
-        lastMapClickMsg = '¡' + plot.name + ' ahora está en Nivel ' + tycoon.levels[plot.id] + '!';
-        logHistory('Construido/mejorado ' + plot.name + ' (Nv.' + tycoon.levels[plot.id] + ') por ' + fmtEur(cost));
-        playTone('build');
-        api.addPoints(12, plot.subj);
-        renderAll();
-      }
+      function openWalletModal() {
+        $('wallet-modal-balance').textContent = formatEuros(state.eurosCents);
+        $('wallet-stat-earned').textContent = formatEuros(state.totalEarnedCents);
+        $('wallet-stat-spent').textContent = formatEuros(state.totalSpentCents || 0);
+        $('wallet-stat-solved').textContent = state.uniqueSolved;
 
-      function buyCitizen(citId) {
-        const cit = CITIZENS_DEF.find(function (c) { return c.id === citId; });
-        if (!cit) return;
-        const cost = getCitizenCost(cit);
-        if (tycoon.euros + 0.0001 < cost) return;
-        tycoon.euros = Math.round((tycoon.euros - cost) * 100) / 100;
-        tycoon.totalSpent = Math.round((tycoon.totalSpent + cost) * 100) / 100;
-        tycoon.citizens[cit.id] = (tycoon.citizens[cit.id] || 0) + 1;
-        logHistory('Incorporado a Ciudad Euro: ' + cit.emoji + ' ' + cit.name + ' por ' + fmtEur(cost));
-        rebuildWalkers();
-        playTone('build');
-        api.addPoints(12, 'cmedio');
-        renderAll();
-      }
-
-      function buyOrEquipWardrobe(itemId) {
-        const item = WARDROBE_DEF.find(function (w) { return w.id === itemId; });
-        if (!item) return;
-        if (!tycoon.ownedWardrobe[item.id]) {
-          if (tycoon.euros + 0.0001 < item.cost) return;
-          tycoon.euros = Math.round((tycoon.euros - item.cost) * 100) / 100;
-          tycoon.totalSpent = Math.round((tycoon.totalSpent + item.cost) * 100) / 100;
-          tycoon.ownedWardrobe[item.id] = true;
-          tycoon.equippedWardrobe[item.slot] = item.id;
-          logHistory('Comprado y equipado: ' + item.icon + ' ' + item.name + ' (' + fmtEur(item.cost) + ')');
-          rebuildWalkers();
-          playTone('build');
-          api.addPoints(15, 'plastica');
-          renderAll();
-          return;
-        }
-        if (tycoon.equippedWardrobe[item.slot] === item.id) {
-          tycoon.equippedWardrobe[item.slot] = null;
-          logHistory('Guardado en armario: ' + item.name);
+        const tokens = decomposeCentsIntoEuroTokens(state.eurosCents);
+        const box = $('wallet-modal-breakdown');
+        if (tokens.length === 0) {
+          box.innerHTML = '<span style="font-size:0.75rem;font-weight:700;color:#64748b;">Cartera vacía (0,00 €). ¡Haz una prueba para cobrar!</span>';
         } else {
-          tycoon.equippedWardrobe[item.slot] = item.id;
-          logHistory('Equipado: ' + item.icon + ' ' + item.name);
+          box.innerHTML = renderEuroTokensHTML(tokens);
         }
-        rebuildWalkers();
-        playTone('ok');
-        renderAll();
+
+        const histList = $('wallet-history-list');
+        if (!state.transactions || state.transactions.length === 0) {
+          histList.innerHTML = '<div style="color:#64748b;font-weight:700;text-align:center;padding:8px;">Aún no hay movimientos registrados.</div>';
+        } else {
+          histList.innerHTML = state.transactions.map(function (tx) {
+            const isIn = tx.type === 'in';
+            return [
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;padding:6px 10px;border-radius:12px;border:1px solid #e2e8f0;">',
+                '<div style="min-width:0;"><div style="font-weight:800;color:#1e293b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + (isIn ? '➕' : '🏗️') + ' ' + tx.label + '</div><div style="font-size:10px;font-weight:700;color:#94a3b8;">' + tx.time + '</div></div>',
+                '<span style="font-weight:900;flex-shrink:0;color:' + (isIn ? '#059669' : '#e11d48') + ';">' + (isIn ? '+' : '-') + formatEuros(tx.amountCents) + '</span>',
+              '</div>'
+            ].join('');
+          }).join('');
+        }
+
+        const m = $('modal-wallet');
+        m.style.display = 'flex';
       }
 
-      function renderDetailModal() {
-        if (!modalType) {
-          modalSlot.innerHTML = '';
-          return;
-        }
+      function openStreakModal() {
+        const baseCents = 450 + (state.upgrades.parque_solar * 500);
+        const bldgBonus = getTotalBuildingsBonusCents();
+        const cajaMult = 1 + (state.upgrades.caja_rapida * 0.30);
+        const robotMult = state.upgrades.robot_alcalde > 0 ? 2 : 1;
+        const upgradesCombinedMult = cajaMult * robotMult;
+        const streakStep = 0.15 + (state.upgrades.bonus_racha * 0.08);
+        const streakMult = 1 + Math.min(2.5, state.streak * streakStep);
 
-        let innerHtml = '';
-        if (modalType === 'wallet') {
-          const bills = getCashBreakdown(tycoon.euros);
-          innerHtml = [
-            '<div style="font-size:1.05rem;font-weight:900;color:#0f172a;">💶 Tu Cartera en Euros</div>',
-            '<div style="font-size:1.75rem;font-weight:900;color:#15803d;margin:6px 0;">' + fmtEur(tycoon.euros) + '</div>',
-            '<div style="font-size:0.8rem;font-weight:800;color:#334155;margin-bottom:6px;">Billetes y monedas equivalentes:</div>',
-            '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">',
-              bills.map(function (b) {
-                return '<span style="background:#ecfdf5;border:1px solid #86efac;color:#14532d;padding:4px 9px;border-radius:99px;font-size:0.78rem;font-weight:800;">' + b + '</span>';
-              }).join(''),
-            '</div>',
-            '<div style="font-size:0.8rem;color:#475569;font-weight:700;">Total ganado: <strong>' + fmtEur(tycoon.totalEarned) + '</strong> · Total invertido: <strong>' + fmtEur(tycoon.totalSpent) + '</strong></div>',
-            '<div style="margin-top:10px;background:#f8fafc;border-radius:12px;padding:8px;font-size:0.76rem;color:#334155;">',
-              tycoon.history.map(function (h) { return '<div>• ' + h + '</div>'; }).join(''),
-            '</div>',
-            '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">',
-              '<button type="button" class="btn-primary" id="tyc-m-shopreto" style="flex:1;">🛒 Reto de Compras</button>',
-              '<button type="button" class="btn-secondary" id="tyc-m-close" style="flex:1;">Cerrar</button>',
-            '</div>'
-          ].join('');
-        } else if (modalType === 'streak') {
-          const hitNorm = getRewardPerHit(false);
-          const hitShop = getRewardPerHit(true);
-          innerHtml = [
-            '<div style="font-size:1.05rem;font-weight:900;color:#0f172a;">⚡ Premio por Acierto y Racha</div>',
-            '<p style="margin:6px 0;font-size:0.86rem;color:#334155;font-weight:700;">Cada respuesta correcta te da <strong>' + fmtEur(hitNorm) + '</strong> (y <strong>' + fmtEur(hitShop) + '</strong> en pruebas de Compras y Vueltas). Cada 3 y 5 aciertos seguidos recibes bonus extra.</p>',
-            '<div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:12px;padding:10px;font-size:0.82rem;color:#78350f;font-weight:800;">',
-              '🔥 Racha actual: ' + tycoon.streak + ' aciertos seguidos · 🏆 Mejor racha: ' + tycoon.bestStreak + ' · 👑 Prestigio: ×' + tycoon.prestige,
-            '</div>',
-            '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">',
-              '<button type="button" class="btn-primary" id="tyc-m-play" style="flex:1;">🎯 Responder Reto</button>',
-              '<button type="button" class="btn-secondary" id="tyc-m-close" style="flex:1;">Cerrar</button>',
-            '</div>'
-          ].join('');
-        } else if (modalType === 'build') {
-          const nextP = getNextRecommendedPlot();
-          const nextCost = getPlotCost(nextP);
-          const missing = Math.max(0, Math.round((nextCost - tycoon.euros) * 100) / 100);
-          innerHtml = [
-            '<div style="font-size:1.05rem;font-weight:900;color:#0f172a;">🏗️ Estado de Construcción</div>',
-            '<p style="margin:6px 0;font-size:0.86rem;color:#334155;font-weight:700;">Edificios levantados: <strong>' + getBuiltCount() + ' de ' + PLOTS_DEF.length + '</strong> (suma de niveles: <strong>Nv.' + getTotalBuildingLevels() + '</strong>).</p>',
-            '<div style="background:#eef2ff;border:1px solid #c7d2fe;border-radius:12px;padding:10px;font-size:0.84rem;color:#1e1b4b;font-weight:800;">',
-              'Próxima obra recomendada: ' + nextP.icon + ' ' + nextP.name + ' (' + fmtEur(nextCost) + ')' +
-              (missing > 0 ? (' — Te faltan ' + fmtEur(missing)) : ' — ¡Ya puedes construirla!'),
-            '</div>',
-            '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">',
-              '<button type="button" class="btn-primary" id="tyc-m-buy" style="flex:1;">' + (missing > 0 ? '🎯 Ganar Euros' : '🏗️ Construir Ahora') + '</button>',
-              '<button type="button" class="btn-secondary" id="tyc-m-close" style="flex:1;">Cerrar</button>',
-            '</div>'
-          ].join('');
-        } else if (modalType === 'avatar') {
-          const eq = getEquippedSummary();
-          const ownedList = WARDROBE_DEF.filter(function (w) { return !!tycoon.ownedWardrobe[w.id]; });
+        $('streak-modal-current').textContent = state.streak + ' 🔥';
+        $('streak-modal-best').textContent = state.bestStreak + ' 🏆';
+        $('calc-base-val').textContent = formatEuros(baseCents);
+        $('calc-buildings-val').textContent = '+' + formatEuros(bldgBonus);
+        $('calc-upgrades-mult').textContent = '×' + upgradesCombinedMult.toFixed(2).replace('.', ',');
+        $('calc-streak-n').textContent = state.streak;
+        $('calc-streak-mult').textContent = '×' + streakMult.toFixed(2).replace('.', ',');
+        $('calc-prestige-mult').textContent = '×' + state.prestige;
+        $('calc-total-val').textContent = '+' + formatEuros(getRewardPerHitCents());
 
-          innerHtml = [
-            '<div style="font-size:1.05rem;font-weight:900;color:#0f172a;margin-bottom:8px;">🧱 Estudio de Avatar PRO</div>',
-            '<div style="display:flex;align-items:center;gap:12px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;padding:10px;margin-bottom:10px;">',
-              '<div style="position:relative;width:66px;height:74px;border-radius:14px;background:' + eq.skin.bg + ';border:2.5px solid ' + eq.skin.border + ';display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 0 #0f172a;">',
-                (eq.hairIcon ? '<span style="font-size:0.85rem;line-height:1;">' + eq.hairIcon + '</span>' : ''),
-                '<span style="font-size:1.45rem;line-height:1;">' + eq.baseAv.face + '</span>',
-                '<span style="font-size:0.92rem;line-height:1;margin-top:1px;">' + eq.clothIcon + '</span>',
-                '<span style="position:absolute;top:-8px;right:-6px;font-size:0.95rem;background:' + eq.baseAv.hatBg + ';border-radius:99px;padding:1px 4px;border:1.5px solid #0f172a;">' + eq.hatIcon + '</span>',
-                (eq.accIcon ? '<span style="position:absolute;bottom:-6px;right:-5px;font-size:0.82rem;background:#0f172a;color:#fff;border-radius:99px;padding:1px 4px;">' + eq.accIcon + '</span>' : ''),
-              '</div>',
-              '<div style="flex:1;min-width:0;">',
-                '<div style="font-weight:900;font-size:0.92rem;color:#0f172a;">' + tycoon.mayorName + '</div>',
-                '<div style="font-size:0.72rem;font-weight:700;color:#475569;">Gorro: ' + eq.hatName + ' · Ropa: ' + eq.clothName + '</div>',
-                '<div style="font-size:0.72rem;font-weight:700;color:#475569;">Peinado: ' + eq.hairName + ' · Extra: ' + eq.accName + '</div>',
-                '<button type="button" id="tyc-toggle-walker" style="margin-top:5px;padding:4px 8px;border-radius:8px;border:1px solid #0284c7;background:' + (tycoon.showMayorWalker ? '#e0f2fe' : '#f1f5f9') + ';color:#0f172a;font-size:0.7rem;font-weight:900;cursor:pointer;">',
-                  (tycoon.showMayorWalker ? '🚶 Paseando en Mapa: SÍ' : '🚶 Paseando en Mapa: NO'),
-                '</button>',
-              '</div>',
-            '</div>',
-
-            '<div style="font-size:0.75rem;font-weight:900;color:#334155;margin-bottom:4px;">Título y expresión base:</div>',
-            '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:8px;">',
-              AVATAR_STYLES.map(function (av, idx) {
-                const selected = idx === (tycoon.avatarIdx % AVATAR_STYLES.length);
-                return '<button type="button" data-pickav="' + idx + '" style="padding:7px;border-radius:10px;border:2px solid ' + (selected ? '#16a34a' : '#cbd5e1') + ';background:' + (selected ? '#f0fdf4' : '#f8fafc') + ';color:#0f172a;font-weight:900;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:0.74rem;">' +
-                  '<span style="font-size:1.15rem;">' + av.hat + av.face + '</span>' +
-                  '<span>' + av.badge + '</span>' +
-                '</button>';
-              }).join(''),
-            '</div>',
-
-            '<div style="font-size:0.75rem;font-weight:900;color:#334155;margin-bottom:4px;">Color de bloque:</div>',
-            '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:8px;">',
-              SKIN_PALETTES.map(function (sk, idx) {
-                const selected = idx === ((tycoon.skinIdx || 0) % SKIN_PALETTES.length);
-                return '<button type="button" data-picksk="' + idx + '" style="padding:5px 4px;border-radius:9px;border:2px solid ' + (selected ? '#0f172a' : '#cbd5e1') + ';background:' + sk.bg + ';color:#0f172a;font-weight:900;cursor:pointer;font-size:0.7rem;">' + sk.label + '</button>';
-              }).join(''),
-            '</div>',
-
-            '<div style="font-size:0.75rem;font-weight:900;color:#334155;margin-bottom:4px;">Conjunto base:</div>',
-            '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:8px;">',
-              OUTFIT_PRESETS.map(function (ot, idx) {
-                const selected = idx === ((tycoon.outfitIdx || 0) % OUTFIT_PRESETS.length);
-                return '<button type="button" data-pickot="' + idx + '" style="padding:5px 4px;border-radius:9px;border:2px solid ' + (selected ? '#0f172a' : '#cbd5e1') + ';background:' + (selected ? '#f0fdf4' : '#f8fafc') + ';color:#0f172a;font-weight:900;cursor:pointer;font-size:0.68rem;">' + ot.icon + ' ' + ot.label + '</button>';
-              }).join(''),
-            '</div>',
-
-            '<div style="font-size:0.75rem;font-weight:900;color:#334155;margin-bottom:4px;">Armario comprado (' + ownedList.length + ' prendas):</div>',
-            ownedList.length
-              ? ('<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;">' +
-                  ownedList.map(function (w) {
-                    const isEq = tycoon.equippedWardrobe[w.slot] === w.id;
-                    return '<button type="button" data-equipw="' + w.id + '" style="padding:5px 8px;border-radius:9px;border:1.5px solid ' + (isEq ? '#16a34a' : '#cbd5e1') + ';background:' + (isEq ? '#dcfce7' : '#f8fafc') + ';color:#0f172a;font-size:0.7rem;font-weight:900;cursor:pointer;">' +
-                      w.icon + ' ' + w.name + (isEq ? ' ✓' : '') +
-                    '</button>';
-                  }).join('') +
-                '</div>')
-              : '<div style="font-size:0.72rem;color:#64748b;margin-bottom:10px;">Aún no has comprado ropa o gorros extra. Ve a <strong>👗 Tienda PRO</strong> para desbloquear muchos estilos.</div>',
-
-            '<div style="display:flex;gap:8px;">',
-              '<button type="button" class="btn-primary" id="tyc-m-goshop" style="flex:1;">👗 Ir a Tienda PRO</button>',
-              '<button type="button" class="btn-secondary" id="tyc-m-close" style="flex:1;">Cerrar</button>',
-            '</div>'
-          ].join('');
-        }
-
-        modalSlot.innerHTML = [
-          '<div style="position:fixed;inset:0;background:rgba(15,23,42,0.72);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10000;">',
-            '<div style="background:#ffffff;color:#0f172a;border-radius:20px;padding:18px;max-width:440px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:0 20px 40px rgba(0,0,0,0.35);">',
-              innerHtml,
-            '</div>',
-          '</div>'
-        ].join('');
-
-        bindInstantTap(modalSlot.querySelector('#tyc-m-close'), function () {
-          modalType = null;
-          renderDetailModal();
-        });
-        bindInstantTap(modalSlot.querySelector('#tyc-m-shopreto'), function () {
-          modalType = null;
-          activeTab = 'challenge';
-          challengeMode = 'choice';
-          currentChallenge = generateUniqueChallenge('compras');
-          renderAll();
-        });
-        bindInstantTap(modalSlot.querySelector('#tyc-m-play'), function () {
-          modalType = null;
-          activeTab = 'challenge';
-          challengeMode = 'choice';
-          currentChallenge = generateUniqueChallenge();
-          renderAll();
-        });
-        bindInstantTap(modalSlot.querySelector('#tyc-m-buy'), function () {
-          const targetId = getNextRecommendedPlot().id;
-          modalType = null;
-          buyOrUpgradePlot(targetId);
-        });
-        bindInstantTap(modalSlot.querySelector('#tyc-m-goshop'), function () {
-          modalType = null;
-          activeTab = 'shop';
-          shopSection = 'wardrobe';
-          renderAll();
-        });
-        bindInstantTap(modalSlot.querySelector('#tyc-toggle-walker'), function () {
-          tycoon.showMayorWalker = !tycoon.showMayorWalker;
-          rebuildWalkers();
-          refreshTopHud();
-          renderDetailModal();
-        });
-        modalSlot.querySelectorAll('[data-pickav]').forEach(function (btn) {
-          bindInstantTap(btn, function () {
-            const idx = parseInt(btn.getAttribute('data-pickav'), 10);
-            tycoon.avatarIdx = idx;
-            tycoon.mayorName = AVATAR_STYLES[idx].badge;
-            rebuildWalkers();
-            playTone('build');
-            refreshTopHud();
-            renderDetailModal();
-          });
-        });
-        modalSlot.querySelectorAll('[data-picksk]').forEach(function (btn) {
-          bindInstantTap(btn, function () {
-            tycoon.skinIdx = parseInt(btn.getAttribute('data-picksk'), 10);
-            playTone('build');
-            refreshTopHud();
-            renderDetailModal();
-          });
-        });
-        modalSlot.querySelectorAll('[data-pickot]').forEach(function (btn) {
-          bindInstantTap(btn, function () {
-            tycoon.outfitIdx = parseInt(btn.getAttribute('data-pickot'), 10);
-            rebuildWalkers();
-            playTone('build');
-            refreshTopHud();
-            renderDetailModal();
-          });
-        });
-        modalSlot.querySelectorAll('[data-equipw]').forEach(function (btn) {
-          bindInstantTap(btn, function () {
-            buyOrEquipWardrobe(btn.getAttribute('data-equipw'));
-            renderDetailModal();
-          });
-        });
+        const m = $('modal-streak');
+        m.style.display = 'flex';
       }
 
-      function renderCityView() {
-        const pinsHtml = PLOTS_DEF.map(function (p) {
-          const lv = tycoon.levels[p.id] || 0;
-          const cost = getPlotCost(p);
-          const canAfford = tycoon.euros + 0.0001 >= cost;
-          const vis = getBuildingVisual(p, lv);
-          const isSel = tycoon.selectedPlotId === p.id;
-          const towerHtml = lv > 0
-            ? ('<div class="tyc4-plot-tower" style="height:' + vis.heightPx + 'px;background:' + p.color + ';">' + vis.art + '</div>')
-            : ('<span style="font-size:1.05rem;line-height:1.1;">' + vis.art + '</span>');
+      function openBuildingsModal() {
+        const builtCount = getBuiltCount();
+        const totalLvl = getCityTotalLevel();
+        $('bldg-modal-built').textContent = builtCount + ' / 10';
+        $('bldg-modal-level').textContent = totalLvl;
+
+        const unbuilt = BUILDINGS.find(function (b) { return (state.levels[b.id] || 0) === 0; });
+        let targetB = unbuilt;
+        if (!targetB) {
+          targetB = BUILDINGS.slice().sort(function (a, b) { return getUpgradeCostCents(a) - getUpgradeCostCents(b); })[0];
+        }
+
+        const targetLvl = state.levels[targetB.id] || 0;
+        const targetCost = getUpgradeCostCents(targetB);
+        const canAfford = state.eurosCents >= targetCost;
+        const missing = Math.max(0, targetCost - state.eurosCents);
+
+        $('next-build-icon').textContent = targetB.icon;
+        $('next-build-title').textContent = targetLvl === 0
+          ? ('Construir ' + targetB.name + ' (' + targetB.subject + ')')
+          : ('Subir ' + targetB.name + ' a Nivel ' + (targetLvl + 1));
+        $('next-build-status').textContent = canAfford
+          ? ('Coste: ' + formatEuros(targetCost) + ' · Tienes: ' + formatEuros(state.eurosCents) + ' (¡Ya puedes construirlo!)')
+          : ('Coste: ' + formatEuros(targetCost) + ' · Tienes: ' + formatEuros(state.eurosCents) + ' (Te faltan ' + formatEuros(missing) + ')');
+
+        const actionBtn = $('btn-next-build-action');
+        if (canAfford) {
+          actionBtn.style.background = '#10b981';
+          actionBtn.style.borderColor = '#047857';
+          actionBtn.style.boxShadow = '0 3px 0 #15803d';
+          actionBtn.style.color = '#020617';
+          actionBtn.textContent = targetLvl === 0
+            ? ('🏗️ Construir ' + targetB.name + ' por ' + formatEuros(targetCost))
+            : ('⬆️ Mejorar a Nv.' + (targetLvl + 1) + ' por ' + formatEuros(targetCost));
+          actionBtn.onclick = function () {
+            $('modal-buildings').style.display = 'none';
+            purchaseBuilding(targetB.id);
+          };
+        } else {
+          actionBtn.style.background = '#fbbf24';
+          actionBtn.style.borderColor = '#d97706';
+          actionBtn.style.boxShadow = '0 3px 0 #b45309';
+          actionBtn.style.color = '#020617';
+          actionBtn.textContent = '🎯 Jugar reto de ' + targetB.subject + ' para ganar ' + formatEuros(missing);
+          actionBtn.onclick = function () {
+            $('modal-buildings').style.display = 'none';
+            state.selectedPlotId = targetB.id;
+            openQuizModal(targetB.id);
+          };
+        }
+
+        const listEl = $('bldg-modal-list');
+        listEl.innerHTML = BUILDINGS.map(function (b) {
+          const lvl = state.levels[b.id] || 0;
+          const cost = getUpgradeCostCents(b);
+          const bonus = lvl === 0 ? b.bonusCents * state.prestige : getBuildingHitBonusCents(b);
+          return [
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;padding:6px 10px;border-radius:12px;border:1px solid #e2e8f0;font-size:0.75rem;">',
+              '<div style="display:flex;align-items:center;gap:8px;min-width:0;"><span style="font-size:1rem;flex-shrink:0;">' + b.icon + '</span><div style="min-width:0;"><div style="font-weight:900;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + b.name + '</div><div style="font-size:10px;font-weight:700;color:' + (lvl === 0 ? '#b45309' : '#047857') + ';">' + (lvl === 0 ? ('Solar · Daría +' + formatEuros(bonus) + '/acierto') : ('Nivel ' + lvl + ' · Aporta +' + formatEuros(bonus) + '/acierto')) + '</div></div></div>',
+              '<span style="font-weight:900;font-size:11px;padding:4px 8px;border-radius:8px;flex-shrink:0;background:' + (state.eurosCents >= cost ? '#dcfce7' : '#f1f5f9') + ';color:' + (state.eurosCents >= cost ? '#14532d' : '#475569') + ';">' + formatEuros(cost) + '</span>',
+            '</div>'
+          ].join('');
+        }).join('');
+
+        const m = $('modal-buildings');
+        m.style.display = 'flex';
+      }
+
+      function purchaseBuilding(buildingId) {
+        const b = BUILDINGS.find(function (x) { return x.id === buildingId; });
+        if (!b) return;
+        const cost = getUpgradeCostCents(b);
+        if (state.eurosCents < cost) return;
+        state.eurosCents -= cost;
+        state.totalSpentCents = (state.totalSpentCents || 0) + cost;
+        state.levels[b.id] = (state.levels[b.id] || 0) + 1;
+        state.selectedPlotId = b.id;
+        recordTransaction('out', b.name + ' (Nv.' + state.levels[b.id] + ')', cost);
+        sfxBuild();
+        saveState();
+        renderHUD();
+        renderCityMapSVG();
+        renderPlotsGrid(b.id);
+        showToast('🏗️ ¡' + b.name + ' Nv.' + state.levels[b.id] + '! Ahora ganas ' + formatEuros(getRewardPerHitCents()) + ' por acierto');
+      }
+
+      function renderPlotsGrid(animatedId) {
+        const grid = $('plots-grid');
+        grid.innerHTML = BUILDINGS.map(function (b) {
+          const lvl = state.levels[b.id] || 0;
+          const costCents = getUpgradeCostCents(b);
+          const canAfford = state.eurosCents >= costCents;
+          const isSelected = state.selectedPlotId === b.id;
+          const bonusCents = getBuildingHitBonusCents(b);
 
           return [
-            '<button type="button" class="tyc4-plot-pin" data-mapplot="' + p.id + '" style="left:' + p.x + '%;top:' + p.y + '%;background:' + vis.badgeBg + ';border-color:' + (isSel ? '#ffffff' : (canAfford ? '#4ade80' : vis.color)) + ';">',
-              '<span style="font-size:0.54rem;font-weight:900;color:' + vis.color + ';white-space:nowrap;">' + vis.stage + '</span>',
-              towerHtml,
-              '<span style="font-size:0.54rem;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;">' + p.short + '</span>',
-              '<span style="font-size:0.54rem;font-weight:800;color:' + (canAfford ? '#86efac' : '#fde047') + ';white-space:nowrap;">' + fmtEur(cost) + '</span>',
-            '</button>'
+            '<div class="' + (animatedId === b.id ? 'build-pop ' : '') + '" style="border-radius:16px;padding:10px;border:2px solid ' + (lvl === 0 ? '#d97706' : '#0f172a') + ';border-bottom-width:4px;background:' + (lvl === 0 ? '#fffbeb' : '#ffffff') + ';display:flex;flex-direction:column;justify-content:space-between;gap:6px;box-shadow:0 4px 6px -1px rgba(0,0,0,0.1);' + (isSelected ? 'outline:2px solid #fcd34d;' : '') + '">',
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:4px;"><span style="font-size:9px;font-weight:900;padding:2px 6px;border-radius:4px;background:' + (lvl === 0 ? '#fcd34d' : '#0f172a') + ';color:' + (lvl === 0 ? '#451a03' : '#ffffff') + ';">' + (lvl === 0 ? 'SOLAR' : ('NV. ' + lvl)) + '</span><span style="font-size:1rem;">' + b.icon + '</span></div>',
+              '<div><div style="font-size:0.75rem;font-weight:900;color:#0f172a;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + b.name + '</div><div style="font-size:10px;font-weight:700;color:#64748b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + b.subject + '</div><div style="font-size:11px;font-weight:800;margin-top:2px;color:' + (lvl === 0 ? '#92400e' : '#047857') + ';">' + (lvl === 0 ? ('+' + formatEuros(b.bonusCents * state.prestige) + ' / acierto') : ('⚡ +' + formatEuros(bonusCents) + ' / acierto')) + '</div></div>',
+              '<div style="display:flex;flex-direction:column;gap:4px;padding-top:2px;">',
+                '<button type="button" data-action="buy-plot" data-building-id="' + b.id + '" ' + (!canAfford ? 'disabled' : '') + ' class="roblox-btn" style="width:100%;padding:6px;border-radius:12px;border:2px solid ' + (canAfford ? '#047857' : '#94a3b8') + ';background:' + (canAfford ? '#10b981' : '#e2e8f0') + ';color:' + (canAfford ? '#020617' : '#64748b') + ';font-weight:900;font-size:11px;box-shadow:0 2px 0 rgba(15,23,42,0.35);">' + (lvl === 0 ? ('Comprar ' + formatEuros(costCents)) : ('Mejorar ' + formatEuros(costCents))) + '</button>',
+                '<button type="button" data-action="practice-plot" data-building-id="' + b.id + '" class="roblox-btn" style="width:100%;padding:4px 6px;border-radius:8px;border:1px solid #38bdf8;background:#e0f2fe;color:#082f49;font-weight:800;font-size:10px;">🎯 Ganar € aquí</button>',
+              '</div>',
+            '</div>'
           ].join('');
         }).join('');
+      }
 
-        const walkersHtml = walkerEntities.map(function (w) {
-          const mayorCls = w.kind === 'mayor' ? ' is-mayor' : '';
-          return '<div class="tyc4-walker' + mayorCls + '" data-walker="1" title="' + (w.label || '') + '" style="left:' + w.x + '%;top:' + w.y + '%;">' + w.emoji + '</div>';
+      function renderShopList() {
+        const list = $('shop-list');
+        list.innerHTML = SHOP_UPGRADES.map(function (u) {
+          const curLvl = state.upgrades[u.id] || 0;
+          const isMax = curLvl >= u.maxLevel;
+          const costCents = Math.round((u.baseCostCents * Math.pow(u.scale, curLvl)) / 25) * 25;
+          const canBuy = !isMax && state.eurosCents >= costCents;
+
+          return [
+            '<div style="background:#f8fafc;border-radius:16px;padding:12px;border:2px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:10px;">',
+              '<div style="display:flex;align-items:center;gap:10px;min-width:0;"><div style="width:44px;height:44px;border-radius:12px;background:#e0e7ff;border:2px solid #a5b4fc;display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0;">' + u.icon + '</div><div style="min-width:0;"><div style="font-weight:900;color:#0f172a;font-size:0.875rem;line-height:1.2;">' + u.name + ' <span style="display:inline-block;font-size:10px;background:#4f46e5;color:#fff;padding:2px 6px;border-radius:9999px;">Nv.' + curLvl + '/' + u.maxLevel + '</span></div><p style="font-size:11px;font-weight:600;color:#475569;margin:2px 0 0;line-height:1.35;">' + u.desc + '</p></div></div>',
+              '<button type="button" data-action="buy-shop" data-upgrade-id="' + u.id + '" ' + (!canBuy ? 'disabled' : '') + ' class="roblox-btn" style="flex-shrink:0;padding:10px 12px;border-radius:12px;font-weight:900;font-size:0.75rem;border:2px solid ' + (isMax ? '#cbd5e1' : '#047857') + ';background:' + (isMax ? '#e2e8f0' : '#10b981') + ';color:' + (isMax ? '#64748b' : '#020617') + ';' + (!isMax ? 'box-shadow:0 3px 0 #15803d;' : '') + '">' + (isMax ? 'MÁX' : formatEuros(costCents)) + '</button>',
+            '</div>'
+          ].join('');
         }).join('');
+      }
 
-        const mapToggleBtn = [
-          '<button type="button" id="tyc-toggle-map" class="tyc4-map-btn">',
-            '<span>🗺️ ' + (tycoon.mapExpanded ? 'Ocultar Mapa Amplio 2.5D de Ciudad Euro' : 'Mapa Amplio 2.5D de Ciudad Euro (Calles, Rotonda y Edificios)') + '</span>',
-            '<span style="background:rgba(15,23,42,0.55);padding:3px 9px;border-radius:99px;font-size:0.74rem;">' + (tycoon.mapExpanded ? '▲ Desplegado' : '▼ Abrir Mapa') + '</span>',
-          '</button>'
-        ].join('');
+      function renderRebirthView() {
+        const cityLvl = getCityTotalLevel();
+        const req = 12 + (state.prestige - 1) * 10;
+        const nextMult = state.prestige + 1;
+        $('rebirth-req-lvl').textContent = req;
+        $('rebirth-target-lvl').textContent = req;
+        $('rebirth-cur-lvl').textContent = cityLvl;
+        $('rebirth-next-mult').textContent = nextMult;
+        $('rebirth-preview-mult').textContent = nextMult;
+        $('btn-do-rebirth').disabled = cityLvl < req;
+      }
 
-        const mapFrameHtml = tycoon.mapExpanded
-          ? [
-              '<div style="background:rgba(15,23,42,0.78);border:1.5px solid #334155;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px;">',
-                '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">',
-                  '<span style="font-size:0.8rem;font-weight:900;color:#bbf7d0;">🛣️ Metrópolis 2.5D · ' + (tycoon.showMayorWalker ? 'Tu avatar pasea con brillo dorado' : 'Avatar oculto en el mapa') + '</span>',
-                  '<span style="font-size:0.72rem;font-weight:800;color:#fde047;">🚶 ' + getPeopleCount() + ' personas · 🐾 ' + getAnimalsCount() + ' animales · ' + PLOTS_DEF.length + ' parcelas</span>',
-                '</div>',
-                (lastMapClickMsg ? '<div style="background:#172554;border:1px solid #60a5fa;color:#dbeafe;border-radius:10px;padding:6px 10px;font-size:0.75rem;font-weight:800;">' + lastMapClickMsg + '</div>' : ''),
-                '<div class="tyc4-map-frame">',
-                  '<div class="tyc4-sky-strip"></div>',
-                  '<div class="tyc4-balloon">🎈</div>',
-                  '<div class="tyc4-road-h1"></div>',
-                  '<div class="tyc4-road-h2"></div>',
-                  '<div class="tyc4-road-v1"></div>',
-                  '<div class="tyc4-road-v2"></div>',
-                  '<div class="tyc4-car">🚗</div>',
-                  '<div class="tyc4-car2">🚕</div>',
-                  '<div class="tyc4-roundabout">⛲</div>',
-                  pinsHtml,
-                  '<div id="tyc-walkers-layer">' + walkersHtml + '</div>',
-                '</div>',
-              '</div>'
-            ].join('')
-          : '';
+      function renderAvatarView() {
+        renderRobloxAvatarSVG($('editor-avatar-svg'), true);
+        $('input-player-name').value = state.playerName;
+        $('stat-solved').textContent = state.uniqueSolved;
+        $('stat-best-streak').textContent = state.bestStreak;
+        $('stat-total-earned').textContent = formatEuros(state.totalEarnedCents);
 
-        const cardsHeaderHtml = [
-          '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:rgba(22,101,52,0.45);border:1.5px solid #4ade80;border-radius:14px;padding:10px 12px;">',
-            '<div style="font-weight:900;font-size:0.92rem;color:#fff;">🏗️ Parcelas de Construcción (4º Primaria)</div>',
-            '<div style="font-size:0.76rem;font-weight:800;color:#dcfce7;">' + PLOTS_DEF.length + ' edificios · Cada nivel sube tu premio por acierto</div>',
-          '</div>'
-        ].join('');
-
-        const cardsHtml = [
-          '<div class="tyc4-plots-grid">',
-            PLOTS_DEF.map(function (p) {
-              const lv = tycoon.levels[p.id] || 0;
-              const cost = getPlotCost(p);
-              const canAfford = tycoon.euros + 0.0001 >= cost;
-              return [
-                '<div style="background:#0f172a;border:2px solid ' + (canAfford ? '#22c55e' : '#334155') + ';border-radius:14px;padding:11px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0;">',
-                  '<div>',
-                    '<div style="display:flex;justify-content:space-between;align-items:center;">',
-                      '<span style="font-size:1.3rem;">' + p.icon + '</span>',
-                      '<span style="background:' + (lv > 0 ? '#14532d' : '#1e293b') + ';color:' + (lv > 0 ? '#86efac' : '#f8fafc') + ';padding:2px 8px;border-radius:99px;font-size:0.7rem;font-weight:900;">' + (lv > 0 ? ('NV. ' + lv) : 'SOLAR') + '</span>',
-                    '</div>',
-                    '<div style="font-size:0.92rem;font-weight:900;color:#fff;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + p.name + '</div>',
-                    '<div style="font-size:0.72rem;color:#94a3b8;font-weight:700;">Suma +' + fmtEur(p.perHit) + ' por acierto</div>',
-                  '</div>',
-                  '<button type="button" data-buyplot="' + p.id + '" style="width:100%;padding:8px 6px;border-radius:10px;border:none;cursor:pointer;font-weight:900;font-size:0.76rem;background:' + (canAfford ? '#16a34a' : '#2563eb') + ';color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">',
-                    (canAfford ? (lv === 0 ? 'Construir · ' : 'Mejorar · ') + fmtEur(cost) : 'Reto ' + p.icon + ' (Faltan ' + fmtEur(cost - tycoon.euros) + ')'),
-                  '</button>',
-                '</div>'
-              ].join('');
-            }).join(''),
-          '</div>'
-        ].join('');
-
-        bodyEl.innerHTML = mapToggleBtn + mapFrameHtml + cardsHeaderHtml + cardsHtml;
-
-        bindInstantTap(bodyEl.querySelector('#tyc-toggle-map'), function () {
-          tycoon.mapExpanded = !tycoon.mapExpanded;
-          saveTycoon();
-          renderCityView();
-        });
-
-        bodyEl.querySelectorAll('[data-mapplot]').forEach(function (b) {
-          bindInstantTap(b, function () {
-            buyOrUpgradePlot(b.getAttribute('data-mapplot'));
+        const skins = ['#fde047', '#fed7aa', '#d97706', '#93c5fd', '#86efac'];
+        $('picker-skin').innerHTML = skins.map(function (c) {
+          return '<button type="button" data-skin="' + c + '" style="height:36px;border-radius:12px;border:2px solid ' + (state.avatar.skin === c ? '#0f172a' : '#cbd5e1') + ';background:' + c + ';cursor:pointer;' + (state.avatar.skin === c ? 'transform:scale(1.05);' : '') + '"></button>';
+        }).join('');
+        $all('[data-skin]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            state.avatar.skin = b.getAttribute('data-skin');
+            renderAvatarView();
           });
         });
-        bodyEl.querySelectorAll('[data-buyplot]').forEach(function (b) {
-          bindInstantTap(b, function () {
-            buyOrUpgradePlot(b.getAttribute('data-buyplot'));
+
+        const hats = [
+          { id: 'cap_blue', label: '🧢 Gorra' },
+          { id: 'crown', label: '👑 Rey' },
+          { id: 'headphones', label: '🎧 DJ' },
+          { id: 'viking', label: '🛡️ Casco' },
+          { id: 'none', label: '🟨 Libre' }
+        ];
+        $('picker-hat').innerHTML = hats.map(function (h) {
+          return '<button type="button" data-hat="' + h.id + '" style="padding:8px 4px;border-radius:12px;border:2px solid ' + (state.avatar.hat === h.id ? '#0284c7' : '#e2e8f0') + ';background:' + (state.avatar.hat === h.id ? '#e0f2fe' : '#f8fafc') + ';font-size:11px;font-weight:800;cursor:pointer;">' + h.label + '</button>';
+        }).join('');
+        $all('[data-hat]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            state.avatar.hat = b.getAttribute('data-hat');
+            renderAvatarView();
+          });
+        });
+
+        const faces = [
+          { id: 'smile', label: '😊 Feliz' },
+          { id: 'cool', label: '😎 Pro' },
+          { id: 'hero', label: '😁 Épico' },
+          { id: 'wink', label: '😉 Guiño' }
+        ];
+        $('picker-face').innerHTML = faces.map(function (f) {
+          return '<button type="button" data-face="' + f.id + '" style="padding:8px 4px;border-radius:12px;border:2px solid ' + (state.avatar.face === f.id ? '#0284c7' : '#e2e8f0') + ';background:' + (state.avatar.face === f.id ? '#e0f2fe' : '#f8fafc') + ';font-size:11px;font-weight:800;cursor:pointer;">' + f.label + '</button>';
+        }).join('');
+        $all('[data-face]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            state.avatar.face = b.getAttribute('data-face');
+            renderAvatarView();
+          });
+        });
+
+        const shirts = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#f59e0b', '#0f172a'];
+        $('picker-shirt').innerHTML = shirts.map(function (c) {
+          return '<button type="button" data-shirt="' + c + '" style="height:36px;border-radius:12px;border:2px solid ' + (state.avatar.shirt === c ? '#0f172a' : '#fff') + ';background:' + c + ';cursor:pointer;' + (state.avatar.shirt === c ? 'transform:scale(1.05);' : '') + '"></button>';
+        }).join('');
+        $all('[data-shirt]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            state.avatar.shirt = b.getAttribute('data-shirt');
+            renderAvatarView();
           });
         });
       }
 
-      function applyChallengeReward(isCorrect, correctAnswerText) {
-        let answered = false;
-        return function finish(ok) {
-          if (answered) return;
-          answered = true;
-          const fb = bodyEl.querySelector('#tyc-q-fb');
-          if (!fb) return;
-          fb.style.display = 'block';
-
-          if (ok) {
-            tycoon.streak++;
-            if (tycoon.streak > tycoon.bestStreak) tycoon.bestStreak = tycoon.streak;
-            const rewardEur = getRewardPerHit(currentChallenge.isShop);
-            let streakBonus = 0;
-            let bonusNote = '';
-            if (tycoon.streak % 5 === 0) {
-              streakBonus = rewardEur;
-              bonusNote = ' + Cofre Racha ×5 (+' + fmtEur(streakBonus) + ')';
-            } else if (tycoon.streak % 3 === 0) {
-              streakBonus = Math.round(rewardEur * 0.5 * 100) / 100;
-              bonusNote = ' + Extra Racha ×3 (+' + fmtEur(streakBonus) + ')';
-            }
-            const totalEarnedNow = Math.round((rewardEur + streakBonus) * 100) / 100;
-            tycoon.euros = Math.round((tycoon.euros + totalEarnedNow) * 100) / 100;
-            tycoon.totalEarned = Math.round((tycoon.totalEarned + totalEarnedNow) * 100) / 100;
-            logHistory('Acierto: +' + fmtEur(totalEarnedNow) + (bonusNote ? ' (Racha)' : ''));
-            playTone('ok');
-            api.addPoints(15, currentChallenge.subj);
-            fb.className = 'feedback-box visible is-correct';
-            fb.innerHTML = '<div class="feedback-header">🎉 ¡Cobras +' + fmtEur(totalEarnedNow) + bonusNote + '!</div><div>' + currentChallenge.exp + '</div><div style="margin-top:8px;"><button type="button" class="btn-primary" id="tyc-next-q" style="max-width:240px;">Siguiente reto ➔</button></div>';
-          } else {
-            tycoon.streak = 0;
-            playTone('err');
-            fb.className = 'feedback-box visible is-wrong';
-            fb.innerHTML = '<div class="feedback-header">💡 Respuesta correcta: ' + correctAnswerText + '</div><div>' + currentChallenge.exp + '</div><div style="margin-top:8px;"><button type="button" class="btn-secondary" id="tyc-next-q" style="max-width:240px;">Nueva pregunta ➔</button></div>';
-          }
-
-          refreshTopHud();
-          const nxt = fb.querySelector('#tyc-next-q');
-          if (nxt) {
-            bindInstantTap(nxt, function () {
-              challengeMode = 'choice';
-              currentChallenge = generateUniqueChallenge();
-              renderChallengeView();
-            });
-          }
-        };
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $('toast-banner');
+        el.textContent = msg;
+        el.style.opacity = '1';
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.style.opacity = '0'; }, 2400);
       }
 
-      function renderChallengeView() {
-        if (!currentChallenge) currentChallenge = generateUniqueChallenge();
+      function applyCityFilterUI() {
+        const mapW = $('city-map-wrapper');
+        const plotsW = $('city-plots-wrapper');
+        mapW.style.display = (state.cityFilter === 'both' || state.cityFilter === 'map') ? 'block' : 'none';
+        plotsW.style.display = (state.cityFilter === 'both' || state.cityFilter === 'plots') ? 'block' : 'none';
+
+        $all('.city-filter-btn').forEach(function (btn) {
+          const isAct = btn.getAttribute('data-city-filter') === state.cityFilter;
+          btn.style.background = isAct ? '#0f172a' : '#f1f5f9';
+          btn.style.color = isAct ? '#ffffff' : '#334155';
+        });
+      }
+
+      /* ===================================================================
+         9. DELEGACIÓN DE EVENTOS TÁCTILES INFALIBLE (COMPRAS, MAPA, TIENDA)
+         =================================================================== */
+      $('plots-grid').addEventListener('click', function (e) {
+        const buyBtn = e.target.closest('[data-action="buy-plot"]');
+        if (buyBtn && !buyBtn.disabled) {
+          const id = buyBtn.getAttribute('data-building-id');
+          purchaseBuilding(id);
+          return;
+        }
+
+        const pracBtn = e.target.closest('[data-action="practice-plot"]');
+        if (pracBtn) {
+          const id = pracBtn.getAttribute('data-building-id');
+          state.selectedPlotId = id;
+          renderCityMapSVG();
+          renderPlotsGrid();
+          openQuizModal(id);
+        }
+      });
+
+      $('city-world-svg').addEventListener('click', function (e) {
+        const node = e.target.closest('[data-map-plot]');
+        if (!node) return;
+        const id = node.getAttribute('data-map-plot');
+        const b = BUILDINGS.find(function (x) { return x.id === id; });
+        if (!b) return;
+        state.selectedPlotId = id;
+        const cost = getUpgradeCostCents(b);
+        if (state.eurosCents >= cost) {
+          purchaseBuilding(id);
+        } else {
+          renderCityMapSVG();
+          renderPlotsGrid();
+          openQuizModal(b.id);
+        }
+      });
+
+      $('shop-list').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-action="buy-shop"]');
+        if (!btn || btn.disabled) return;
+        const id = btn.getAttribute('data-upgrade-id');
+        const u = SHOP_UPGRADES.find(function (x) { return x.id === id; });
+        if (!u) return;
+        const curLvl = state.upgrades[id] || 0;
+        if (curLvl >= u.maxLevel) return;
+        const cost = Math.round((u.baseCostCents * Math.pow(u.scale, curLvl)) / 25) * 25;
+        if (state.eurosCents >= cost) {
+          state.eurosCents -= cost;
+          state.totalSpentCents = (state.totalSpentCents || 0) + cost;
+          state.upgrades[id] = curLvl + 1;
+          recordTransaction('out', 'Mejora: ' + u.name + ' (Nv.' + state.upgrades[id] + ')', cost);
+          sfxBuild();
+          saveState();
+          renderHUD();
+          renderShopList();
+          renderPlotsGrid();
+          showToast('🏦 ¡' + u.name + ' mejorado a Nv.' + state.upgrades[id] + '!');
+        }
+      });
+
+      /* ===================================================================
+         10. MODAL DE RETOS, TECLADO DE EUROS Y CAJA REGISTRADORA
+         =================================================================== */
+      function openQuizModal(subjId) {
+        activeQuizSubj = subjId || 'mixto';
+        const modal = $('modal-quiz');
+        modal.style.display = 'flex';
+        loadNextQuestion();
+      }
+
+      function closeQuizModal() {
+        const modal = $('modal-quiz');
+        modal.style.display = 'none';
+      }
+
+      function completeStep(isCorrect, correctLabel) {
+        questionLocked = true;
+        const fb = $('quiz-feedback');
+        fb.style.display = 'block';
+        if (isCorrect) {
+          const reward = getRewardPerHitCents();
+          state.streak += 1;
+          if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+          state.uniqueSolved += 1;
+
+          let streakBonusCents = 0;
+          let bonusTag = '';
+          if (state.streak % 5 === 0) {
+            streakBonusCents = reward;
+            bonusTag = ' + Cofre Racha ×5 (' + formatEuros(streakBonusCents) + ')';
+          } else if (state.streak % 3 === 0) {
+            streakBonusCents = Math.round((reward * 0.5) / 5) * 5;
+            bonusTag = ' + Extra Racha ×3 (' + formatEuros(streakBonusCents) + ')';
+          }
+
+          const totalEarnedNow = reward + streakBonusCents;
+          state.eurosCents += totalEarnedNow;
+          state.totalEarnedCents += totalEarnedNow;
+          const bMeta = BUILDINGS.find(function (b) { return b.id === currentQuestion.subj; });
+          recordTransaction('in', 'Reto ' + (bMeta ? bMeta.subject : '4º') + (bonusTag ? ' (Racha)' : ''), totalEarnedNow);
+          sfxCash();
+          api.addPoints(15, currentQuestion.subj || 'mates');
+
+          fb.style.background = '#ecfdf5';
+          fb.style.borderColor = '#34d399';
+          fb.style.color = '#064e3b';
+          $('quiz-fb-title').textContent = '💶 ¡Correcto! +' + formatEuros(reward) + bonusTag;
+          $('quiz-fb-expl').textContent = currentQuestion.expl;
+        } else {
+          state.streak = 0;
+          sfxWrong();
+          fb.style.background = '#fff1f2';
+          fb.style.borderColor = '#fb7185';
+          fb.style.color = '#881337';
+          $('quiz-fb-title').textContent = '💡 Respuesta correcta: ' + correctLabel;
+          $('quiz-fb-expl').textContent = currentQuestion.expl;
+        }
+
+        saveState();
+        renderHUD();
+        renderPlotsGrid();
+      }
+
+      function loadNextQuestion() {
+        questionLocked = false;
         keypadBuffer = '';
         cashBuilderCents = 0;
-        const letters = ['A', 'B', 'C', 'D'];
+        currentQuestion = buildUniqueQuestion(activeQuizSubj);
 
-        let modeBodyHtml = '';
-        if (currentChallenge.mode === 'keypad_int' || currentChallenge.mode === 'keypad_eur') {
-          const isEur = currentChallenge.mode === 'keypad_eur';
-          modeBodyHtml = [
-            '<div style="display:flex;flex-direction:column;align-items:center;gap:8px;max-width:340px;margin:0 auto;">',
-              '<div style="width:100%;background:#020617;border:2px solid #38bdf8;border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;">',
-                '<span id="tyc-kp-disp" style="font-size:1.5rem;font-weight:900;color:#4ade80;">0</span>',
-                '<span style="font-size:1rem;font-weight:900;color:#fde047;">' + (isEur ? '€' : 'NUM') + '</span>',
-              '</div>',
-              '<div id="tyc-kp-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;">',
-                ['1','2','3','4','5','6','7','8','9',',','0','⌫'].map(function (k) {
-                  return '<button type="button" data-tkp="' + k + '" style="padding:10px;border-radius:10px;border:1.5px solid #475569;background:#1e293b;color:#fff;font-weight:900;font-size:1rem;cursor:pointer;">' + k + '</button>';
-                }).join(''),
-              '</div>',
-              '<button type="button" id="tyc-kp-ok" class="btn-primary" style="width:100%;">✔ Comprobar Respuesta</button>',
-            '</div>'
-          ].join('');
-        } else if (currentChallenge.mode === 'cash_builder') {
-          modeBodyHtml = [
-            '<div style="display:flex;flex-direction:column;gap:8px;max-width:440px;margin:0 auto;">',
-              '<div style="background:#022c22;border:2px solid #34d399;border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;">',
-                '<span style="font-size:0.78rem;font-weight:800;color:#a7f3d0;">En el mostrador:</span>',
-                '<span id="tyc-cash-sum" style="font-size:1.15rem;font-weight:900;color:#4ade80;">0,00 €</span>',
-              '</div>',
-              '<div id="tyc-cash-denoms" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">',
-                [
-                  { l: '20 €', c: 2000 }, { l: '10 €', c: 1000 }, { l: '5 €', c: 500 }, { l: '2 €', c: 200 },
-                  { l: '1 €', c: 100 }, { l: '50 c.', c: 50 }, { l: '20 c.', c: 20 }, { l: '10 c.', c: 10 }
-                ].map(function (d) {
-                  return '<button type="button" data-tcash="' + d.c + '" style="padding:8px 4px;border-radius:10px;border:1.5px solid #fbbf24;background:#fef3c7;color:#0f172a;font-weight:900;font-size:0.78rem;cursor:pointer;">' + d.l + '</button>';
-                }).join(''),
-              '</div>',
-              '<div style="display:flex;gap:8px;">',
-                '<button type="button" id="tyc-cash-clr" class="btn-secondary" style="flex:1;">🗑️ Vaciar</button>',
-                '<button type="button" id="tyc-cash-ok" class="btn-primary" style="flex:1;">💶 Entregar Dinero</button>',
-              '</div>',
-            '</div>'
-          ].join('');
+        const bMeta = BUILDINGS.find(function (b) { return b.id === currentQuestion.subj; }) || BUILDINGS[0];
+        $('quiz-subj-icon').textContent = bMeta.icon;
+        $('quiz-subj-title').textContent = bMeta.subject;
+        $('quiz-topic-badge').textContent = currentQuestion.topic;
+        $('quiz-reward-preview').textContent = '+' + formatEuros(getRewardPerHitCents());
+        $('quiz-streak-pill').textContent = '🔥 Racha ' + state.streak;
+        $('quiz-question-text').textContent = currentQuestion.q;
+
+        const storyBox = $('quiz-story-box');
+        if (currentQuestion.story) {
+          storyBox.textContent = currentQuestion.story;
+          storyBox.style.display = 'block';
         } else {
-          modeBodyHtml = [
-            '<div class="options-grid" id="tyc-opts">',
-              (currentChallenge.opts || []).map(function (opt, idx) {
-                return '<button type="button" class="option-btn" data-topt="' + idx + '"><span class="option-letter">' + letters[idx] + '</span><span>' + opt + '</span></button>';
-              }).join(''),
-            '</div>'
-          ].join('');
+          storyBox.style.display = 'none';
         }
 
-        bodyEl.innerHTML = [
-          '<div style="background:#0f172a;border:1.5px solid #334155;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0;">',
-            '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">',
-              '<span style="background:#1d4ed8;color:#fff;padding:4px 10px;border-radius:99px;font-size:0.74rem;font-weight:800;">' + currentChallenge.tag + '</span>',
-              '<div style="display:flex;gap:6px;flex-wrap:wrap;">',
-                '<button type="button" id="tyc-only-mates" class="mode-btn" style="padding:5px 8px;font-size:0.7rem;">🧮 Mates/Vueltas</button>',
-                '<button type="button" id="tyc-mode-kp" class="mode-btn" style="padding:5px 8px;font-size:0.7rem;">⌨️ Teclado</button>',
-                '<button type="button" id="tyc-mode-cash" class="mode-btn" style="padding:5px 8px;font-size:0.7rem;">💶 Caja</button>',
-                '<button type="button" id="tyc-new-q" class="mode-btn" style="padding:5px 8px;font-size:0.7rem;">🔀 Otra</button>',
-              '</div>',
-            '</div>',
-            '<div style="font-size:1.05rem;font-weight:900;color:#f8fafc;">' + currentChallenge.q + '</div>',
-            modeBodyHtml,
-            '<div id="tyc-q-fb" class="feedback-box" style="display:none;"></div>',
-          '</div>'
-        ].join('');
-
-        bindInstantTap(bodyEl.querySelector('#tyc-only-mates'), function () {
-          currentChallenge = generateUniqueChallenge('mates');
-          renderChallengeView();
-        });
-        bindInstantTap(bodyEl.querySelector('#tyc-mode-kp'), function () {
-          currentChallenge = generateUniqueChallenge(null, api.randInt(0, 1) ? 'keypad_int' : 'keypad_eur');
-          renderChallengeView();
-        });
-        bindInstantTap(bodyEl.querySelector('#tyc-mode-cash'), function () {
-          currentChallenge = generateUniqueChallenge('compras', 'cash_builder');
-          renderChallengeView();
-        });
-        bindInstantTap(bodyEl.querySelector('#tyc-new-q'), function () {
-          currentChallenge = generateUniqueChallenge();
-          renderChallengeView();
-        });
-
-        const finishFn = applyChallengeReward(false, String(currentChallenge.ans));
-
-        if (currentChallenge.mode === 'choice') {
-          const rightText = (currentChallenge.opts && typeof currentChallenge.ans === 'number')
-            ? currentChallenge.opts[currentChallenge.ans]
-            : String(currentChallenge.ans);
-          const choiceFinish = applyChallengeReward(false, rightText);
-          bodyEl.querySelectorAll('[data-topt]').forEach(function (btn) {
-            bindInstantTap(btn, function () {
-              bodyEl.querySelectorAll('[data-topt]').forEach(function (x) { x.disabled = true; });
-              const picked = parseInt(btn.getAttribute('data-topt'), 10);
-              if (picked === currentChallenge.ans) {
-                btn.classList.add('correct');
-                choiceFinish(true);
-              } else {
-                btn.classList.add('wrong');
-                const right = bodyEl.querySelector('[data-topt="' + currentChallenge.ans + '"]');
-                if (right) right.classList.add('correct');
-                choiceFinish(false);
-              }
-            });
-          });
-        } else if (currentChallenge.mode === 'keypad_int' || currentChallenge.mode === 'keypad_eur') {
-          const disp = bodyEl.querySelector('#tyc-kp-disp');
-          bodyEl.querySelectorAll('[data-tkp]').forEach(function (b) {
-            bindInstantTap(b, function () {
-              const k = b.getAttribute('data-tkp');
-              if (k === '⌫') keypadBuffer = keypadBuffer.slice(0, -1);
-              else if (k === ',') {
-                if (currentChallenge.mode === 'keypad_eur' && !keypadBuffer.includes(',')) {
-                  keypadBuffer = (keypadBuffer || '0') + ',';
-                }
-              } else if (keypadBuffer.length < 7) {
-                keypadBuffer = keypadBuffer === '0' ? k : (keypadBuffer + k);
-              }
-              if (disp) disp.textContent = keypadBuffer || '0';
-            });
-          });
-          bindInstantTap(bodyEl.querySelector('#tyc-kp-ok'), function () {
-            if (!keypadBuffer) return;
-            bodyEl.querySelectorAll('[data-tkp]').forEach(function (b) { b.disabled = true; });
-            if (currentChallenge.mode === 'keypad_int') {
-              const val = parseInt(keypadBuffer.replace(',', ''), 10);
-              finishFn(val === currentChallenge.numAns);
-            } else {
-              const enteredCents = Math.round(parseFloat(keypadBuffer.replace(',', '.')) * 100);
-              finishFn(enteredCents === currentChallenge.targetCents);
-            }
-          });
-        } else if (currentChallenge.mode === 'cash_builder') {
-          const sumLbl = bodyEl.querySelector('#tyc-cash-sum');
-          bodyEl.querySelectorAll('[data-tcash]').forEach(function (b) {
-            bindInstantTap(b, function () {
-              cashBuilderCents += parseInt(b.getAttribute('data-tcash'), 10);
-              if (sumLbl) sumLbl.textContent = fmtEur(cashBuilderCents / 100);
-              playTone('ok');
-            });
-          });
-          bindInstantTap(bodyEl.querySelector('#tyc-cash-clr'), function () {
-            cashBuilderCents = 0;
-            if (sumLbl) sumLbl.textContent = '0,00 €';
-          });
-          bindInstantTap(bodyEl.querySelector('#tyc-cash-ok'), function () {
-            bodyEl.querySelectorAll('[data-tcash]').forEach(function (b) { b.disabled = true; });
-            finishFn(cashBuilderCents === currentChallenge.targetCents);
-          });
-        }
-      }
-
-      function renderShopView() {
-        const subNavHtml = [
-          '<div class="tyc4-subnav">',
-            '<button type="button" class="tyc4-subbtn ' + (shopSection === 'wardrobe' ? 'is-active' : '') + '" data-shopsec="wardrobe">👗 Gorros, Pelo y Ropa (' + getOwnedWardrobeCount() + '/' + WARDROBE_DEF.length + ')</button>',
-            '<button type="button" class="tyc4-subbtn ' + (shopSection === 'citizens' ? 'is-active' : '') + '" data-shopsec="citizens">🚶🐾 Personas y Mascotas</button>',
-            '<button type="button" class="tyc4-subbtn ' + (shopSection === 'upgrades' ? 'is-active' : '') + '" data-shopsec="upgrades">⚙️ Mejoras Urbanas</button>',
-          '</div>'
-        ].join('');
-
-        let sectionHtml = '';
-        if (shopSection === 'wardrobe') {
-          const slotLabels = { hat: '🧢 Gorros y Sombreros', hair: '💇 Peinados', cloth: '👕 Ropa', acc: '🕶️ Complementos' };
-          sectionHtml = WARDROBE_DEF.map(function (w) {
-            const owned = !!tycoon.ownedWardrobe[w.id];
-            const equipped = tycoon.equippedWardrobe[w.slot] === w.id;
-            const canAfford = tycoon.euros + 0.0001 >= w.cost;
-            const btnBg = owned ? (equipped ? '#16a34a' : '#2563eb') : (canAfford ? '#7c3aed' : '#475569');
-            const btnTxt = owned ? (equipped ? 'Equipado ✓ (Quitar)' : 'Equipar') : ('Comprar · ' + fmtEur(w.cost));
-            return [
-              '<div style="background:#0f172a;border:1.5px solid ' + (equipped ? '#4ade80' : (owned ? '#38bdf8' : (canAfford ? '#a855f7' : '#334155'))) + ';border-radius:14px;padding:11px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">',
-                '<div style="flex:1;min-width:170px;">',
-                  '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">',
-                    '<span style="font-size:1.35rem;">' + w.icon + '</span>',
-                    '<span style="font-weight:900;color:#fff;font-size:0.9rem;">' + w.name + '</span>',
-                    '<span style="background:#1e293b;color:#fde047;padding:1px 7px;border-radius:99px;font-size:0.65rem;font-weight:900;">' + (slotLabels[w.slot] || w.slot) + '</span>',
-                  '</div>',
-                  '<div style="font-size:0.74rem;color:#94a3b8;font-weight:700;margin-top:2px;">' + w.desc + '</div>',
-                '</div>',
-                '<button type="button" data-buyward="' + w.id + '" style="padding:8px 12px;border-radius:10px;border:none;cursor:pointer;font-weight:900;font-size:0.76rem;background:' + btnBg + ';color:#fff;">' + btnTxt + '</button>',
-              '</div>'
-            ].join('');
-          }).join('');
-        } else if (shopSection === 'citizens') {
-          sectionHtml = CITIZENS_DEF.map(function (c) {
-            const cnt = tycoon.citizens[c.id] || 0;
-            const cost = getCitizenCost(c);
-            const ok = tycoon.euros + 0.0001 >= cost;
-            const tagText = c.kind === 'animal' ? 'MASCOTA' : 'PERSONA';
-            return [
-              '<div style="background:#0f172a;border:1.5px solid ' + (ok ? '#38bdf8' : '#334155') + ';border-radius:14px;padding:11px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">',
-                '<div style="flex:1;min-width:170px;">',
-                  '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">',
-                    '<span style="font-size:1.3rem;">' + c.emoji + '</span>',
-                    '<span style="font-weight:900;color:#fff;font-size:0.9rem;">' + c.name + '</span>',
-                    '<span style="background:#1e293b;color:#fde047;padding:1px 7px;border-radius:99px;font-size:0.65rem;font-weight:900;">' + tagText + ' · ×' + cnt + '</span>',
-                  '</div>',
-                  '<div style="font-size:0.74rem;color:#94a3b8;font-weight:700;margin-top:2px;">' + c.desc + '</div>',
-                '</div>',
-                '<button type="button" data-buycit="' + c.id + '" style="padding:8px 12px;border-radius:10px;border:none;cursor:pointer;font-weight:900;font-size:0.76rem;background:' + (ok ? '#0284c7' : '#475569') + ';color:#fff;">',
-                  'Comprar · ' + fmtEur(cost),
-                '</button>',
-              '</div>'
-            ].join('');
-          }).join('');
+        const euroVis = $('quiz-euro-visual');
+        if (currentQuestion.euroTokens && currentQuestion.euroTokens.length) {
+          $('quiz-euro-visual-title').textContent = currentQuestion.euroVisualTitle || 'Dinero:';
+          $('quiz-euro-items').innerHTML = renderEuroTokensHTML(currentQuestion.euroTokens);
+          euroVis.style.display = 'flex';
         } else {
-          sectionHtml = UPGRADES_DEF.map(function (u) {
-            const lv = tycoon.upgrades[u.id] || 0;
-            const cost = getUpgradeCost(u);
-            const ok = tycoon.euros + 0.0001 >= cost;
-            return [
-              '<div style="background:#0f172a;border:1.5px solid ' + (ok ? '#22c55e' : '#334155') + ';border-radius:14px;padding:11px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">',
-                '<div style="flex:1;min-width:160px;">',
-                  '<div style="font-weight:900;color:#fff;font-size:0.9rem;">' + u.name + ' <span style="color:#93c5fd;font-size:0.74rem;">(Nv.' + lv + ')</span></div>',
-                  '<div style="font-size:0.74rem;color:#94a3b8;font-weight:700;">' + u.desc + '</div>',
-                '</div>',
-                '<button type="button" data-buyupg="' + u.id + '" style="padding:8px 12px;border-radius:10px;border:none;cursor:pointer;font-weight:900;font-size:0.76rem;background:' + (ok ? '#16a34a' : '#475569') + ';color:#fff;">',
-                  'Comprar · ' + fmtEur(cost),
-                '</button>',
-              '</div>'
-            ].join('');
-          }).join('');
+          euroVis.style.display = 'none';
         }
 
-        bodyEl.innerHTML = [
-          '<div style="display:flex;flex-direction:column;gap:10px;">',
-            subNavHtml,
-            sectionHtml,
-          '</div>'
-        ].join('');
+        $('quiz-feedback').style.display = 'none';
 
-        bodyEl.querySelectorAll('[data-shopsec]').forEach(function (b) {
-          bindInstantTap(b, function () {
-            shopSection = b.getAttribute('data-shopsec');
-            renderShopView();
-          });
-        });
+        const optsGrid = $('quiz-options-grid');
+        const keypadArea = $('quiz-keypad-area');
+        const cashArea = $('quiz-cash-builder');
 
-        bodyEl.querySelectorAll('[data-buyward]').forEach(function (b) {
-          bindInstantTap(b, function () {
-            buyOrEquipWardrobe(b.getAttribute('data-buyward'));
-          });
-        });
+        optsGrid.style.display = 'none';
+        keypadArea.style.display = 'none';
+        cashArea.style.display = 'none';
 
-        bodyEl.querySelectorAll('[data-buycit]').forEach(function (b) {
-          bindInstantTap(b, function () {
-            buyCitizen(b.getAttribute('data-buycit'));
-          });
-        });
-
-        bodyEl.querySelectorAll('[data-buyupg]').forEach(function (b) {
-          bindInstantTap(b, function () {
-            const upg = UPGRADES_DEF.find(function (x) { return x.id === b.getAttribute('data-buyupg'); });
-            if (!upg) return;
-            const cost = getUpgradeCost(upg);
-            if (tycoon.euros + 0.0001 < cost) return;
-            tycoon.euros = Math.round((tycoon.euros - cost) * 100) / 100;
-            tycoon.totalSpent = Math.round((tycoon.totalSpent + cost) * 100) / 100;
-            tycoon.upgrades[upg.id] = (tycoon.upgrades[upg.id] || 0) + 1;
-            logHistory('Mejora comprada: ' + upg.name + ' por ' + fmtEur(cost));
-            playTone('build');
-            api.addPoints(15, 'mates');
-            renderAll();
-          });
-        });
+        if (currentQuestion.inputMode === 'choice') {
+          optsGrid.style.display = 'grid';
+          const letters = ['A', 'B', 'C', 'D'];
+          optsGrid.innerHTML = currentQuestion.options.map(function (opt, idx) {
+            return [
+              '<button type="button" data-opt-idx="' + idx + '" class="roblox-btn" style="background:#fff;color:#0f172a;font-weight:800;font-size:0.85rem;padding:12px;border-radius:16px;border:2px solid #cbd5e1;box-shadow:0 3px 0 #cbd5e1;display:flex;align-items:center;gap:10px;text-align:left;">',
+                '<span style="width:28px;height:28px;border-radius:8px;background:#1e293b;color:#fff;font-size:0.75rem;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;">' + letters[idx] + '</span>',
+                '<span style="line-height:1.3;">' + opt + '</span>',
+              '</button>'
+            ].join('');
+          }).join('');
+        } else if (currentQuestion.inputMode === 'keypad_int' || currentQuestion.inputMode === 'keypad_euros') {
+          keypadArea.style.display = 'flex';
+          $('quiz-keypad-display').textContent = '0';
+          $('quiz-keypad-unit').textContent = currentQuestion.inputMode === 'keypad_euros' ? '€' : '';
+        } else if (currentQuestion.inputMode === 'cash_builder') {
+          cashArea.style.display = 'flex';
+          $('cash-builder-total').textContent = '0,00 €';
+        }
       }
 
-      function renderPrestigeView() {
-        const pCost = getPrestigeCost();
-        const canP = tycoon.euros + 0.0001 >= pCost;
-        bodyEl.innerHTML = [
-          '<div style="background:#0f172a;border:1.5px solid #a855f7;border-radius:16px;padding:16px;text-align:center;display:flex;flex-direction:column;gap:8px;">',
-            '<div style="font-size:2.1rem;">👑</div>',
-            '<div style="font-size:1.08rem;font-weight:900;color:#fff;">Prestigio Actual: ×' + tycoon.prestige + '</div>',
-            '<p style="margin:0;font-size:0.8rem;color:#cbd5e1;font-weight:700;">Sube tu multiplicador permanente de euros a <strong>×' + (tycoon.prestige + 1) + '</strong>. Reinicia tus edificios pero conservas tu multiplicador, vestuario y progreso de preguntas únicas.</p>',
-            '<button type="button" id="tyc-do-prestige" style="padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:900;font-size:0.82rem;background:' + (canP ? '#9333ea' : '#334155') + ';color:#fff;">',
-              'Subir a Prestigio ×' + (tycoon.prestige + 1) + ' · Requiere ' + fmtEur(pCost),
-            '</button>',
-          '</div>'
-        ].join('');
+      $('quiz-options-grid').addEventListener('click', function (e) {
+        const btn = e.target.closest('button[data-opt-idx]');
+        if (!btn || questionLocked) return;
+        const chosenIdx = Number(btn.getAttribute('data-opt-idx'));
+        const chosen = currentQuestion.options[chosenIdx];
+        const ok = chosen === currentQuestion.answer;
 
-        bindInstantTap(bodyEl.querySelector('#tyc-do-prestige'), function () {
-          if (!canP) return;
-          const nextP = tycoon.prestige + 1;
-          const savedWardrobe = Object.assign({}, tycoon.ownedWardrobe);
-          const savedEquipped = Object.assign({}, tycoon.equippedWardrobe);
-          tycoon = defaultState();
-          tycoon.prestige = nextP;
-          tycoon.euros = 25.0;
-          tycoon.ownedWardrobe = savedWardrobe;
-          tycoon.equippedWardrobe = savedEquipped;
-          logHistory('¡Ascenso a Prestigio ×' + nextP + '!');
-          rebuildWalkers();
-          playTone('ok');
-          api.addPoints(50, 'mates');
-          renderAll();
+        $all('#quiz-options-grid button').forEach(function (b, i) {
+          b.disabled = true;
+          const val = currentQuestion.options[i];
+          if (val === currentQuestion.answer) {
+            b.style.background = '#dcfce7';
+            b.style.borderColor = '#16a34a';
+            b.style.color = '#052e16';
+          } else if (i === chosenIdx && !ok) {
+            b.style.background = '#ffe4e6';
+            b.style.borderColor = '#f43f5e';
+            b.style.color = '#4c0519';
+          }
         });
+
+        completeStep(ok, currentQuestion.answer);
+      });
+
+      $('quiz-keypad-buttons').addEventListener('click', function (e) {
+        const btn = e.target.closest('button[data-k]');
+        if (!btn || questionLocked) return;
+        const k = btn.getAttribute('data-k');
+        if (k === 'DEL') {
+          keypadBuffer = keypadBuffer.slice(0, -1);
+        } else if (k === ',') {
+          if (currentQuestion.inputMode === 'keypad_euros' && keypadBuffer.indexOf(',') === -1) {
+            keypadBuffer = (keypadBuffer || '0') + ',';
+          }
+        } else if (keypadBuffer.length < 7) {
+          keypadBuffer = keypadBuffer === '0' ? k : (keypadBuffer + k);
+        }
+        $('quiz-keypad-display').textContent = keypadBuffer || '0';
+      });
+
+      $('btn-keypad-submit').addEventListener('click', function () {
+        if (questionLocked) return;
+        if (!keypadBuffer) {
+          showToast('✍️ Escribe tu respuesta antes de comprobar');
+          return;
+        }
+        if (currentQuestion.inputMode === 'keypad_int') {
+          const val = parseInt(keypadBuffer.replace(',', ''), 10);
+          completeStep(val === currentQuestion.answer, String(currentQuestion.answer));
+        } else {
+          const normalized = parseFloat(keypadBuffer.replace(',', '.'));
+          const enteredCents = Math.round(normalized * 100);
+          completeStep(enteredCents === currentQuestion.answer, formatEuros(currentQuestion.answer));
+        }
+      });
+
+      $('cash-denoms-grid').addEventListener('click', function (e) {
+        const btn = e.target.closest('button[data-cents]');
+        if (!btn || questionLocked) return;
+        cashBuilderCents += Number(btn.getAttribute('data-cents'));
+        $('cash-builder-total').textContent = formatEuros(cashBuilderCents);
+        playTone(740, 'sine', 0.06, 0);
+      });
+
+      $('btn-cash-clear').addEventListener('click', function () {
+        if (questionLocked) return;
+        cashBuilderCents = 0;
+        $('cash-builder-total').textContent = '0,00 €';
+      });
+
+      $('btn-cash-submit').addEventListener('click', function () {
+        if (questionLocked) return;
+        completeStep(cashBuilderCents === currentQuestion.answer, formatEuros(currentQuestion.answer));
+      });
+
+      /* ===================================================================
+         11. NAVEGACIÓN, PRESTIGIO, AVATAR Y REINICIO
+         =================================================================== */
+      function switchTab(tabId) {
+        $all('.tab-view').forEach(function (v) { v.classList.remove('active'); });
+        const target = $('view-' + tabId);
+        if (target) target.classList.add('active');
+
+        $all('.nav-tab-btn').forEach(function (btn) {
+          const active = btn.getAttribute('data-nav') === tabId;
+          btn.style.background = active ? '#10b981' : '#1e293b';
+          btn.style.color = active ? '#020617' : '#e2e8f0';
+          btn.style.borderColor = active ? '#047857' : '#475569';
+          btn.style.boxShadow = active ? '0 3px 0 #15803d' : '0 3px 0 #334155';
+        });
+
+        if (tabId === 'city') { renderCityMapSVG(); renderPlotsGrid(); }
+        if (tabId === 'shop') renderShopList();
+        if (tabId === 'rebirth') renderRebirthView();
+        if (tabId === 'avatar') renderAvatarView();
       }
 
-      function renderAll() {
-        refreshTopHud();
-        container.querySelectorAll('[data-tyctab]').forEach(function (btn) {
-          btn.classList.toggle('is-active', btn.getAttribute('data-tyctab') === activeTab);
-        });
-        if (activeTab === 'city') renderCityView();
-        else if (activeTab === 'challenge') renderChallengeView();
-        else if (activeTab === 'shop') renderShopView();
-        else renderPrestigeView();
-        renderDetailModal();
-      }
+      $all('[data-nav]').forEach(function (el) {
+        el.addEventListener('click', function () { switchTab(el.getAttribute('data-nav')); });
+      });
 
-      container.querySelectorAll('[data-tyctab]').forEach(function (btn) {
-        bindInstantTap(btn, function () {
-          activeTab = btn.getAttribute('data-tyctab');
-          renderAll();
+      $all('.city-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.cityFilter = btn.getAttribute('data-city-filter');
+          saveState();
+          applyCityFilterUI();
         });
       });
 
-      bindInstantTap(container.querySelector('#tyc-open-wallet'), function () {
-        modalType = 'wallet';
-        renderDetailModal();
-      });
-      bindInstantTap(container.querySelector('#tyc-open-streak'), function () {
-        modalType = 'streak';
-        renderDetailModal();
-      });
-      bindInstantTap(container.querySelector('#tyc-open-build'), function () {
-        modalType = 'build';
-        renderDetailModal();
-      });
-      bindInstantTap(container.querySelector('#tyc-open-avatar'), function () {
-        modalType = 'avatar';
-        renderDetailModal();
-      });
-      bindInstantTap(container.querySelector('#tyc-open-wardrobe'), function () {
-        activeTab = 'shop';
-        shopSection = 'wardrobe';
-        renderAll();
-      });
-      bindInstantTap(container.querySelector('#tyc-sound-btn'), function () {
-        tycoon.soundOn = !tycoon.soundOn;
-        refreshTopHud();
+      $('btn-work-mixto').addEventListener('click', function () { openQuizModal('mixto'); });
+      $('btn-work-caja').addEventListener('click', function () { openQuizModal('compras'); });
+      $('btn-quiz-next').addEventListener('click', loadNextQuestion);
+      $('btn-close-quiz').addEventListener('click', closeQuizModal);
+
+      $('btn-hud-wallet').addEventListener('click', openWalletModal);
+      $('btn-hud-streak').addEventListener('click', openStreakModal);
+      $('btn-hud-buildings').addEventListener('click', openBuildingsModal);
+
+      $all('[data-close-hud-modal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const id = btn.getAttribute('data-close-hud-modal');
+          const el = $(id);
+          if (el) el.style.display = 'none';
+        });
       });
 
-      rebuildWalkers();
-      renderAll();
-      startWalkerLoop();
+      $('btn-wallet-go-shop').addEventListener('click', function () {
+        $('modal-wallet').style.display = 'none';
+        openQuizModal('compras');
+      });
+
+      $('btn-streak-go-play').addEventListener('click', function () {
+        $('modal-streak').style.display = 'none';
+        openQuizModal('mixto');
+      });
+
+      $('btn-toggle-sound').addEventListener('click', function () {
+        state.soundOn = !state.soundOn;
+        saveState();
+        renderHUD();
+      });
+
+      $('btn-do-rebirth').addEventListener('click', function () {
+        const req = 12 + (state.prestige - 1) * 10;
+        if (getCityTotalLevel() < req) return;
+        state.prestige += 1;
+        state.levels = {};
+        state.eurosCents = 2000;
+        sfxBuild();
+        saveState();
+        renderHUD();
+        renderRebirthView();
+        showToast('👑 ¡Prestigio ×' + state.prestige + ' activado! +20,00 € iniciales');
+      });
+
+      $('btn-save-avatar').addEventListener('click', function () {
+        const val = $('input-player-name').value.trim();
+        if (val) state.playerName = val;
+        saveState();
+        renderHUD();
+        renderCityMapSVG();
+        showToast('✅ Avatar de Alcalde guardado');
+      });
+
+      $('btn-reset-game').addEventListener('click', function () {
+        $('reset-confirm-panel').style.display = 'block';
+      });
+      $('btn-cancel-reset').addEventListener('click', function () {
+        $('reset-confirm-panel').style.display = 'none';
+      });
+      $('btn-confirm-reset').addEventListener('click', function () {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        state = JSON.parse(JSON.stringify(defaultState));
+        seenSignatures.clear();
+        $('reset-confirm-panel').style.display = 'none';
+        saveState();
+        renderHUD();
+        switchTab('city');
+        showToast('🔄 Ciudad reiniciada a 15,00 €');
+      });
+
+      renderHUD();
+      applyCityFilterUI();
+      renderCityMapSVG();
+      renderPlotsGrid();
 
       return function cleanup() {
-        if (animFrameId) cancelAnimationFrame(animFrameId);
-        saveTycoon();
+        clearTimeout(toastTimer);
+        saveState();
       };
     }
   });
