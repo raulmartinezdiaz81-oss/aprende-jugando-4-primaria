@@ -1,29 +1,32 @@
 /* =========================================================================
    ASIGNATURA: MATES · 4º PRIMARIA (asignaturas/mates.js)
-   - Números de hasta 6 cifras (CM), romanos, redondeo, multiplicación por 2 cifras,
-     división (1 y 2 cifras), fracciones, decimales y dinero, unidades de medida,
-     tiempo, ángulos/polígonos/cuerpos geométricos, gráficos y problemas.
+   - Números de hasta 6 cifras (CM), romanos, redondeo, multiplicación por 2 cifras
+     (hasta 4 cifras × 2 cifras y múltiplos de 10), estimación de productos,
+     operaciones combinadas con paréntesis, división exacta y entera (con resto),
+     fracciones, decimales y dinero, unidades de medida, tiempo, geometría y problemas.
    ========================================================================= */
 window.ASIGNATURAS_MODULOS.mates = {
   id: 'mates',
   name: 'Mates',
   icon: '🧮',
-  desc: '6 cifras, divisiones, fracciones y medida',
+  desc: '6 cifras, combinadas, multiplicación, división y medida',
   bg: 'bg-mates',
 
   studyTitle: '🧮 Repaso de Mates · 4º Primaria',
   studyBlocks: {
     numeros: {
-      label: '🔢 6 Cifras y Romanos',
-      title: '🔢 Valor posicional (hasta CM), redondeo y números romanos',
+      label: '🔢 6 Cifras, Romanos y Combinadas',
+      title: '🔢 Valor posicional (hasta CM), redondeo, estimación y combinadas',
       practiceMode: 'mixto',
       items: [
         { es: '1 Decena de Millar (1 DM)', va: '10.000 unidades' },
         { es: '1 Centena de Millar (1 CM)', va: '100.000 unidades' },
         { es: 'Número anterior a 100.000', va: '99.999' },
         { es: 'Redondeo de 4.680 al millar', va: '5.000 (porque 6 ≥ 5)' },
+        { es: 'Estimar un producto (ej. 438 × 5)', va: 'Se aproxima el factor (400 × 5 = 2.000)' },
+        { es: 'Multiplicar por acabado en 0 (ej. 486 × 30)', va: 'Se multiplica por 3 y se añade un 0 (14.580)' },
+        { es: 'Jerarquía: operaciones combinadas', va: '1.º Paréntesis → 2.º × y ÷ (izq. a der.) → 3.º + y − (izq. a der.)' },
         { es: 'Propiedad conmutativa', va: 'a + b = b + a  /  a × b = b × a' },
-        { es: 'Jerarquía de operaciones', va: '1.º Paréntesis → 2.º × y ÷ → 3.º + y −' },
         { es: 'Números romanos: I, V, X, L', va: '1, 5, 10, 50' },
         { es: 'Números romanos: C, D, M', va: '100, 500, 1.000' },
         { es: 'XC / CD / CM en romanos', va: '90 / 400 / 900' },
@@ -85,7 +88,144 @@ window.ASIGNATURAS_MODULOS.mates = {
     const { randInt, pick, shuffle } = window.APP_UTILS;
     let mode = state.matesMode || 'suma';
     if (mode === 'mixto') {
-      mode = pick(['suma', 'multiplicar', 'dividir', 'fracciones', 'problemas', 'conceptos']);
+      mode = pick(['suma', 'multiplicar', 'dividir', 'combinadas', 'estimacion', 'fracciones', 'problemas', 'conceptos']);
+    }
+
+    // 1. OPERACIONES COMBINADAS CON PARÉNTESIS (como en la ficha 1)
+    if (mode === 'combinadas') {
+      const sub = randInt(1, 4);
+      if (sub === 1) {
+        // Tipo: a × b − c × d  (ej. 12 × 6 − 3 × 5)
+        const a = randInt(6, 15);
+        const b = randInt(4, 9);
+        const c = randInt(2, 6);
+        const d = randInt(2, Math.max(2, Math.floor((a * b - 4) / c)));
+        const res = a * b - c * d;
+        return {
+          subject: 'mates', type: 'numeric', topic: 'Operaciones combinadas',
+          q: 'Calcula respetando el orden (1.º multiplicaciones, 2.º restas):',
+          expr: a + ' × ' + b + ' − ' + c + ' × ' + d,
+          answer: res,
+          explanation: 'Primero multiplicamos: ' + a + ' × ' + b + ' = ' + (a * b) + ' y ' + c + ' × ' + d + ' = ' + (c * d) + '. Después restamos: ' + (a * b) + ' − ' + (c * d) + ' = ' + res + '.'
+        };
+      } else if (sub === 2) {
+        // Tipo: a − b × (c − d)  (ej. 18 − 3 × (9 − 6))
+        const d = randInt(2, 6);
+        const diff = randInt(2, 5);
+        const c = d + diff;
+        const b = randInt(2, 6);
+        const a = b * diff + randInt(4, 25);
+        const res = a - b * diff;
+        return {
+          subject: 'mates', type: 'numeric', topic: 'Operaciones combinadas con paréntesis',
+          q: 'Resuelve primero el paréntesis, luego multiplica y al final resta:',
+          expr: a + ' − ' + b + ' × (' + c + ' − ' + d + ')',
+          answer: res,
+          explanation: '1.º Paréntesis: ' + c + ' − ' + d + ' = ' + diff + '. 2.º Multiplicación: ' + b + ' × ' + diff + ' = ' + (b * diff) + '. 3.º Resta: ' + a + ' − ' + (b * diff) + ' = ' + res + '.'
+        };
+      } else if (sub === 3) {
+        // Tipo: a × (b − c) + d × (e − f) − g  (ej. 14 × (28 − 14) + 5 × (7 − 2) − 6)
+        const p1 = randInt(4, 14);
+        const c = randInt(6, 15);
+        const b = c + p1;
+        const a = randInt(6, 15);
+
+        const p2 = randInt(2, 6);
+        const f = randInt(2, 6);
+        const e = f + p2;
+        const d = randInt(3, 8);
+
+        const g = randInt(4, 15);
+        const res = a * p1 + d * p2 - g;
+        return {
+          subject: 'mates', type: 'numeric', topic: 'Operaciones combinadas largas',
+          q: 'Calcula paso a paso (paréntesis → multiplicaciones → sumas y restas):',
+          expr: a + ' × (' + b + ' − ' + c + ') + ' + d + ' × (' + e + ' − ' + f + ') − ' + g,
+          answer: res,
+          explanation: 'Paréntesis: (' + b + '−' + c + ')=' + p1 + ' y (' + e + '−' + f + ')=' + p2 + '. Multiplicaciones: ' + a + '×' + p1 + '=' + (a * p1) + ' y ' + d + '×' + p2 + '=' + (d * p2) + '. Sumas/restas: ' + (a * p1) + ' + ' + (d * p2) + ' − ' + g + ' = ' + res + '.'
+        };
+      } else {
+        // Tipo: (a + b) × c + d − e × (f − g)  (ej. (25 + 16) × 2 + 4 − 7 × (30 − 20))
+        const a = randInt(12, 28);
+        const b = randInt(11, 24);
+        const c = randInt(2, 4);
+        const d = randInt(3, 12);
+        const p2 = randInt(3, 10);
+        const g = randInt(10, 20);
+        const f = g + p2;
+        const e = randInt(2, Math.max(2, Math.floor(((a + b) * c + d - 5) / p2)));
+        const res = (a + b) * c + d - e * p2;
+        return {
+          subject: 'mates', type: 'numeric', topic: 'Operaciones combinadas con dos paréntesis',
+          q: 'Calcula respetando el orden de operaciones:',
+          expr: '(' + a + ' + ' + b + ') × ' + c + ' + ' + d + ' − ' + e + ' × (' + f + ' − ' + g + ')',
+          answer: res,
+          explanation: '1.º Paréntesis: (' + a + '+' + b + ')=' + (a + b) + ' y (' + f + '−' + g + ')=' + p2 + '. 2.º Multiplicaciones: ' + (a + b) + '×' + c + '=' + ((a + b) * c) + ' y ' + e + '×' + p2 + '=' + (e * p2) + '. 3.º ' + ((a + b) * c) + ' + ' + d + ' − ' + (e * p2) + ' = ' + res + '.'
+        };
+      }
+    }
+
+    // 2. ESTIMACIÓN DE PRODUCTOS (como en la ficha 3)
+    if (mode === 'estimacion') {
+      const sub = randInt(1, 3);
+      if (sub === 1) {
+        // 2 cifras × 1 cifra (ej. 29 × 4 -> 30 × 4 = 120)
+        const dec = randInt(2, 9) * 10;
+        const delta = pick([-4, -3, -2, -1, 1, 2, 3, 4]);
+        const n = dec + delta;
+        const mult = randInt(3, 9);
+        const est = dec * mult;
+        const opts = shuffle([
+          dec + ' × ' + mult + ' = ' + est,
+          (dec + 10) + ' × ' + mult + ' = ' + ((dec + 10) * mult),
+          (dec - 10) + ' × ' + mult + ' = ' + ((dec - 10) * mult),
+          n + ' × 10 = ' + (n * 10)
+        ]);
+        return {
+          subject: 'mates', type: 'choice', topic: 'Estimación de productos (decenas)',
+          q: 'Estima el producto aproximando a las decenas:  ' + n + ' × ' + mult,
+          options: opts, answer: opts.indexOf(dec + ' × ' + mult + ' = ' + est),
+          explanation: n + ' se aproxima a ' + dec + '. Multiplicamos ' + dec + ' × ' + mult + ' = ' + est + '.'
+        };
+      } else if (sub === 2) {
+        // 3 cifras × 1 cifra (ej. 438 × 5 -> 400 × 5 = 2.000)
+        const cent = randInt(2, 9) * 100;
+        const delta = randInt(-45, 45);
+        const n = cent + delta;
+        const mult = randInt(3, 8);
+        const est = cent * mult;
+        const opts = shuffle([
+          cent + ' × ' + mult + ' = ' + est.toLocaleString('es-ES'),
+          (cent + 100) + ' × ' + mult + ' = ' + ((cent + 100) * mult).toLocaleString('es-ES'),
+          (cent - 100) + ' × ' + mult + ' = ' + ((cent - 100) * mult).toLocaleString('es-ES'),
+          cent + ' × 10 = ' + (cent * 10).toLocaleString('es-ES')
+        ]);
+        return {
+          subject: 'mates', type: 'choice', topic: 'Estimación de productos (centenas)',
+          q: 'Estima el producto aproximando a las centenas:  ' + n + ' × ' + mult,
+          options: opts, answer: opts.indexOf(cent + ' × ' + mult + ' = ' + est.toLocaleString('es-ES')),
+          explanation: n + ' está más cerca de ' + cent + '. Calculamos ' + cent + ' × ' + mult + ' = ' + est.toLocaleString('es-ES') + '.'
+        };
+      } else {
+        // 4 cifras × 1 cifra (ej. 6.712 × 8 -> 7.000 × 8 = 56.000)
+        const mil = randInt(2, 9) * 1000;
+        const delta = randInt(-420, 420);
+        const n = mil + delta;
+        const mult = randInt(2, 9);
+        const est = mil * mult;
+        const opts = shuffle([
+          mil.toLocaleString('es-ES') + ' × ' + mult + ' = ' + est.toLocaleString('es-ES'),
+          (mil + 1000).toLocaleString('es-ES') + ' × ' + mult + ' = ' + ((mil + 1000) * mult).toLocaleString('es-ES'),
+          (mil - 1000).toLocaleString('es-ES') + ' × ' + mult + ' = ' + ((mil - 1000) * mult).toLocaleString('es-ES'),
+          mil.toLocaleString('es-ES') + ' × 10 = ' + (mil * 10).toLocaleString('es-ES')
+        ]);
+        return {
+          subject: 'mates', type: 'choice', topic: 'Estimación de productos (millares)',
+          q: 'Estima el producto aproximando a los millares:  ' + n.toLocaleString('es-ES') + ' × ' + mult,
+          options: opts, answer: opts.indexOf(mil.toLocaleString('es-ES') + ' × ' + mult + ' = ' + est.toLocaleString('es-ES')),
+          explanation: n.toLocaleString('es-ES') + ' se aproxima a ' + mil.toLocaleString('es-ES') + '. Multiplicamos ' + mil.toLocaleString('es-ES') + ' × ' + mult + ' = ' + est.toLocaleString('es-ES') + '.'
+        };
+      }
     }
 
     if (mode === 'conceptos') {
@@ -93,8 +233,8 @@ window.ASIGNATURAS_MODULOS.mates = {
         { t: 'Numeración · 6 cifras', q: '¿Qué valor tiene la cifra 7 en el número 472.815?', o: ['70.000 unidades (7 DM)', '700.000 unidades (7 CM)', '7.000 unidades (7 UM)', '700 unidades (7 C)'], a: 0, e: 'El 7 ocupa el lugar de las Decenas de Millar: 7 × 10.000 = 70.000.' },
         { t: 'Redondeo', q: 'Si redondeamos 38.640 a las unidades de millar (UM), obtenemos...', o: ['39.000', '38.000', '40.000', '38.600'], a: 0, e: 'Como la cifra de las centenas es 6 (≥ 5), sumamos 1 al millar: 39.000.' },
         { t: 'Números romanos', q: '¿Qué número representa CDXLIV en números romanos?', o: ['444', '644', '464', '544'], a: 0, e: 'CD (400) + XL (40) + IV (4) = 444.' },
-        { t: 'Jerarquía de operaciones', q: 'Calcula respetando el orden de operaciones: 20 − 3 × 4', o: ['8', '68', '13', '24'], a: 0, e: 'Primero se hace la multiplicación (3 × 4 = 12) y después la resta: 20 − 12 = 8.' },
-        { t: 'Jerarquía · Paréntesis', q: 'Calcula: (15 + 5) × 3', o: ['60', '30', '45', '23'], a: 0, e: 'Primero se resuelve el paréntesis (15 + 5 = 20) y luego 20 × 3 = 60.' },
+        { t: 'Jerarquía de operaciones', q: 'En una operación combinada como 18 − 3 × (9 − 6), ¿qué se calcula PRIMERO?', o: ['La resta del paréntesis (9 − 6)', 'La resta 18 − 3', 'La multiplicación 3 × 9', 'Da igual el orden'], a: 0, e: '1.º Operaciones del paréntesis, 2.º multiplicaciones/divisiones, 3.º sumas/restas de izquierda a derecha.' },
+        { t: 'Jerarquía · Sin paréntesis', q: 'Calcula respetando el orden: 12 × 6 − 3 × 5', o: ['57', '345', '255', '63'], a: 0, e: '1.º Multiplicaciones: 12 × 6 = 72 y 3 × 5 = 15. 2.º Resta: 72 − 15 = 57.' },
         { t: 'Geometría · Triángulos', q: '¿Cómo se llama el triángulo que tiene 2 lados iguales y 1 desigual?', o: ['Isósceles', 'Equilátero', 'Escaleno', 'Rectángulo'], a: 0, e: 'Equilátero tiene 3 lados iguales, isósceles 2 iguales y escaleno ninguno igual.' },
         { t: 'Geometría · Perímetro', q: '¿Cuál es el perímetro de un rectángulo que mide 8 cm de largo y 5 cm de ancho?', o: ['26 cm', '40 cm', '13 cm', '21 cm'], a: 0, e: 'El perímetro es la suma de sus 4 lados: 8 + 5 + 8 + 5 = 26 cm.' },
         { t: 'Unidades de tiempo', q: '¿Cuántos años son 3 siglos y 2 décadas?', o: ['320 años', '302 años', '50 años', '3.200 años'], a: 0, e: '3 siglos = 300 años y 2 décadas = 20 años. En total 320 años.' },
@@ -170,21 +310,42 @@ window.ASIGNATURAS_MODULOS.mates = {
     }
 
     if (mode === 'dividir') {
-      const twoDigit = Math.random() < 0.35;
-      if (!twoDigit) {
+      const sub = randInt(1, 3);
+      if (sub === 1) {
+        // División exacta 4 cifras ÷ 1 cifra (estilo ficha 1: 6854 ÷ 7 = 979 r1, aquí exacta)
         const divisor = randInt(3, 9);
-        const cociente = randInt(12, 85);
+        const cociente = randInt(125, 980);
         const dividendo = divisor * cociente;
         return {
-          subject: 'mates', type: 'numeric', topic: 'División exacta (1 cifra)',
-          q: 'Calcula el cociente de la división exacta:',
+          subject: 'mates', type: 'numeric', topic: 'División exacta (hasta 4 cifras ÷ 1 cifra)',
+          q: 'Coloca y calcula el cociente de la división exacta:',
           expr: dividendo + ' ÷ ' + divisor,
           answer: cociente,
           explanation: dividendo + ' ÷ ' + divisor + ' = ' + cociente + ' (porque ' + divisor + ' × ' + cociente + ' = ' + dividendo + ').'
         };
+      } else if (sub === 2) {
+        // División entera con resto (estilo 6854 ÷ 7 → cociente y resto)
+        const divisor = randInt(4, 9);
+        const cociente = randInt(140, 950);
+        const resto = randInt(1, divisor - 1);
+        const dividendo = divisor * cociente + resto;
+        const ok = 'Cociente ' + cociente + ' y resto ' + resto;
+        const opts = shuffle([
+          ok,
+          'Cociente ' + (cociente + 1) + ' y resto ' + Math.max(0, resto - 1),
+          'Cociente ' + cociente + ' y resto 0',
+          'Cociente ' + (cociente - 1) + ' y resto ' + (resto + 1)
+        ]);
+        return {
+          subject: 'mates', type: 'choice', topic: 'División entera (cociente y resto)',
+          q: 'Coloca y calcula en tu cuaderno:  ' + dividendo + ' ÷ ' + divisor,
+          options: opts, answer: opts.indexOf(ok),
+          explanation: dividendo + ' ÷ ' + divisor + ' da cociente ' + cociente + ' y resto ' + resto + ' (' + divisor + ' × ' + cociente + ' + ' + resto + ' = ' + dividendo + ').'
+        };
       } else {
-        const divisor = pick([10, 12, 15, 20, 25]);
-        const cociente = randInt(4, 18);
+        // División exacta entre 2 cifras
+        const divisor = pick([12, 15, 20, 24, 25, 30, 40]);
+        const cociente = randInt(12, 65);
         const dividendo = divisor * cociente;
         return {
           subject: 'mates', type: 'numeric', topic: 'División exacta (2 cifras)',
@@ -197,11 +358,56 @@ window.ASIGNATURAS_MODULOS.mates = {
     }
 
     if (mode === 'problemas') {
-      const names = ['Cruz', 'Hugo', 'Sofía', 'Leo', 'Martina', 'Lucas', 'Valeria', 'Mateo', 'Clara', 'Daniel'];
+      const names = ['Cruz', 'Carlos', 'Hugo', 'Sofía', 'Leo', 'Martina', 'Lucas', 'Valeria', 'Mateo', 'Clara'];
       const n1 = pick(names);
-      const type = randInt(1, 5);
+      const type = randInt(1, 7);
 
       if (type === 1) {
+        // Problema de operación combinada (estilo ficha 1: estanterías y armario)
+        const estanterias = randInt(3, 6);
+        const porEstanteria = randInt(7, 15);
+        const sueltos = randInt(14, 38);
+        const total = estanterias * porEstanteria + sueltos;
+        const exprOk = estanterias + ' × ' + porEstanteria + ' + ' + sueltos + ' = ' + total;
+        const opts = shuffle([
+          exprOk,
+          estanterias + ' + ' + porEstanteria + ' × ' + sueltos + ' = ' + (estanterias + porEstanteria * sueltos),
+          '(' + estanterias + ' + ' + sueltos + ') × ' + porEstanteria + ' = ' + ((estanterias + sueltos) * porEstanteria),
+          estanterias + ' × ' + porEstanteria + ' − ' + sueltos + ' = ' + Math.max(1, estanterias * porEstanteria - sueltos)
+        ]);
+        return {
+          subject: 'mates', type: 'choice', topic: 'Problema · Operación combinada',
+          storyTitle: '🧩 La biblioteca del abuelo',
+          story: 'En casa del abuelo hay ' + estanterias + ' estanterías con ' + porEstanteria + ' libros en cada una, y en un armario guarda ' + sueltos + ' libros más.',
+          q: '¿Qué operación combinada resuelve cuántos libros tiene en total?',
+          options: opts, answer: opts.indexOf(exprOk),
+          explanation: 'Multiplicamos las estanterías por los libros de cada una y sumamos los del armario: ' + exprOk + ' libros.'
+        };
+      } else if (type === 2) {
+        // Problema de estimación (estilo ficha 3: coche a plazos)
+        const centena = pick([200, 300, 400]);
+        const delta = pick([-15, -12, -8, -5, 8, 12, 15]);
+        const cuota = centena + delta;
+        const meses1 = pick([4, 5, 6]);
+        const meses2 = pick([7, 8, 9]);
+        const est1 = centena * meses1;
+        const est2 = centena * meses2;
+        const ok = est1.toLocaleString('es-ES') + ' € en ' + meses1 + ' meses y ' + est2.toLocaleString('es-ES') + ' € en ' + meses2 + ' meses';
+        const opts = shuffle([
+          ok,
+          ((centena - 100) * meses1).toLocaleString('es-ES') + ' € y ' + ((centena - 100) * meses2).toLocaleString('es-ES') + ' €',
+          ((centena + 100) * meses1).toLocaleString('es-ES') + ' € y ' + ((centena + 100) * meses2).toLocaleString('es-ES') + ' €',
+          (cuota * meses1).toLocaleString('es-ES') + ' € y ' + (cuota * meses2).toLocaleString('es-ES') + ' € (sin estimar)'
+        ]);
+        return {
+          subject: 'mates', type: 'choice', topic: 'Problema · Estimación de productos',
+          storyTitle: '🧩 Compra a plazos',
+          story: n1 + ' paga cada mes ' + cuota + ' € por una moto eléctrica a plazos.',
+          q: '¿Cuánto pagará APROXIMADAMENTE en ' + meses1 + ' meses y en ' + meses2 + ' meses?',
+          options: opts, answer: opts.indexOf(ok),
+          explanation: 'Aproximamos ' + cuota + ' € a ' + centena + ' €. En ' + meses1 + ' meses: ' + centena + ' × ' + meses1 + ' = ' + est1.toLocaleString('es-ES') + ' €. En ' + meses2 + ' meses: ' + centena + ' × ' + meses2 + ' = ' + est2.toLocaleString('es-ES') + ' €.'
+        };
+      } else if (type === 3) {
         const cajas = randInt(12, 28);
         const porCaja = randInt(14, 35);
         const total = cajas * porCaja;
@@ -214,7 +420,7 @@ window.ASIGNATURAS_MODULOS.mates = {
           options: opts, answer: opts.indexOf(total + ' libros'),
           explanation: 'Multiplicamos ' + cajas + ' × ' + porCaja + ' = ' + total + ' libros.'
         };
-      } else if (type === 2) {
+      } else if (type === 4) {
         const grupos = randInt(6, 9);
         const porGrupo = randInt(14, 26);
         const resto = randInt(1, grupos - 1);
@@ -233,7 +439,7 @@ window.ASIGNATURAS_MODULOS.mates = {
           options: opts, answer: opts.indexOf(porGrupo + ' por equipo y sobran ' + resto),
           explanation: 'Dividimos ' + total + ' ÷ ' + grupos + ': cociente = ' + porGrupo + ' y resto = ' + resto + '.'
         };
-      } else if (type === 3) {
+      } else if (type === 5) {
         const km = randInt(2, 6);
         const mExtra = pick([250, 400, 500, 750]);
         const recorrido = randInt(850, 1650);
@@ -248,7 +454,7 @@ window.ASIGNATURAS_MODULOS.mates = {
           options: opts, answer: opts.indexOf(falta + ' m'),
           explanation: km + ' km y ' + mExtra + ' m son ' + totalM + ' m. Restamos: ' + totalM + ' − ' + recorrido + ' = ' + falta + ' m.'
         };
-      } else if (type === 4) {
+      } else if (type === 6) {
         const lado = randInt(6, 15);
         const perimetro = lado * 4;
         const opts = shuffle([perimetro + ' cm', (lado * 2) + ' cm', (lado * lado) + ' cm', (perimetro + 4) + ' cm']);
@@ -290,42 +496,57 @@ window.ASIGNATURAS_MODULOS.mates = {
         };
       } else {
         const a = randInt(4500, 9850);
-        const b = randInt(1240, a - 500);
+        const b = randInt(450, 1890);
         return {
-          subject: 'mates', type: 'numeric', topic: 'Resta de 4 cifras con llevadas',
-          q: 'Resuelve la resta:', expr: a + ' − ' + b, answer: a - b,
+          subject: 'mates', type: 'numeric', topic: 'Resta de 4 cifras con llevadas (estilo ficha)',
+          q: 'Coloca y calcula la resta:', expr: a + ' − ' + b, answer: a - b,
           explanation: a + ' − ' + b + ' = ' + (a - b) + '.'
         };
       }
     }
 
-    // Multiplicación (tablas 1-12 o 2 cifras × 1/2 cifras)
+    // MULTIPLICACIÓN: Tablas de 3 dígitos × 1 cifra (1..12) o 4 cifras × 2 cifras / acabados en cero
     const tChoice = state.selectedMatesTable || 'all';
     if (tChoice !== 'all') {
-      const fa = parseInt(tChoice, 10);
-      const fb = randInt(1, 12);
+      const fa = randInt(112, 985); // 3 dígitos como en las fotos (ej. 486, 739, 438, 167)
+      const fb = parseInt(tChoice, 10);
       return {
-        subject: 'mates', type: 'numeric', topic: 'Tabla del ' + fa + ' (hasta ×12)',
-        q: 'Calcula la multiplicación:', expr: fa + ' × ' + fb, answer: fa * fb,
+        subject: 'mates', type: 'numeric', topic: 'Tabla del ' + fb + ' · 3 dígitos × ' + fb,
+        q: 'Coloca y calcula la multiplicación de 3 cifras por ' + fb + ':',
+        expr: fa + ' × ' + fb,
+        answer: fa * fb,
         explanation: fa + ' × ' + fb + ' = ' + (fa * fb) + '.'
       };
     }
 
-    const twoByTwo = Math.random() < 0.45;
-    if (twoByTwo) {
-      const fa = randInt(14, 48);
-      const fb = randInt(11, 25);
+    const multType = randInt(1, 3);
+    if (multType === 1) {
+      // 3 dígitos × 1 cifra (1 a 12)
+      const fa = randInt(115, 975);
+      const fb = randInt(2, 12);
       return {
-        subject: 'mates', type: 'numeric', topic: 'Multiplicación por 2 cifras',
-        q: 'Calcula el producto:', expr: fa + ' × ' + fb, answer: fa * fb,
+        subject: 'mates', type: 'numeric', topic: 'Multiplicación de 3 dígitos × ' + fb,
+        q: 'Coloca y calcula el producto:', expr: fa + ' × ' + fb, answer: fa * fb,
         explanation: fa + ' × ' + fb + ' = ' + (fa * fb) + '.'
       };
-    } else {
-      const fa = randInt(125, 480);
-      const fb = randInt(3, 9);
+    } else if (multType === 2) {
+      // 3 o 4 dígitos × decena exacta (ej. 486 × 30, 739 × 60, 5.800 × 20)
+      const fa = Math.random() < 0.65 ? randInt(215, 965) : randInt(12, 98) * 100;
+      const fb = randInt(2, 9) * 10;
       return {
-        subject: 'mates', type: 'numeric', topic: 'Multiplicación de 3 cifras × 1 cifra',
-        q: 'Calcula el producto:', expr: fa + ' × ' + fb, answer: fa * fb,
+        subject: 'mates', type: 'numeric', topic: 'Multiplicación por acabado en cero (×' + fb + ')',
+        q: 'Fíjate en el segundo factor, coloca y calcula:',
+        expr: fa + ' × ' + fb,
+        answer: fa * fb,
+        explanation: 'Multiplicamos ' + fa + ' × ' + (fb / 10) + ' = ' + (fa * (fb / 10)) + ' y añadimos un cero → ' + (fa * fb) + '.'
+      };
+    } else {
+      // 3 o 4 cifras × 2 cifras (ej. 2.741 × 47, 438 × 65)
+      const fa = Math.random() < 0.5 ? randInt(125, 965) : randInt(1240, 9150);
+      const fb = randInt(23, 94);
+      return {
+        subject: 'mates', type: 'numeric', topic: 'Multiplicación por dos cifras',
+        q: 'Coloca en vertical y calcula:', expr: fa + ' × ' + fb, answer: fa * fb,
         explanation: fa + ' × ' + fb + ' = ' + (fa * fb) + '.'
       };
     }
