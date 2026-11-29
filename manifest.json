@@ -1,0 +1,23 @@
+{
+  "name": "Aprende Jugando · 4º Primaria",
+  "short_name": "AprendeJugando 4º",
+  "description": "Repaso y juegos educativos completos de todo el curso de 4º de Primaria (Comunitat Valenciana / Alicante).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#00f2ff",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
