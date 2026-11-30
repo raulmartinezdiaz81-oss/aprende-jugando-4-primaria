@@ -79,6 +79,17 @@
           </div>
         </button>
 
+        <button type="button" class="hero-mode-card" id="card-quick-clock" onclick="window.location.href='asignaturas/las-horas.html'" style="background: linear-gradient(135deg, #bae6fd 0%, #7dd3fc 100%); color: #0c4a6e;">
+          <div class="hero-top">
+            <div class="hero-emoji">🕒</div>
+            <span class="hero-pill">Relojes y Segundero</span>
+          </div>
+          <div>
+            <h2 class="hero-title">Juego de las Horas</h2>
+            <p class="hero-desc">Aprende horas analógicas y digitales, pon agujas, para el segundero y suma puntos.</p>
+          </div>
+        </button>
+
         <button type="button" class="hero-mode-card mode-subjects-quick" id="card-quick-subjects">
           <div class="hero-top">
             <div class="hero-emoji">🎒</div>
@@ -147,7 +158,6 @@
     <!-- VISTA 3: ÁREA DE JUEGO / PRÁCTICA Y REPASO DE ASIGNATURAS           -->
     <!-- =================================================================== -->
     <section id="view-play" class="view">
-      <!-- Barra de configuración solo en Mates libre -->
       <div class="mates-toolbar" id="mates-toolbar" style="display: none;">
         <div class="mates-modes" id="mates-modes-grid">
           <button type="button" class="mode-btn active" data-mmode="suma">➕ Sumas / Restas</button>
@@ -166,7 +176,6 @@
         </div>
       </div>
 
-      <!-- Barra de configuración cuando entras en Valencià desde Asignaturas -->
       <div class="mates-toolbar" id="valencia-toolbar" style="display: none; background:#f7fee7; border-color:#bef264;">
         <div class="mates-modes" id="valencia-modes-grid">
           <button type="button" class="mode-btn active-green" data-vmode="mixto">🎲 Todo Valencià</button>
@@ -178,7 +187,6 @@
         </div>
       </div>
 
-      <!-- Barra de Repaso rápido para CUALQUIER asignatura que tenga fichas en su archivo .js -->
       <div class="mates-toolbar" id="subject-study-toolbar" style="display: none; background:#f0fdf4; border-color:#bbf7d0;">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
           <span id="subject-study-toolbar-title" style="font-size:0.86rem; font-weight:900; color:#14532d;">📚 Modo de estudio</span>
@@ -189,7 +197,6 @@
         </div>
       </div>
 
-      <!-- TARJETA DE REPASO VISUAL (ESTILO TABLAS DE MULTIPLICAR) -->
       <div class="card" id="valencia-study-card" style="display: none;">
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
           <div>
@@ -215,7 +222,6 @@
         <div class="table-rows-grid" id="valencia-study-rows"></div>
       </div>
 
-      <!-- TARJETA DE PREGUNTAS / TEST -->
       <div class="card" id="play-quiz-card">
         <div class="round-top">
           <span class="round-badge" id="play-mode-badge">🧮 Mates</span>
@@ -544,6 +550,21 @@
   <script src="app.js"></script>
 
   <script>
+    (function () {
+      if (!('BroadcastChannel' in window)) return;
+      const ch = new BroadcastChannel('aprende_jugando_puntos_sync');
+      ch.addEventListener('message', function (ev) {
+        if (!ev.data || ev.data.type !== 'SCORE_UPDATED') return;
+        const ptsEl = document.getElementById('header-points');
+        if (ptsEl && typeof ev.data.total === 'number') {
+          ptsEl.textContent = String(ev.data.total);
+        }
+        if (typeof window.renderAll === 'function') {
+          window.renderAll();
+        }
+      });
+    })();
+
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('sw.js').catch(function () {});

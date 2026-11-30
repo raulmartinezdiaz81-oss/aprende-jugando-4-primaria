@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Aprende Jugando · El Gran Mundo de las Horas</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    /* Ajustes específicos para el módulo de Las Horas integrando la estética de styles.css */
+    .hours-subnav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: #ffffff;
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 16px;
+      padding: 8px;
+    }
+
+    .hours-tab-btn {
+      border: 2px solid var(--border, #cbd5e1);
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 12px;
+      padding: 7px 11px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .hours-tab-btn.active {
+      background: #0284c7;
+      border-color: #0369a1;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #075985;
+    }
+
+    .hours-grid-modes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .hours-mode-tile {
+      border: 2px solid var(--border, #cbd5e1);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.12);
+    }
+
+    .hours-mode-tile:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.12);
+    }
+
+    .hours-stage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      align-items: center;
+    }
+
+    .clock-panel-box {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .digital-panel-box {
+      background: #0f172a;
+      color: #ffffff;
+      border: 2px solid #1e293b;
+      border-radius: 20px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .digital-readout-big {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: clamp(2.1rem, 6vw, 3rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #34d399;
+      background: #020617;
+      border: 2px solid #334155;
+      border-radius: 16px;
+      padding: 12px 18px;
+      width: 100%;
+    }
+
+    .phrase-pill-dark {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: #fcd34d;
+      font-size: 0.96rem;
+      font-weight: 800;
+      width: 100%;
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hours-select {
+      background: #f1f5f9;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #0f172a;
+      cursor: pointer;
+    }
+
+    .hours-answers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .hours-answers-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hours-ans-btn {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px 12px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #cbd5e1;
+      transition: transform 0.08s ease, background-color 0.15s ease;
+    }
+
+    .hours-ans-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .hours-ans-btn:disabled {
+      opacity: 0.75;
+      cursor: not-allowed;
+    }
+
+    .pairs-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .pairs-board {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pairs-clocks-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .pairs-digits-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pair-card-btn {
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 10px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .pair-card-btn.selected {
+      border-color: #f59e0b;
+      background: #fef3c7 !important;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.35);
+    }
+
+    .pair-card-btn.matched {
+      border-color: #16a34a;
+      background: #dcfce7 !important;
+      opacity: 0.65;
+    }
+
+    .live-banner-card {
+      background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+      border: 2px solid #7dd3fc;
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stop-big-btn {
+      width: 100%;
+      background: #e11d48;
+      color: #ffffff;
+      border: none;
+      border-radius: 18px;
+      padding: 18px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #9f1239;
+    }
+
+    .stop-big-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #9f1239;
+    }
+
+    .stop-big-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .hidden-el {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- CABECERA SUPERIOR UNIFICADA CON LA APP PRINCIPAL -->
+    <header class="topbar">
+      <div class="user-badge">
+        <div class="user-avatar" id="header-avatar">🕒</div>
+        <div>
+          <h1 class="user-greeting">El Gran Mundo de las Horas</h1>
+          <p class="user-level-tag" id="header-subtag">3º de Primaria · Relojes, Voz y Juegos</p>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="points-pill" title="Puntos acumulados">
+          <span style="font-size: 1.2rem;">🏆</span>
+          <div>
+            <div class="pts-val" id="hud-score">0</div>
+            <div class="pts-lbl">Puntos</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-icon" id="btn-voice-toggle" title="Activar o silenciar voz">
+          <span>🔊</span>
+          <span id="voice-lbl">Voz ON</span>
+        </button>
+
+        <button type="button" class="btn-icon" id="btn-back-main-app" title="Volver a la app principal">
+          <span>🏠</span>
+          <span>Inicio</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- NAVEGACIÓN PRINCIPAL DEL MÓDULO -->
+    <nav class="main-nav" role="tablist">
+      <button type="button" class="nav-btn active" id="nav-hours-home">
+        <span>📋</span><span>Modos de Horas</span>
+      </button>
+      <button type="button" class="nav-btn" id="nav-hours-play">
+        <span>🎮</span><span>Zona de Juego</span>
+      </button>
+      <button type="button" class="nav-btn" id="nav-hours-stop">
+        <span>🛑</span><span>Segundero</span>
+      </button>
+      <button type="button" class="nav-btn" id="nav-hours-live">
+        <span>🌍</span><span>Hora Real</span>
+      </button>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- PANTALLA 1: PORTADA DEL MÓDULO LAS HORAS                            -->
+    <!-- =================================================================== -->
+    <section id="screen-home" class="view active">
+      <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+
+        <!-- MINI WIDGET HORA REAL EN PORTADA -->
+        <div class="live-banner-card">
+          <div style="flex:1; min-width:210px;">
+            <div style="font-size:0.75rem; font-weight:900; color:#0369a1; text-transform:uppercase;">🔴 Hora exacta ahora mismo</div>
+            <div id="home-live-digital" style="font-family:monospace; font-size:1.65rem; font-weight:900; color:#0f172a; line-height:1.15;">--:--:--</div>
+            <div id="home-live-phrase" style="font-size:0.86rem; font-weight:800; color:#0c4a6e; margin-top:2px;">Cargando hora actual...</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="btn-home-speak-live" class="btn-primary" style="padding:10px 14px; font-size:0.84rem;">
+              🔊 Oír hora
+            </button>
+            <button type="button" data-open-mode="live-clock" class="btn-secondary" style="padding:10px 14px; font-size:0.84rem; background:#ffffff;">
+              🌍 Abrir reloj vivo
+            </button>
+          </div>
+        </div>
+
+        <!-- BLOQUE 1: 6 JUEGOS DE APRENDIZAJE -->
+        <div>
+          <h2 style="margin:0 0 4px; font-size:1.12rem; font-weight:900;">🎓 Juegos de Aprendizaje (6 Modos)</h2>
+          <p style="margin:0 0 12px; font-size:0.8rem; color:var(--muted); font-weight:700;">Practica con voz en español y 5 estilos de relojes originales (Clásico, Romano, Despertador, Minimalista y Loco).</p>
+
+          <div class="hours-grid-modes">
+            <button type="button" data-open-mode="analog-to-digital" class="hours-mode-tile" style="background:linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%); color:#0c4a6e;">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:1.75rem;">🕰️</span>
+                  <span class="round-badge">Modo 1</span>
+                </div>
+                <div style="font-size:1rem; font-weight:900; margin-top:6px;">Analógico → Digital</div>
+                <div style="font-size:0.78rem; font-weight:700; opacity:0.9; margin-top:3px;">Mira las manecillas del reloj y elige la hora digital exacta.</div>
+              </div>
+              <div style="font-size:0.78rem; font-weight:900;">Jugar ahora ➔</div>
+            </button>
+
+            <button type="button" data-open-mode="listen-and-pick" class="hours-mode-tile" style="background:linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); color:#78350f;">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:1.75rem;">🔊</span>
+                  <span class="round-badge">Modo 2</span>
+                </div>
+                <div style="font-size:1rem; font-weight:900; margin-top:6px;">Escucha y Adivina</div>
+                <div style="font-size:0.78rem; font-weight:700; opacity:0.9; margin-top:3px;">Oye cómo se dice («y cuarto», «menos veinte»...) y acierta el reloj.</div>
+              </div>
+              <div style="font-size:0.78rem; font-weight:900;">Jugar ahora ➔</div>
+            </button>
+
+            <button type="button" data-open-mode="set-clock" class="hours-mode-tile" style="background:linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); color:#14532d;">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:1.75rem;">🎛️</span>
+                  <span class="round-badge">Modo 3</span>
+                </div>
+                <div style="font-size:1rem; font-weight:900; margin-top:6px;">Pon la Hora</div>
+                <div style="font-size:0.78rem; font-weight:700; opacity:0.9; margin-top:3px;">Mueve tú mismo la aguja corta y el minutero hasta clavar la hora.</div>
+              </div>
+              <div style="font-size:0.78rem; font-weight:900;">Jugar ahora ➔</div>
+            </button>
+
+            <button type="button" data-open-mode="time-math" class="hours-mode-tile" style="background:linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%); color:#3b0764;">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:1.75rem;">🧮</span>
+                  <span class="round-badge">Modo 4</span>
+                </div>
+                <div style="font-size:1rem; font-weight:900; margin-top:6px;">¿Qué hora será?</div>
+                <div style="font-size:0.78rem; font-weight:700; opacity:0.9; margin-top:3px;">Suma y resta minutos con retos reales (partidos, viajes, meriendas).</div>
+              </div>
+              <div style="font-size:0.78rem; font-weight:900;">Jugar ahora ➔</div>
+            </button>
+
+            <button type="button" data-open-mode="am-pm-24h" class="hours-mode-tile" style="background:linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); color:#1e1b4b;">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:1.75rem;">🌞🌙</span>
+                  <span class="round-badge">Modo 5</span>
+                </div>
+                <div style="font-size:1rem; font-weight:900; margin-top:6px;">Mañana, Tarde o Noche</div>
+                <div style="font-size:0.78rem; font-weight:700; opacity:0.9; margin-top:3px;">Domina el formato 12h y 24h (¿08:30 o 20:30 de la noche?).</div>
+              </div>
+              <div style="font-size:0.78rem; font-weight:900;">Jugar ahora ➔</div>
+            </button>
+
+            <button type="button" data-open-mode="pairs-race" class="hours-mode-tile" style="background:linear-gradient(135deg, #ffe4e6 0%, #fecdd3 100%); color:#4c0519;">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:1.75rem;">⚡</span>
+                  <span class="round-badge">Modo 6</span>
+                </div>
+                <div style="font-size:1rem; font-weight:900; margin-top:6px;">Parejas Contrarreloj</div>
+                <div style="font-size:0.78rem; font-weight:700; opacity:0.9; margin-top:3px;">Une los 4 relojes analógicos con sus horas antes de que acabe el reloj.</div>
+              </div>
+              <div style="font-size:0.78rem; font-weight:900;">Jugar ahora ➔</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- BLOQUE 2: ENTRETENIMIENTO Y HORA REAL -->
+        <div>
+          <h2 style="margin:4px 0 10px; font-size:1.12rem; font-weight:900;">🎮 Reflejos y Reloj en Tiempo Real</h2>
+          <div class="hours-grid-modes">
+            <button type="button" data-open-mode="stop-second" class="hours-mode-tile" style="background:linear-gradient(135deg, #fecdd3 0%, #fda4af 100%); color:#4c0519;">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:1.85rem;">🛑</span>
+                  <span class="round-badge">Modo 7 · Reflejos</span>
+                </div>
+                <div style="font-size:1.05rem; font-weight:900; margin-top:6px;">¡Para el Segundero!</div>
+                <div style="font-size:0.8rem; font-weight:700; margin-top:3px;">Detén la aguja roja justo en el segundo exacto que te piden (Normal, Rápido, Turbo o A ciegas).</div>
+              </div>
+              <div style="font-size:0.8rem; font-weight:900;">Jugar ahora ➔</div>
+            </button>
+
+            <button type="button" data-open-mode="live-clock" class="hours-mode-tile" style="background:linear-gradient(135deg, #ccfbf1 0%, #99f6e4 100%); color:#134e4a;">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:1.85rem;">🌍</span>
+                  <span class="round-badge">Modo 8 · Tiempo Real</span>
+                </div>
+                <div style="font-size:1.05rem; font-weight:900; margin-top:6px;">Mi Reloj en Vivo</div>
+                <div style="font-size:0.8rem; font-weight:700; margin-top:3px;">Hora actual segundo a segundo, cómo se dice en español, progreso del día y reto en vivo.</div>
+              </div>
+              <div style="font-size:0.8rem; font-weight:900;">Abrir reloj vivo ➔</div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PANTALLA 2: ÁREA DE JUEGOS Y HERRAMIENTAS                           -->
+    <!-- =================================================================== -->
+    <section id="screen-play" class="view" style="display:none;">
+
+      <!-- PESTAÑAS RÁPIDAS ENTRE LOS 8 MODOS -->
+      <div class="hours-subnav" style="margin-bottom:12px;">
+        <button type="button" data-tab-mode="analog-to-digital" class="hours-tab-btn">1. Analógico→Digital</button>
+        <button type="button" data-tab-mode="listen-and-pick" class="hours-tab-btn">2. Escucha</button>
+        <button type="button" data-tab-mode="set-clock" class="hours-tab-btn">3. Pon la Hora</button>
+        <button type="button" data-tab-mode="time-math" class="hours-tab-btn">4. Suma/Resta</button>
+        <button type="button" data-tab-mode="am-pm-24h" class="hours-tab-btn">5. 12h/24h</button>
+        <button type="button" data-tab-mode="pairs-race" class="hours-tab-btn">6. Parejas</button>
+        <button type="button" data-tab-mode="stop-second" class="hours-tab-btn">7. Segundero</button>
+        <button type="button" data-tab-mode="live-clock" class="hours-tab-btn">8. Hora Real</button>
+      </div>
+
+      <!-- CONTENEDOR MODOS 1 A 6 -->
+      <div id="learning-wrapper" class="card" style="display:flex; flex-direction:column; gap:14px;">
+
+        <!-- SELECTOR DE RELOJ Y DIFICULTAD -->
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding-bottom:10px; border-bottom:1px dashed #cbd5e1;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <label for="select-style" style="font-size:0.78rem; font-weight:900; color:#475569;">Reloj:</label>
+            <select id="select-style" class="hours-select">
+              <option value="classic">🏫 Clásico Escolar</option>
+              <option value="roman">🏛️ Romano (I – XII)</option>
+              <option value="alarm">⏰ Despertador Retro</option>
+              <option value="minimal">🎨 Minimalista</option>
+              <option value="crazy">🤪 Reloj Loco</option>
+            </select>
+          </div>
+
+          <div id="difficulty-box" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <label for="select-step" style="font-size:0.78rem; font-weight:900; color:#475569;">Nivel:</label>
+            <select id="select-step" class="hours-select">
+              <option value="30">⭐ En punto y medias</option>
+              <option value="15" selected>⭐⭐ Cuartos (00, 15, 30, 45)</option>
+              <option value="5">⭐⭐⭐ Cada 5 minutos</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- ENUNCIADO + BOTÓN VOZ -->
+        <div class="question-box" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <div style="flex:1; min-width:210px;">
+            <span class="question-topic" id="play-streak-pill">🔥 Racha: 0</span>
+            <p class="question-text" id="q-title" style="margin:6px 0 2px;">Título del reto</p>
+            <p id="q-sub" style="margin:0; font-size:0.82rem; color:var(--muted); font-weight:700;">Descripción</p>
+          </div>
+          <button id="btn-speak-target" type="button" class="btn-primary" style="padding:10px 14px; font-size:0.85rem; background:#f59e0b; box-shadow:0 4px 0 #d97706;">
+            🔊 Escuchar hora
+          </button>
+        </div>
+
+        <!-- ZONA ESTÁNDAR (MODOS 1 A 5) -->
+        <div id="standard-stage" class="hours-stage-grid">
+          <!-- RELOJ ANALÓGICO -->
+          <div id="box-analog" class="clock-panel-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; width:100%; gap:6px;">
+              <span style="font-size:0.74rem; font-weight:900; color:#475569; text-transform:uppercase;">Reloj Analógico</span>
+              <div style="display:flex; gap:4px;">
+                <span style="font-size:0.7rem; font-weight:800; background:#ffe4e6; color:#9f1239; padding:2px 7px; border-radius:8px;">Corta: Hora</span>
+                <span style="font-size:0.7rem; font-weight:800; background:#e0f2fe; color:#075985; padding:2px 7px; border-radius:8px;">Larga: Min</span>
+              </div>
+            </div>
+
+            <svg id="svg-game-clock" viewBox="-120 -120 240 240" style="width:225px; height:225px; max-width:100%;"></svg>
+
+            <!-- CONTROLES MODO 3: PON LA HORA -->
+            <div id="set-clock-controls" class="hidden-el" style="width:100%; border-top:1px dashed #cbd5e1; padding-top:10px; display:flex; flex-direction:column; gap:8px;">
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <div style="background:#fff1f2; border:1px solid #fecdd3; border-radius:12px; padding:8px; text-align:center;">
+                  <div style="font-size:0.7rem; font-weight:900; color:#9f1239; margin-bottom:4px;">AGUJA HORA</div>
+                  <div style="display:flex; justify-content:center; gap:6px;">
+                    <button id="btn-h-minus" type="button" class="mode-btn" style="padding:6px 10px;">−1h</button>
+                    <button id="btn-h-plus" type="button" class="mode-btn" style="padding:6px 10px; background:#fda4af; border-color:#f43f5e; color:#4c0519;">+1h</button>
+                  </div>
+                </div>
+                <div style="background:#f0f9ff; border:1px solid #bae6fd; border-radius:12px; padding:8px; text-align:center;">
+                  <div style="font-size:0.7rem; font-weight:900; color:#075985; margin-bottom:4px;">MINUTERO</div>
+                  <div style="display:flex; justify-content:center; gap:6px;">
+                    <button id="btn-m-minus" type="button" class="mode-btn" style="padding:6px 10px;">−min</button>
+                    <button id="btn-m-plus" type="button" class="mode-btn" style="padding:6px 10px; background:#7dd3fc; border-color:#0284c7; color:#0c4a6e;">+min</button>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex; justify-content:center; gap:8px;">
+                <button id="btn-m1-minus" type="button" class="mode-btn" style="font-size:0.74rem; padding:5px 10px;">−1 min fino</button>
+                <button id="btn-m1-plus" type="button" class="mode-btn" style="font-size:0.74rem; padding:5px 10px;">+1 min fino</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- RELOJ DIGITAL / TARJETA DE SITUACIÓN -->
+          <div id="box-digital" class="digital-panel-box">
+            <div id="scene-badge" class="hidden-el" style="background:#312e81; border:1px solid #6366f1; color:#c7d2fe; font-size:0.76rem; font-weight:800; padding:4px 12px; border-radius:999px;">
+              🌅 Momento del día
+            </div>
+            <span style="font-size:0.74rem; font-weight:800; text-transform:uppercase; color:#7dd3fc;">Reloj Digital y Lectura</span>
+            <div id="display-digital" class="digital-readout-big">--:--</div>
+            <div class="phrase-pill-dark">
+              <span id="display-phrase">...</span>
+            </div>
+            <p id="display-extra-hint" style="margin:0; font-size:0.76rem; font-weight:600; color:#cbd5e1;"></p>
+          </div>
+        </div>
+
+        <!-- ZONA MODO 6: PAREJAS CONTRARRELOJ -->
+        <div id="pairs-stage" class="hidden-el" style="flex-direction:column; gap:10px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; background:#fff1f2; border:1px solid #fecdd3; border-radius:14px; padding:10px 14px;">
+            <span style="font-size:0.82rem; font-weight:800; color:#881337;">Toca un reloj analógico y luego su pareja digital</span>
+            <span style="font-family:monospace; font-size:1.05rem; font-weight:900; color:#e11d48;">⏱️ <span id="pairs-timer">45</span>s</span>
+          </div>
+          <div class="pairs-board">
+            <div id="pairs-left-col" class="pairs-clocks-col"></div>
+            <div id="pairs-right-col" class="pairs-digits-col"></div>
+          </div>
+        </div>
+
+        <!-- BOTONES DE RESPUESTA -->
+        <div id="answers-grid" class="hours-answers-grid"></div>
+
+        <!-- FEEDBACK -->
+        <div id="feedback-box" class="feedback-box">
+          <div class="feedback-header" id="fb-title">¡Correcto!</div>
+          <div id="fb-text">Explicación</div>
+        </div>
+
+        <button id="btn-next" type="button" class="btn-next">
+          <span>Siguiente reto</span>
+          <span>➔</span>
+        </button>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- MODO 7: ¡PARA EL SEGUNDERO!                                         -->
+      <!-- =================================================================== -->
+      <div id="stop-second-wrapper" class="card hidden-el" style="flex-direction:column; gap:14px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding-bottom:10px; border-bottom:1px dashed #cbd5e1;">
+          <div>
+            <span class="round-badge">Juego de Reflejos</span>
+            <h2 style="margin:4px 0 0; font-size:1.15rem; font-weight:900;">🛑 ¡Para el Segundero!</h2>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:8px;">
+            <label for="select-stop-speed" style="font-size:0.78rem; font-weight:900; color:#475569;">Velocidad:</label>
+            <select id="select-stop-speed" class="hours-select">
+              <option value="1" selected>🐢 Normal (1 vuelta = 60s)</option>
+              <option value="2.5">🐇 Rápido (2.5x velocidad)</option>
+              <option value="4">🚀 Turbo (4x velocidad)</option>
+              <option value="blind">🙈 A ciegas (oculta a los 3s)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="background:linear-gradient(135deg, #fde68a 0%, #fcd34d 100%); border:2px solid #f59e0b; border-radius:16px; padding:14px; text-align:center;">
+          <div style="font-size:0.74rem; font-weight:900; text-transform:uppercase; color:#78350f;">Tu misión ahora</div>
+          <div id="stop-target-banner" style="font-size:1.45rem; font-weight:900; color:#451a03; margin-top:2px;">
+            ¡Páralo en el segundo 15!
+          </div>
+        </div>
+
+        <div class="hours-stage-grid">
+          <div class="clock-panel-box">
+            <svg id="svg-stop-clock" viewBox="-120 -120 240 240" style="width:235px; height:235px; max-width:100%;"></svg>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="digital-panel-box">
+              <span style="font-size:0.74rem; font-weight:800; text-transform:uppercase; color:#7dd3fc;">Segundero en marcha</span>
+              <div id="stop-digital-readout" class="digital-readout-big">00.00s</div>
+              <div id="stop-hint-sub" style="font-size:0.78rem; font-weight:700; color:#cbd5e1;">
+                Observa la aguja roja llegar a la marca objetivo
+              </div>
+            </div>
+
+            <button id="btn-stop-action" type="button" class="stop-big-btn">
+              🛑 ¡PARAR AHORA!
+            </button>
+
+            <div id="stop-result-card" class="hidden-el" style="border-radius:16px; padding:14px; text-align:center; border:2px solid #cbd5e1;">
+              <div id="stop-result-title" style="font-size:1.05rem; font-weight:900;"></div>
+              <div id="stop-result-detail" style="font-size:0.84rem; font-weight:700; margin-top:4px;"></div>
+              <button id="btn-stop-again" type="button" class="btn-primary" style="margin-top:10px; padding:10px 16px; font-size:0.86rem;">
+                🔄 Nuevo objetivo
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- MODO 8: MI RELOJ EN VIVO                                            -->
+      <!-- =================================================================== -->
+      <div id="live-clock-wrapper" class="card hidden-el" style="flex-direction:column; gap:14px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding-bottom:10px; border-bottom:1px dashed #cbd5e1;">
+          <div>
+            <span class="round-badge">Tiempo Real</span>
+            <h2 style="margin:4px 0 0; font-size:1.15rem; font-weight:900;">🌍 Mi Reloj en Vivo</h2>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:8px;">
+            <label for="select-live-style" style="font-size:0.78rem; font-weight:900; color:#475569;">Estilo:</label>
+            <select id="select-live-style" class="hours-select">
+              <option value="classic">🏫 Clásico</option>
+              <option value="roman">🏛️ Romano</option>
+              <option value="alarm">⏰ Despertador</option>
+              <option value="minimal">🎨 Minimalista</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="hours-stage-grid">
+          <div class="clock-panel-box">
+            <span id="live-date-label" style="font-size:0.78rem; font-weight:900; color:#475569;">Hoy</span>
+            <svg id="svg-live-clock" viewBox="-120 -120 240 240" style="width:235px; height:235px; max-width:100%;"></svg>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="digital-panel-box">
+              <span style="font-size:0.74rem; font-weight:800; text-transform:uppercase; color:#7dd3fc;">Hora exacta actual</span>
+              <div id="live-digital-big" class="digital-readout-big">--:--:--</div>
+              <div class="phrase-pill-dark">
+                <span id="live-spoken-big">Cargando...</span>
+              </div>
+              <button id="btn-live-speak" type="button" class="btn-primary" style="width:100%; background:#f59e0b; box-shadow:0 4px 0 #d97706;">
+                🔊 Decir la hora actual en voz alta
+              </button>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <div style="background:#f0f9ff; border:1px solid #bae6fd; border-radius:14px; padding:10px;">
+                <div style="font-size:0.7rem; font-weight:900; text-transform:uppercase; color:#0369a1;">Próxima hora en punto</div>
+                <div id="live-next-hour-info" style="font-size:0.86rem; font-weight:900; color:#0f172a; margin-top:2px;">--</div>
+              </div>
+              <div style="background:#faf5ff; border:1px solid #e9d5ff; border-radius:14px; padding:10px;">
+                <div style="font-size:0.7rem; font-weight:900; text-transform:uppercase; color:#6b21a8;">Progreso del día</div>
+                <div id="live-day-progress" style="font-size:0.86rem; font-weight:900; color:#0f172a; margin-top:2px;">--%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RETO CON LA HORA REAL ACTUAL -->
+        <div style="background:#fffbeb; border:2px solid #fcd34d; border-radius:16px; padding:14px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+            <div>
+              <span class="round-badge" style="background:#fde68a; color:#78350f;">Reto con tu hora real</span>
+              <h3 id="live-quiz-question" style="margin:6px 0 0; font-size:0.98rem; font-weight:900;">Calculando reto...</h3>
+            </div>
+            <button id="btn-live-new-quiz" type="button" class="mode-btn" style="padding:6px 12px; font-size:0.78rem;">
+              🔄 Otro reto
+            </button>
+          </div>
+          <div id="live-quiz-options" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(110px, 1fr)); gap:8px;"></div>
+          <div id="live-quiz-feedback" class="hidden-el" style="margin-top:8px; font-size:0.84rem; font-weight:800;"></div>
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      /* =====================================================================
+         INTEGRACIÓN DIRECTA CON EL MARCADOR PRINCIPAL DE LA APP
+         ===================================================================== */
+      const SHARED_EVENT_CHANNEL = 'aprende_jugando_puntos_sync';
+      let bcChannel = null;
+      try {
+        if ('BroadcastChannel' in window) {
+          bcChannel = new BroadcastChannel(SHARED_EVENT_CHANNEL);
+        }
+      } catch (e) {}
+
+      function extractNumber(val) {
+        if (typeof val === 'number' && !isNaN(val)) return val;
+        if (typeof val === 'string' && val.trim() !== '' && !isNaN(Number(val))) return Number(val);
+        return null;
+      }
+
+      function isLikelyPointsKey(key) {
+        if (!key) return false;
+        const k = key.toLowerCase();
+        if (k.indexOf('streak') !== -1 || k.indexOf('racha') !== -1 || k.indexOf('clock') !== -1 || k.indexOf('hora') !== -1) {
+          return false;
+        }
+        return (
+          k.indexOf('punto') !== -1 ||
+          k.indexOf('point') !== -1 ||
+          k.indexOf('estrella') !== -1 ||
+          k.indexOf('star') !== -1 ||
+          k.indexOf('score') !== -1 ||
+          k.indexOf('aprende') !== -1 ||
+          k.indexOf('3primaria') !== -1 ||
+          k.indexOf('3_primaria') !== -1 ||
+          k.indexOf('user') !== -1 ||
+          k.indexOf('perfil') !== -1 ||
+          k.indexOf('profile') !== -1 ||
+          k.indexOf('state') !== -1
+        );
+      }
+
+      function readMainAppScore() {
+        let mainScore = null;
+
+        // 1. Si está dentro de index.html (iframe o ventana contenedora)
+        try {
+          if (window.parent && window.parent !== window) {
+            if (typeof window.parent.getGlobalPoints === 'function') {
+              const s = extractNumber(window.parent.getGlobalPoints());
+              if (s !== null) return s;
+            }
+            const parentDoc = window.parent.document;
+            if (parentDoc) {
+              const els = parentDoc.querySelectorAll('[id*="punto"], [id*="point"], [id*="estrella"], [id*="star"], [id*="score"]');
+              for (let i = 0; i < els.length; i++) {
+                const txt = (els[i].textContent || '').replace(/[^0-9.-]/g, '').trim();
+                const n = extractNumber(txt);
+                if (n !== null && txt.length > 0 && txt.length <= 7) {
+                  mainScore = n;
+                  break;
+                }
+              }
+            }
+          }
+        } catch (e) {}
+
+        // 2. Buscar en localStorage claves que pertenezcan a la app principal
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const key = localStorage.key(i);
+            if (!isLikelyPointsKey(key)) continue;
+            const raw = localStorage.getItem(key);
+            if (raw === null) continue;
+
+            const directNum = extractNumber(raw);
+            if (directNum !== null) {
+              mainScore = directNum;
+              break;
+            }
+
+            try {
+              const obj = JSON.parse(raw);
+              if (obj && typeof obj === 'object') {
+                if (obj.avatar && $('header-avatar')) $('header-avatar').textContent = obj.avatar;
+                if (obj.name && $('header-subtag')) {
+                  $('header-subtag').textContent = '3º de Primaria · Alumno/a: ' + obj.name;
+                }
+                const fields = ['totalPoints', 'points', 'puntos', 'totalStars', 'stars', 'estrellas', 'score'];
+                for (let f = 0; f < fields.length; f++) {
+                  const val = extractNumber(obj[fields[f]]);
+                  if (val !== null) {
+                    mainScore = val;
+                    break;
+                  }
+                }
+                if (mainScore !== null) break;
+              }
+            } catch (err) {}
+          }
+        } catch (e) {}
+
+        return mainScore !== null ? mainScore : 0;
+      }
+
+      function addPointsToMainApp(pts) {
+        const currentMain = readMainAppScore();
+        const updatedMain = currentMain + pts;
+
+        // Mostrar en el marcador de esta pantalla la suma real con el marcador principal
+        state.score = updatedMain;
+        updateHUD();
+
+        let updatedAnyStorage = false;
+
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const key = localStorage.key(i);
+            if (!isLikelyPointsKey(key)) continue;
+            const raw = localStorage.getItem(key);
+            if (raw === null) continue;
+
+            if (extractNumber(raw) !== null) {
+              localStorage.setItem(key, String(updatedMain));
+              updatedAnyStorage = true;
+              continue;
+            }
+
+            try {
+              const obj = JSON.parse(raw);
+              if (obj && typeof obj === 'object') {
+                let changed = false;
+                const fields = ['totalPoints', 'points', 'puntos', 'totalStars', 'stars', 'estrellas', 'score'];
+                for (let f = 0; f < fields.length; f++) {
+                  const prop = fields[f];
+                  if (typeof obj[prop] === 'number') {
+                    obj[prop] = updatedMain;
+                    changed = true;
+                  }
+                }
+                if (obj.subjectPoints && typeof obj.subjectPoints === 'object') {
+                  obj.subjectPoints.mates = (obj.subjectPoints.mates || 0) + pts;
+                  changed = true;
+                }
+                if (changed) {
+                  localStorage.setItem(key, JSON.stringify(obj));
+                  updatedAnyStorage = true;
+                }
+              }
+            } catch (err) {}
+          }
+        } catch (e) {}
+
+        if (!updatedAnyStorage) {
+          try {
+            const existingRaw = localStorage.getItem('aprende_jugando_3primaria_v1');
+            const baseObj = existingRaw ? JSON.parse(existingRaw) : {};
+            baseObj.totalPoints = updatedMain;
+            baseObj.points = updatedMain;
+            baseObj.stars = updatedMain;
+            baseObj.subjectPoints = baseObj.subjectPoints || {};
+            baseObj.subjectPoints.mates = (baseObj.subjectPoints.mates || 0) + pts;
+            localStorage.setItem('aprende_jugando_3primaria_v1', JSON.stringify(baseObj));
+          } catch (e) {}
+        }
+
+        // Avisar a index.html si está abierto o en ventana padre
+        try {
+          if (window.parent && window.parent !== window) {
+            if (typeof window.parent.addGlobalPoints === 'function') {
+              window.parent.addGlobalPoints(pts);
+            } else if (typeof window.parent.onChildPointsAdded === 'function') {
+              window.parent.onChildPointsAdded(pts, updatedMain);
+            }
+          }
+          if (bcChannel) {
+            bcChannel.postMessage({ type: 'SCORE_UPDATED', added: pts, total: updatedMain });
+          }
+        } catch (e) {}
+      }
+
+      function syncScoreWithMainApp() {
+        state.score = readMainAppScore();
+        updateHUD();
+      }
+
+      window.addEventListener('storage', syncScoreWithMainApp);
+      window.addEventListener('focus', syncScoreWithMainApp);
+
+      /* =====================================================================
+         ESTADO GLOBAL DEL MÓDULO LAS HORAS
+         ===================================================================== */
+      const state = {
+        screen: 'home',
+        mode: 'analog-to-digital',
+        clockStyle: 'classic',
+        liveStyle: 'classic',
+        stepMinutes: 15,
+        voiceEnabled: true,
+        score: 0,
+        streak: 0,
+        target: { h: 3, m: 15 },
+        extraData: null,
+        userClock: { h: 12, m: 0 },
+        answered: false,
+        crazyOrder: [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+        pairs: {
+          selectedLeft: null,
+          matchedCount: 0,
+          timeLeft: 45,
+          timerId: null
+        },
+        stopGame: {
+          running: false,
+          targetSec: 15,
+          currentSec: 0,
+          speed: 1,
+          blindMode: false,
+          startTime: 0,
+          rafId: null
+        },
+        liveIntervalId: null,
+        liveQuizAnswer: null
+      };
+
+      const ROMAN = {
+        12: 'XII', 1: 'I', 2: 'II', 3: 'III', 4: 'IV', 5: 'V',
+        6: 'VI', 7: 'VII', 8: 'VIII', 9: 'IX', 10: 'X', 11: 'XI'
+      };
+
+      const HOUR_WORDS = {
+        1: 'una', 2: 'dos', 3: 'tres', 4: 'cuatro', 5: 'cinco', 6: 'seis',
+        7: 'siete', 8: 'ocho', 9: 'nueve', 10: 'diez', 11: 'once', 12: 'doce'
+      };
+
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      /* =====================================================================
+         1. UTILIDADES DE TEXTO EN ESPAÑOL Y SÍNTESIS DE VOZ (es-ES)
+         ===================================================================== */
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function formatDigital(h, m) {
+        return pad2(h) + ':' + pad2(m);
+      }
+
+      function getDayPeriod(h24) {
+        if (h24 >= 6 && h24 < 12) return 'de la mañana';
+        if (h24 >= 12 && h24 < 20) return 'de la tarde';
+        return 'de la noche';
+      }
+
+      function timeToSpanishPhrase(h24, m, includePeriod) {
+        const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+        const next12 = (h12 % 12) + 1;
+        const article = h12 === 1 ? 'La' : 'Las';
+        let base = '';
+
+        if (m === 0) base = article + ' ' + HOUR_WORDS[h12] + ' en punto';
+        else if (m === 15) base = article + ' ' + HOUR_WORDS[h12] + ' y cuarto';
+        else if (m === 30) base = article + ' ' + HOUR_WORDS[h12] + ' y media';
+        else if (m < 45) base = article + ' ' + HOUR_WORDS[h12] + ' y ' + m;
+        else {
+          const diff = 60 - m;
+          const nextArticle = next12 === 1 ? 'La' : 'Las';
+          base = diff === 15
+            ? (nextArticle + ' ' + HOUR_WORDS[next12] + ' menos cuarto')
+            : (nextArticle + ' ' + HOUR_WORDS[next12] + ' menos ' + diff);
+        }
+
+        if (includePeriod) {
+          return base + ' ' + getDayPeriod(h24);
+        }
+        return base;
+      }
+
+      function speakSpanish(text) {
+        if (!state.voiceEnabled || !('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'es-ES';
+          utter.rate = 0.94;
+          utter.pitch = 1.04;
+          window.speechSynthesis.speak(utter);
+        } catch (err) {}
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function generateCrazyClockMap() {
+        state.crazyOrder = shuffleArray([12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+      }
+
+      /* =====================================================================
+         2. RENDERIZADO DE RELOJES ANALÓGICOS SVG (5 ESTILOS + SEGUNDERO)
+         ===================================================================== */
+      function renderAnalogSVG(svgEl, opts) {
+        if (!svgEl) return;
+        const h = opts.h || 0;
+        const m = opts.m || 0;
+        const s = typeof opts.s === 'number' ? opts.s : null;
+        const style = opts.style || 'classic';
+        const showHourAndMin = opts.onlySecondHand ? false : true;
+        const highlightSecTarget = typeof opts.highlightSecTarget === 'number' ? opts.highlightSecTarget : null;
+
+        const themes = {
+          classic: {
+            ring: '#38bdf8', face: '#ffffff', border: '#0f172a',
+            tickMaj: '#0f172a', tickMin: '#94a3b8', num: '#0f172a',
+            hour: '#e11d48', min: '#0284c7', sec: '#f59e0b', center: '#0f172a'
+          },
+          roman: {
+            ring: '#d97706', face: '#fefce8', border: '#78350f',
+            tickMaj: '#78350f', tickMin: '#d6d3d1', num: '#451a03',
+            hour: '#991b1b', min: '#1e3a8a', sec: '#d97706', center: '#b45309'
+          },
+          alarm: {
+            ring: '#f59e0b', face: '#fffbeb', border: '#0f172a',
+            tickMaj: '#0f172a', tickMin: '#94a3b8', num: '#0f172a',
+            hour: '#dc2626', min: '#0f172a', sec: '#16a34a', center: '#f59e0b'
+          },
+          minimal: {
+            ring: '#a855f7', face: '#f8fafc', border: '#1e293b',
+            tickMaj: '#6b21a8', tickMin: '#cbd5e1', num: '#6b21a8',
+            hour: '#ec4899', min: '#6366f1', sec: '#10b981', center: '#1e293b'
+          },
+          crazy: {
+            ring: '#10b981', face: '#ecfdf5', border: '#064e3b',
+            tickMaj: '#065f46', tickMin: '#a7f3d0', num: '#064e3b',
+            hour: '#e11d48', min: '#0284c7', sec: '#f59e0b', center: '#064e3b'
+          }
+        };
+
+        const t = themes[style] || themes.classic;
+        const parts = [];
+
+        if (style === 'alarm') {
+          parts.push('<path d="M-85 -68 A28 28 0 0 1 -38 -95 Z" fill="#f59e0b" stroke="#0f172a" stroke-width="4"/>');
+          parts.push('<path d="M85 -68 A28 28 0 0 0 38 -95 Z" fill="#f59e0b" stroke="#0f172a" stroke-width="4"/>');
+          parts.push('<rect x="-6" y="-112" width="12" height="14" rx="4" fill="#94a3b8" stroke="#0f172a" stroke-width="3"/>');
+          parts.push('<line x1="-58" y1="82" x2="-78" y2="108" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/>');
+          parts.push('<line x1="58" y1="82" x2="78" y2="108" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/>');
+        }
+
+        parts.push('<circle cx="0" cy="0" r="98" fill="' + t.ring + '" stroke="' + t.border + '" stroke-width="5"/>');
+        parts.push('<circle cx="0" cy="0" r="88" fill="' + t.face + '" stroke="' + t.border + '" stroke-width="2.5"/>');
+
+        for (let i = 0; i < 60; i++) {
+          const rad = (i * 6 - 90) * (Math.PI / 180);
+          const isMajor = i % 5 === 0;
+          const r1 = isMajor ? 74 : 80;
+          const r2 = 85;
+          parts.push(
+            '<line x1="' + (Math.cos(rad) * r1).toFixed(2) + '" y1="' + (Math.sin(rad) * r1).toFixed(2) + '" ' +
+            'x2="' + (Math.cos(rad) * r2).toFixed(2) + '" y2="' + (Math.sin(rad) * r2).toFixed(2) + '" ' +
+            'stroke="' + (isMajor ? t.tickMaj : t.tickMin) + '" stroke-width="' + (isMajor ? '3.5' : '1.5') + '" stroke-linecap="round"/>'
+          );
+        }
+
+        if (highlightSecTarget !== null) {
+          const tRad = (highlightSecTarget * 6 - 90) * (Math.PI / 180);
+          const tx = (Math.cos(tRad) * 80).toFixed(2);
+          const ty = (Math.sin(tRad) * 80).toFixed(2);
+          parts.push('<circle cx="' + tx + '" cy="' + ty + '" r="8" fill="#f43f5e" stroke="#0f172a" stroke-width="2.5"/>');
+        }
+
+        if (opts.onlySecondHand) {
+          [0, 15, 30, 45].forEach(function (secVal) {
+            const rad = (secVal * 6 - 90) * (Math.PI / 180);
+            const nx = (Math.cos(rad) * 58).toFixed(2);
+            const ny = (Math.sin(rad) * 58 + 5).toFixed(2);
+            parts.push('<text x="' + nx + '" y="' + ny + '" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="900">' + secVal + 's</text>');
+          });
+        } else if (style === 'minimal') {
+          [12, 3, 6, 9].forEach(function (num) {
+            const rad = (num * 30 - 90) * (Math.PI / 180);
+            parts.push('<circle cx="' + (Math.cos(rad) * 60).toFixed(2) + '" cy="' + (Math.sin(rad) * 60).toFixed(2) + '" r="6" fill="' + t.num + '"/>');
+          });
+        } else {
+          for (let pos = 1; pos <= 12; pos++) {
+            const rad = (pos * 30 - 90) * (Math.PI / 180);
+            const nx = (Math.cos(rad) * 59).toFixed(2);
+            const ny = (Math.sin(rad) * 59 + 5.5).toFixed(2);
+            const displayVal = style === 'crazy' ? state.crazyOrder[pos - 1] : pos;
+            const label = style === 'roman' ? ROMAN[displayVal] : String(displayVal);
+            parts.push(
+              '<text x="' + nx + '" y="' + ny + '" text-anchor="middle" fill="' + t.num + '" ' +
+              'font-size="' + (style === 'roman' ? '13.5' : '16') + '" font-weight="900">' + label + '</text>'
+            );
+          }
+        }
+
+        if (showHourAndMin) {
+          const secOffset = s !== null ? s / 60 : 0;
+          const hourDeg = ((h % 12) + (m + secOffset) / 60) * 30;
+          const minDeg = (m + secOffset) * 6;
+
+          parts.push(
+            '<g transform="rotate(' + hourDeg.toFixed(2) + ')">' +
+              '<line x1="0" y1="8" x2="0" y2="-45" stroke="' + t.hour + '" stroke-width="7.5" stroke-linecap="round"/>' +
+            '</g>'
+          );
+          parts.push(
+            '<g transform="rotate(' + minDeg.toFixed(2) + ')">' +
+              '<line x1="0" y1="10" x2="0" y2="-69" stroke="' + t.min + '" stroke-width="5" stroke-linecap="round"/>' +
+            '</g>'
+          );
+        }
+
+        if (s !== null) {
+          const secDeg = s * 6;
+          parts.push(
+            '<g transform="rotate(' + secDeg.toFixed(2) + ')">' +
+              '<line x1="0" y1="14" x2="0" y2="-76" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>' +
+              '<circle cx="0" cy="-76" r="3.5" fill="#e11d48"/>' +
+            '</g>'
+          );
+        }
+
+        parts.push('<circle cx="0" cy="0" r="7" fill="' + t.center + '" stroke="#ffffff" stroke-width="2"/>');
+        svgEl.innerHTML = parts.join('');
+      }
+
+      /* =====================================================================
+         3. NAVEGACIÓN ENTRE PANTALLAS Y MODOS
+         ===================================================================== */
+      function stopAllBackgroundTimers() {
+        if (state.pairs.timerId) {
+          clearInterval(state.pairs.timerId);
+          state.pairs.timerId = null;
+        }
+        if (state.stopGame.rafId) {
+          cancelAnimationFrame(state.stopGame.rafId);
+          state.stopGame.rafId = null;
+        }
+        state.stopGame.running = false;
+      }
+
+      function updateHUD() {
+        $('hud-score').textContent = state.score;
+        if ($('play-streak-pill')) {
+          $('play-streak-pill').textContent = '🔥 Racha: ' + state.streak;
+        }
+        $('voice-lbl').textContent = state.voiceEnabled ? 'Voz ON' : 'Voz OFF';
+      }
+
+      function updateTopNavActive(tabId) {
+        ['nav-hours-home', 'nav-hours-play', 'nav-hours-stop', 'nav-hours-live'].forEach(function (id) {
+          $(id).classList.toggle('active', id === tabId);
+        });
+      }
+
+      function openMode(modeName) {
+        stopAllBackgroundTimers();
+        state.screen = 'play';
+        state.mode = modeName;
+
+        $('screen-home').style.display = 'none';
+        $('screen-home').classList.remove('active');
+        $('screen-play').style.display = 'block';
+        $('screen-play').classList.add('active');
+
+        if (modeName === 'stop-second') updateTopNavActive('nav-hours-stop');
+        else if (modeName === 'live-clock') updateTopNavActive('nav-hours-live');
+        else updateTopNavActive('nav-hours-play');
+
+        document.querySelectorAll('.hours-tab-btn').forEach(function (pill) {
+          pill.classList.toggle('active', pill.getAttribute('data-tab-mode') === modeName);
+        });
+
+        $('learning-wrapper').classList.add('hidden-el');
+        $('stop-second-wrapper').classList.add('hidden-el');
+        $('live-clock-wrapper').classList.add('hidden-el');
+
+        if (modeName === 'stop-second') {
+          $('stop-second-wrapper').classList.remove('hidden-el');
+          $('stop-second-wrapper').style.display = 'flex';
+          initStopSecondGame();
+        } else if (modeName === 'live-clock') {
+          $('live-clock-wrapper').classList.remove('hidden-el');
+          $('live-clock-wrapper').style.display = 'flex';
+          updateLiveClockUI();
+          generateLiveClockQuiz();
+        } else {
+          $('learning-wrapper').classList.remove('hidden-el');
+          $('learning-wrapper').style.display = 'flex';
+          startLearningRound();
+        }
+      }
+
+      function goHoursHome() {
+        stopAllBackgroundTimers();
+        state.screen = 'home';
+        $('screen-play').style.display = 'none';
+        $('screen-play').classList.remove('active');
+        $('screen-home').style.display = 'block';
+        $('screen-home').classList.add('active');
+        updateTopNavActive('nav-hours-home');
+      }
+
+      /* =====================================================================
+         4. LÓGICA DE LOS 6 MODOS DE APRENDIZAJE
+         ===================================================================== */
+      function randomTime(step) {
+        const count = 60 / step;
+        return {
+          h: Math.floor(Math.random() * 24),
+          m: Math.floor(Math.random() * count) * step
+        };
+      }
+
+      function buildChoices(target, step, count, uniqueAnalog) {
+        const list = [{ h: target.h, m: target.m }];
+        const seen = new Set([formatDigital(target.h, target.m)]);
+        const seenAnalog = new Set([(target.h % 12) + ':' + target.m]);
+        const slots = 60 / step;
+
+        let guard = 0;
+        while (list.length < count && guard < 120) {
+          guard++;
+          let ch = target.h;
+          let cm = target.m;
+          if (guard % 3 === 0) cm = Math.floor(Math.random() * slots) * step;
+          else if (guard % 3 === 1) ch = (target.h + (Math.random() < 0.5 ? 1 : 23)) % 24;
+          else {
+            ch = Math.floor(Math.random() * 24);
+            cm = Math.floor(Math.random() * slots) * step;
+          }
+
+          const dKey = formatDigital(ch, cm);
+          const aKey = (ch % 12) + ':' + cm;
+          if (!seen.has(dKey) && (!uniqueAnalog || !seenAnalog.has(aKey))) {
+            seen.add(dKey);
+            seenAnalog.add(aKey);
+            list.push({ h: ch, m: cm });
+          }
+        }
+        return shuffleArray(list);
+      }
+
+      function startLearningRound() {
+        state.answered = false;
+        state.target = randomTime(state.stepMinutes);
+        state.userClock = { h: 12, m: 0 };
+        state.extraData = null;
+
+        if (state.clockStyle === 'crazy') generateCrazyClockMap();
+
+        $('feedback-box').className = 'feedback-box';
+        $('feedback-box').style.display = 'none';
+        $('btn-next').style.display = 'none';
+        $('answers-grid').innerHTML = '';
+        $('set-clock-controls').classList.add('hidden-el');
+        $('scene-badge').classList.add('hidden-el');
+        $('display-extra-hint').textContent = '';
+        $('difficulty-box').classList.remove('hidden-el');
+
+        if (state.mode === 'pairs-race') {
+          $('standard-stage').classList.add('hidden-el');
+          $('pairs-stage').classList.remove('hidden-el');
+          $('pairs-stage').style.display = 'flex';
+          setupPairsMode();
+          return;
+        } else {
+          $('pairs-stage').classList.add('hidden-el');
+          $('standard-stage').classList.remove('hidden-el');
+          $('box-analog').classList.remove('hidden-el');
+          $('box-digital').classList.remove('hidden-el');
+        }
+
+        const digitalStr = formatDigital(state.target.h, state.target.m);
+        const phrase = timeToSpanishPhrase(state.target.h, state.target.m, false);
+
+        if (state.mode === 'analog-to-digital') {
+          $('q-title').textContent = '1. ¿Qué hora marca este reloj analógico?';
+          $('q-sub').textContent = 'Fíjate en la aguja corta (horas) y la larga (minutos).';
+          $('display-digital').textContent = '?? : ??';
+          $('display-phrase').textContent = 'Elige la opción digital correcta abajo';
+          renderAnalogSVG($('svg-game-clock'), { h: state.target.h, m: state.target.m, style: state.clockStyle });
+
+          const choices = buildChoices(state.target, state.stepMinutes, 4, false);
+          $('answers-grid').style.gridTemplateColumns = '';
+          choices.forEach(function (opt) {
+            const dStr = formatDigital(opt.h, opt.m);
+            const pStr = timeToSpanishPhrase(opt.h, opt.m, false);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'hours-ans-btn';
+            btn.innerHTML = '<div style="font-family:monospace; font-size:1.5rem; font-weight:900; color:#0f172a;">' + dStr + '</div>' +
+                            '<div style="font-size:0.78rem; font-weight:800; color:#475569; margin-top:2px;">' + pStr + '</div>';
+            btn.onclick = function () {
+              finishLearningRound(dStr === digitalStr, btn, digitalStr + ' · «' + phrase + '»');
+            };
+            $('answers-grid').appendChild(btn);
+          });
+        }
+
+        if (state.mode === 'listen-and-pick') {
+          $('box-analog').classList.add('hidden-el');
+          $('q-title').textContent = '2. Escucha cómo se dice la hora y elige la correcta';
+          $('q-sub').textContent = 'Pulsa «Escuchar hora» para oírla de nuevo las veces que necesites.';
+          $('display-digital').textContent = '🔊 ??:??';
+          $('display-phrase').textContent = 'Escucha con atención...';
+          speakSpanish(phrase);
+
+          const choices = buildChoices(state.target, state.stepMinutes, 4, false);
+          $('answers-grid').style.gridTemplateColumns = '';
+          choices.forEach(function (opt) {
+            const dStr = formatDigital(opt.h, opt.m);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'hours-ans-btn';
+            btn.innerHTML = '<div style="font-family:monospace; font-size:1.55rem; font-weight:900; color:#0f172a;">' + dStr + '</div>';
+            btn.onclick = function () {
+              finishLearningRound(dStr === digitalStr, btn, 'Era «' + phrase + '» (' + digitalStr + ').');
+            };
+            $('answers-grid').appendChild(btn);
+          });
+        }
+
+        if (state.mode === 'set-clock') {
+          $('q-title').textContent = '3. Mueve las agujas para poner la hora pedida';
+          $('q-sub').textContent = 'Ajusta la aguja corta y el minutero hasta marcar ' + digitalStr + '.';
+          $('display-digital').textContent = digitalStr;
+          $('display-phrase').textContent = '«' + phrase + '»';
+          $('set-clock-controls').classList.remove('hidden-el');
+          renderAnalogSVG($('svg-game-clock'), { h: state.userClock.h, m: state.userClock.m, style: state.clockStyle });
+
+          $('answers-grid').style.gridTemplateColumns = '1fr';
+          const checkBtn = document.createElement('button');
+          checkBtn.type = 'button';
+          checkBtn.className = 'btn-primary';
+          checkBtn.textContent = '✅ Comprobar mi reloj';
+          checkBtn.onclick = function () {
+            const ok = (state.userClock.h % 12) === (state.target.h % 12) && state.userClock.m === state.target.m;
+            const userStr = formatDigital(state.userClock.h, state.userClock.m);
+            finishLearningRound(
+              ok,
+              checkBtn,
+              ok ? ('¡Clavado! Pusiste las ' + digitalStr + ' («' + phrase + '»).')
+                 : ('Pusiste ' + userStr + ', pero se pedían las ' + digitalStr + ' («' + phrase + '»).')
+            );
+          };
+          $('answers-grid').appendChild(checkBtn);
+        }
+
+        if (state.mode === 'time-math') {
+          const deltas = [15, 20, 30, 45, 60, -15, -20, -30];
+          const delta = deltas[Math.floor(Math.random() * deltas.length)];
+          const totalMins = (state.target.h * 60 + state.target.m + delta + 1440) % 1440;
+          const resultTime = { h: Math.floor(totalMins / 60), m: totalMins % 60 };
+          state.extraData = { delta: delta, resultTime: resultTime };
+
+          const isFuture = delta > 0;
+          const absMin = Math.abs(delta);
+          const story = isFuture
+            ? ('El entrenamiento empieza a las ' + digitalStr + ' y dura ' + absMin + ' minutos. ¿A qué hora termina?')
+            : ('Llegamos a las ' + digitalStr + ', pero salimos hace ' + absMin + ' minutos. ¿A qué hora salimos?');
+
+          $('q-title').textContent = '4. ' + story;
+          $('q-sub').textContent = 'Mira la hora inicial en el reloj y calcula el resultado.';
+          $('display-digital').textContent = digitalStr;
+          $('display-phrase').textContent = (isFuture ? '➕ Sumar ' : '➖ Restar ') + absMin + ' minutos';
+          renderAnalogSVG($('svg-game-clock'), { h: state.target.h, m: state.target.m, style: state.clockStyle });
+
+          const correctStr = formatDigital(resultTime.h, resultTime.m);
+          const choices = buildChoices(resultTime, 5, 4, false);
+          $('answers-grid').style.gridTemplateColumns = '';
+
+          choices.forEach(function (opt) {
+            const optStr = formatDigital(opt.h, opt.m);
+            const optPhrase = timeToSpanishPhrase(opt.h, opt.m, false);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'hours-ans-btn';
+            btn.innerHTML = '<div style="font-family:monospace; font-size:1.5rem; font-weight:900; color:#0f172a;">' + optStr + '</div>' +
+                            '<div style="font-size:0.78rem; font-weight:800; color:#475569; margin-top:2px;">' + optPhrase + '</div>';
+            btn.onclick = function () {
+              const resPhrase = timeToSpanishPhrase(resultTime.h, resultTime.m, false);
+              finishLearningRound(optStr === correctStr, btn, 'La respuesta correcta era ' + correctStr + ' («' + resPhrase + '»).');
+            };
+            $('answers-grid').appendChild(btn);
+          });
+        }
+
+        if (state.mode === 'am-pm-24h') {
+          $('box-analog').classList.add('hidden-el');
+          const fullPhrase = timeToSpanishPhrase(state.target.h, state.target.m, true);
+          const icon = state.target.h >= 6 && state.target.h < 12 ? '🌅 Mañana (AM)'
+                     : state.target.h >= 12 && state.target.h < 20 ? '☀️ Tarde (PM)'
+                     : '🌙 Noche (PM)';
+
+          $('scene-badge').classList.remove('hidden-el');
+          $('scene-badge').textContent = icon;
+          $('q-title').textContent = '5. ¿Cómo se escribe en reloj digital de 24 horas?';
+          $('q-sub').textContent = 'Fíjate si es por la mañana, por la tarde o por la noche.';
+          $('display-digital').textContent = '12h ⇄ 24h';
+          $('display-phrase').textContent = '«' + fullPhrase + '»';
+          $('display-extra-hint').textContent = 'Pista: Después de las 12:00 del mediodía se suman 12 horas (ej. 1 de la tarde = 13:00).';
+          speakSpanish(fullPhrase);
+
+          const oppositeH = (state.target.h + 12) % 24;
+          const rawChoices = [
+            { h: state.target.h, m: state.target.m },
+            { h: oppositeH, m: state.target.m },
+            { h: (state.target.h + 2) % 24, m: state.target.m },
+            { h: (oppositeH + 2) % 24, m: state.target.m }
+          ];
+          const uniqueMap = new Map();
+          rawChoices.forEach(function (item) {
+            uniqueMap.set(formatDigital(item.h, item.m), item);
+          });
+          const choices = shuffleArray(Array.from(uniqueMap.values()));
+
+          $('answers-grid').style.gridTemplateColumns = '';
+          choices.forEach(function (opt) {
+            const optStr = formatDigital(opt.h, opt.m);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'hours-ans-btn';
+            btn.innerHTML = '<div style="font-family:monospace; font-size:1.55rem; font-weight:900; color:#0f172a;">' + optStr + '</div>';
+            btn.onclick = function () {
+              finishLearningRound(optStr === digitalStr, btn, '«' + fullPhrase + '» en formato 24h es ' + digitalStr + '.');
+            };
+            $('answers-grid').appendChild(btn);
+          });
+        }
+      }
+
+      function finishLearningRound(isCorrect, clickedBtn, explanation) {
+        if (state.answered) return;
+        state.answered = true;
+
+        const targetToReveal = (state.mode === 'time-math' && state.extraData) ? state.extraData.resultTime : state.target;
+        const phrase = timeToSpanishPhrase(targetToReveal.h, targetToReveal.m, state.mode === 'am-pm-24h');
+        const dStr = formatDigital(targetToReveal.h, targetToReveal.m);
+
+        $('display-digital').textContent = dStr;
+        $('display-phrase').textContent = '«' + phrase + '»';
+
+        if (state.mode !== 'am-pm-24h') {
+          $('box-analog').classList.remove('hidden-el');
+          renderAnalogSVG($('svg-game-clock'), { h: targetToReveal.h, m: targetToReveal.m, style: state.clockStyle });
+        }
+
+        $('answers-grid').querySelectorAll('button').forEach(function (b) {
+          b.disabled = true;
+        });
+
+        const box = $('feedback-box');
+        box.style.display = 'block';
+        $('btn-next').style.display = 'flex';
+
+        if (isCorrect) {
+          addPointsToMainApp(15);
+          state.streak += 1;
+          if (clickedBtn) {
+            clickedBtn.style.backgroundColor = '#bbf7d0';
+            clickedBtn.style.borderColor = '#15803d';
+          }
+          box.className = 'feedback-box ok';
+          $('fb-title').textContent = '🎉 ¡Excelente! +15 puntos';
+          $('fb-text').textContent = explanation;
+          speakSpanish('¡Muy bien! ' + phrase);
+        } else {
+          state.streak = 0;
+          if (clickedBtn) {
+            clickedBtn.style.backgroundColor = '#fecdd3';
+            clickedBtn.style.borderColor = '#be123c';
+          }
+          box.className = 'feedback-box bad';
+          $('fb-title').textContent = '💡 ¡Casi! Repasamos';
+          $('fb-text').textContent = explanation;
+          speakSpanish(phrase);
+        }
+
+        updateHUD();
+      }
+
+      /* =====================================================================
+         5. MODO 6: PAREJAS CONTRARRELOJ
+         ===================================================================== */
+      function setupPairsMode() {
+        stopAllBackgroundTimers();
+        $('q-title').textContent = '6. Parejas Contrarreloj';
+        $('q-sub').textContent = 'Empareja cada reloj analógico con su hora digital antes de que llegue a 0.';
+
+        const items = buildChoices(randomTime(state.stepMinutes), state.stepMinutes, 4, true);
+        state.pairs.selectedLeft = null;
+        state.pairs.matchedCount = 0;
+        state.pairs.timeLeft = 45;
+        $('pairs-timer').textContent = '45';
+
+        const leftCol = $('pairs-left-col');
+        const rightCol = $('pairs-right-col');
+        leftCol.innerHTML = '';
+        rightCol.innerHTML = '';
+
+        const leftItems = shuffleArray(items);
+        const rightItems = shuffleArray(items);
+
+        leftItems.forEach(function (item, idx) {
+          const key = formatDigital(item.h, item.m);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('data-pair-key', key);
+          btn.className = 'pair-card-btn pair-left-btn';
+          btn.style.background = '#f8fafc';
+          btn.style.display = 'flex';
+          btn.style.justifyContent = 'center';
+          const svgId = 'pair-svg-' + idx;
+          btn.innerHTML = '<svg id="' + svgId + '" viewBox="-120 -120 240 240" style="width:105px; height:105px;"></svg>';
+          leftCol.appendChild(btn);
+          renderAnalogSVG($(svgId), { h: item.h, m: item.m, style: state.clockStyle });
+
+          btn.onclick = function () {
+            if (btn.disabled) return;
+            document.querySelectorAll('.pair-left-btn').forEach(function (b) {
+              b.classList.remove('selected');
+            });
+            btn.classList.add('selected');
+            state.pairs.selectedLeft = btn;
+          };
+        });
+
+        rightItems.forEach(function (item) {
+          const key = formatDigital(item.h, item.m);
+          const phrase = timeToSpanishPhrase(item.h, item.m, false);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('data-pair-key', key);
+          btn.className = 'pair-card-btn pair-right-btn';
+          btn.style.background = '#0f172a';
+          btn.style.color = '#ffffff';
+          btn.style.display = 'flex';
+          btn.style.alignItems = 'center';
+          btn.style.justifyContent = 'space-between';
+          btn.style.padding = '12px 14px';
+          btn.innerHTML = '<span style="font-family:monospace; font-size:1.35rem; font-weight:900; color:#34d399;">' + key + '</span>' +
+                          '<span style="font-size:0.78rem; font-weight:800; color:#fcd34d;">' + phrase + '</span>';
+          rightCol.appendChild(btn);
+
+          btn.onclick = function () {
+            if (btn.disabled || !state.pairs.selectedLeft) return;
+            const leftKey = state.pairs.selectedLeft.getAttribute('data-pair-key');
+            if (leftKey === key) {
+              state.pairs.selectedLeft.disabled = true;
+              state.pairs.selectedLeft.classList.remove('selected');
+              state.pairs.selectedLeft.classList.add('matched');
+              btn.disabled = true;
+              btn.style.opacity = '0.45';
+              state.pairs.selectedLeft = null;
+              state.pairs.matchedCount += 1;
+              speakSpanish(phrase);
+
+              if (state.pairs.matchedCount === 4) {
+                stopAllBackgroundTimers();
+                const bonus = 20 + state.pairs.timeLeft;
+                addPointsToMainApp(bonus);
+                state.streak += 1;
+                updateHUD();
+                const box = $('feedback-box');
+                box.style.display = 'block';
+                box.className = 'feedback-box ok';
+                $('fb-title').textContent = '⚡ ¡Tablero completado! +' + bonus + ' puntos';
+                $('fb-text').textContent = 'Has emparejado todos los relojes con ' + state.pairs.timeLeft + ' segundos de sobra.';
+                $('btn-next').style.display = 'flex';
+              }
+            } else {
+              btn.style.background = '#881337';
+              setTimeout(function () {
+                btn.style.background = '#0f172a';
+              }, 300);
+            }
+          };
+        });
+
+        state.pairs.timerId = setInterval(function () {
+          state.pairs.timeLeft -= 1;
+          $('pairs-timer').textContent = String(Math.max(0, state.pairs.timeLeft));
+          if (state.pairs.timeLeft <= 0) {
+            stopAllBackgroundTimers();
+            state.streak = 0;
+            updateHUD();
+            document.querySelectorAll('.pair-left-btn, .pair-right-btn').forEach(function (b) {
+              b.disabled = true;
+            });
+            const box = $('feedback-box');
+            box.style.display = 'block';
+            box.className = 'feedback-box bad';
+            $('fb-title').textContent = '⏰ ¡Se acabó el tiempo!';
+            $('fb-text').textContent = 'Pulsa «Siguiente reto» para intentarlo con un nuevo tablero.';
+            $('btn-next').style.display = 'flex';
+          }
+        }, 1000);
+      }
+
+      /* =====================================================================
+         6. MODO 7: ¡PARA EL SEGUNDERO!
+         ===================================================================== */
+      function initStopSecondGame() {
+        stopAllBackgroundTimers();
+        const speedVal = $('select-stop-speed').value;
+        state.stopGame.blindMode = speedVal === 'blind';
+        state.stopGame.speed = speedVal === 'blind' ? 1.4 : parseFloat(speedVal);
+
+        state.stopGame.targetSec = Math.floor(Math.random() * 52) + 4;
+        state.stopGame.currentSec = 0;
+        state.stopGame.running = true;
+        state.stopGame.startTime = performance.now();
+
+        $('stop-target-banner').textContent = '¡Páralo en el segundo ' + state.stopGame.targetSec + '!';
+        $('stop-result-card').classList.add('hidden-el');
+        $('btn-stop-action').disabled = false;
+        $('stop-hint-sub').textContent = state.stopGame.blindMode
+          ? '🙈 Modo a ciegas: ¡El contador desaparecerá a los 3 segundos, cuenta mentalmente!'
+          : 'Observa la aguja roja acercarse al punto rojo del segundo ' + state.stopGame.targetSec;
+
+        speakSpanish('Páralo en el segundo ' + state.stopGame.targetSec);
+
+        function tickStopGame(now) {
+          if (!state.stopGame.running) return;
+          const elapsedSec = ((now - state.stopGame.startTime) / 1000) * state.stopGame.speed;
+          const loopedSec = elapsedSec % 60;
+          state.stopGame.currentSec = loopedSec;
+
+          if (state.stopGame.blindMode && elapsedSec > 3.2) {
+            $('stop-digital-readout').textContent = '??.??s';
+            renderAnalogSVG($('svg-stop-clock'), {
+              s: null,
+              onlySecondHand: true,
+              highlightSecTarget: state.stopGame.targetSec
+            });
+          } else {
+            $('stop-digital-readout').textContent = loopedSec.toFixed(2).padStart(5, '0') + 's';
+            renderAnalogSVG($('svg-stop-clock'), {
+              s: loopedSec,
+              onlySecondHand: true,
+              highlightSecTarget: state.stopGame.targetSec
+            });
+          }
+
+          state.stopGame.rafId = requestAnimationFrame(tickStopGame);
+        }
+
+        state.stopGame.rafId = requestAnimationFrame(tickStopGame);
+      }
+
+      function handleStopButtonClick() {
+        if (!state.stopGame.running) return;
+        state.stopGame.running = false;
+        if (state.stopGame.rafId) {
+          cancelAnimationFrame(state.stopGame.rafId);
+          state.stopGame.rafId = null;
+        }
+
+        const stopped = state.stopGame.currentSec;
+        const target = state.stopGame.targetSec;
+
+        $('stop-digital-readout').textContent = stopped.toFixed(2).padStart(5, '0') + 's';
+        renderAnalogSVG($('svg-stop-clock'), {
+          s: stopped,
+          onlySecondHand: true,
+          highlightSecTarget: target
+        });
+
+        let diff = Math.abs(stopped - target);
+        if (diff > 30) diff = 60 - diff;
+
+        const card = $('stop-result-card');
+        card.classList.remove('hidden-el');
+        $('btn-stop-action').disabled = true;
+
+        if (diff <= 0.25) {
+          addPointsToMainApp(50);
+          state.streak += 1;
+          card.style.background = '#dcfce7';
+          card.style.borderColor = '#16a34a';
+          card.style.color = '#14532d';
+          $('stop-result-title').textContent = '🏆 ¡¡CLAVADO ABSOLUTO!! +50 pts';
+          $('stop-result-detail').textContent = 'Lo paraste en ' + stopped.toFixed(2) + 's (objetivo: ' + target + 's). ¡Reflejos de oro!';
+          speakSpanish('¡Clavado! Increíble');
+        } else if (diff <= 1.0) {
+          addPointsToMainApp(25);
+          state.streak += 1;
+          card.style.background = '#e0f2fe';
+          card.style.borderColor = '#0284c7';
+          card.style.color = '#0c4a6e';
+          $('stop-result-title').textContent = '🎯 ¡Súper cerca! +25 pts';
+          $('stop-result-detail').textContent = 'Lo paraste en ' + stopped.toFixed(2) + 's (diferencia de solo ' + diff.toFixed(2) + ' segundos).';
+          speakSpanish('¡Muy cerca!');
+        } else if (diff <= 2.5) {
+          addPointsToMainApp(10);
+          card.style.background = '#fef3c7';
+          card.style.borderColor = '#d97706';
+          card.style.color = '#78350f';
+          $('stop-result-title').textContent = '👍 ¡Buen intento! +10 pts';
+          $('stop-result-detail').textContent = 'Lo paraste en ' + stopped.toFixed(2) + 's (objetivo: ' + target + 's).';
+        } else {
+          state.streak = 0;
+          card.style.background = '#ffe4e6';
+          card.style.borderColor = '#e11d48';
+          card.style.color = '#881337';
+          $('stop-result-title').textContent = '😅 ¡Se escapó por ' + diff.toFixed(1) + 's!';
+          $('stop-result-detail').textContent = 'Lo paraste en ' + stopped.toFixed(2) + 's y el objetivo era ' + target + 's.';
+        }
+
+        updateHUD();
+      }
+
+      /* =====================================================================
+         7. MODO 8: MI RELOJ EN VIVO
+         ===================================================================== */
+      function updateLiveClockUI() {
+        const now = new Date();
+        const h = now.getHours();
+        const m = now.getMinutes();
+        const s = now.getSeconds();
+
+        const digitalFull = pad2(h) + ':' + pad2(m) + ':' + pad2(s);
+        const spokenFull = 'Son ' + timeToSpanishPhrase(h, m, true).toLowerCase();
+
+        if ($('home-live-digital')) {
+          $('home-live-digital').textContent = digitalFull;
+          $('home-live-phrase').textContent = spokenFull;
+        }
+
+        if (state.screen === 'play' && state.mode === 'live-clock') {
+          $('live-digital-big').textContent = digitalFull;
+          $('live-spoken-big').textContent = spokenFull;
+
+          const dateOpts = { weekday: 'long', day: 'numeric', month: 'long' };
+          const dateStr = now.toLocaleDateString('es-ES', dateOpts);
+          $('live-date-label').textContent = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+
+          const minsLeft = 60 - m;
+          const nextH = (h + 1) % 24;
+          $('live-next-hour-info').textContent = 'Faltan ' + minsLeft + ' min para las ' + pad2(nextH) + ':00';
+
+          const dayPct = (((h * 3600 + m * 60 + s) / 86400) * 100).toFixed(1);
+          $('live-day-progress').textContent = dayPct + '% completado';
+
+          renderAnalogSVG($('svg-live-clock'), {
+            h: h,
+            m: m,
+            s: s,
+            style: state.liveStyle
+          });
+        }
+      }
+
+      function generateLiveClockQuiz() {
+        const now = new Date();
+        const h = now.getHours();
+        const m = now.getMinutes();
+        const addOptions = [10, 15, 20, 30, 45];
+        const addMin = addOptions[Math.floor(Math.random() * addOptions.length)];
+
+        const futureTotal = (h * 60 + m + addMin) % 1440;
+        const fh = Math.floor(futureTotal / 60);
+        const fm = futureTotal % 60;
+        const correctStr = formatDigital(fh, fm);
+        state.liveQuizAnswer = correctStr;
+
+        $('live-quiz-question').textContent =
+          'Si ahora son las ' + formatDigital(h, m) + ', ¿qué hora será dentro de ' + addMin + ' minutos?';
+        $('live-quiz-feedback').classList.add('hidden-el');
+
+        const pool = new Set([correctStr]);
+        while (pool.size < 4) {
+          const offset = (Math.floor(Math.random() * 7) - 3) * 5;
+          const candTotal = (futureTotal + offset + 1440) % 1440;
+          pool.add(formatDigital(Math.floor(candTotal / 60), candTotal % 60));
+        }
+
+        const container = $('live-quiz-options');
+        container.innerHTML = '';
+        shuffleArray(Array.from(pool)).forEach(function (optStr) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mode-btn';
+          btn.style.fontFamily = 'monospace';
+          btn.style.fontSize = '1.05rem';
+          btn.style.padding = '10px';
+          btn.textContent = optStr;
+          btn.onclick = function () {
+            const fb = $('live-quiz-feedback');
+            fb.classList.remove('hidden-el');
+            if (optStr === state.liveQuizAnswer) {
+              addPointsToMainApp(15);
+              state.streak += 1;
+              updateHUD();
+              btn.style.backgroundColor = '#bbf7d0';
+              fb.style.color = '#15803d';
+              fb.textContent = '🎉 ¡Correcto! Dentro de ' + addMin + ' minutos serán las ' + correctStr + '.';
+              speakSpanish('¡Muy bien! Serán las ' + timeToSpanishPhrase(fh, fm, false));
+            } else {
+              state.streak = 0;
+              updateHUD();
+              btn.style.backgroundColor = '#fecdd3';
+              fb.style.color = '#be123c';
+              fb.textContent = '💡 Casi: si sumas ' + addMin + ' min a las ' + formatDigital(h, m) + ', serán las ' + correctStr + '.';
+            }
+          };
+          container.appendChild(btn);
+        });
+      }
+
+      /* =====================================================================
+         8. EVENTOS DE INTERFAZ Y NAVEGACIÓN DE REGRESO A index.html
+         ===================================================================== */
+      $('btn-back-main-app').addEventListener('click', function () {
+        stopAllBackgroundTimers();
+        window.location.href = '../index.html';
+      });
+
+      $('nav-hours-home').addEventListener('click', goHoursHome);
+      $('nav-hours-play').addEventListener('click', function () {
+        if (state.mode === 'stop-second' || state.mode === 'live-clock') {
+          openMode('analog-to-digital');
+        } else {
+          openMode(state.mode);
+        }
+      });
+      $('nav-hours-stop').addEventListener('click', function () {
+        openMode('stop-second');
+      });
+      $('nav-hours-live').addEventListener('click', function () {
+        openMode('live-clock');
+      });
+
+      $('btn-voice-toggle').addEventListener('click', function () {
+        state.voiceEnabled = !state.voiceEnabled;
+        if (!state.voiceEnabled && 'speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+        updateHUD();
+      });
+
+      document.querySelectorAll('[data-open-mode]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openMode(btn.getAttribute('data-open-mode'));
+        });
+      });
+
+      document.querySelectorAll('[data-tab-mode]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openMode(btn.getAttribute('data-tab-mode'));
+        });
+      });
+
+      $('btn-home-speak-live').addEventListener('click', function () {
+        const now = new Date();
+        speakSpanish('Son ' + timeToSpanishPhrase(now.getHours(), now.getMinutes(), true).toLowerCase());
+      });
+
+      $('select-style').addEventListener('change', function (e) {
+        state.clockStyle = e.target.value;
+        if (state.clockStyle === 'crazy') generateCrazyClockMap();
+        if (state.mode === 'pairs-race') {
+          setupPairsMode();
+        } else {
+          const t = (state.mode === 'set-clock' && !state.answered) ? state.userClock : state.target;
+          renderAnalogSVG($('svg-game-clock'), { h: t.h, m: t.m, style: state.clockStyle });
+        }
+      });
+
+      $('select-step').addEventListener('change', function (e) {
+        state.stepMinutes = parseInt(e.target.value, 10);
+        startLearningRound();
+      });
+
+      $('btn-speak-target').addEventListener('click', function () {
+        const includeP = state.mode === 'am-pm-24h';
+        speakSpanish(timeToSpanishPhrase(state.target.h, state.target.m, includeP));
+      });
+
+      $('btn-next').addEventListener('click', startLearningRound);
+
+      // Controles manuales Modo 3 (Pon la Hora)
+      $('btn-h-plus').addEventListener('click', function () {
+        if (state.answered) return;
+        state.userClock.h = (state.userClock.h + 1) % 24;
+        renderAnalogSVG($('svg-game-clock'), { h: state.userClock.h, m: state.userClock.m, style: state.clockStyle });
+      });
+
+      $('btn-h-minus').addEventListener('click', function () {
+        if (state.answered) return;
+        state.userClock.h = (state.userClock.h + 23) % 24;
+        renderAnalogSVG($('svg-game-clock'), { h: state.userClock.h, m: state.userClock.m, style: state.clockStyle });
+      });
+
+      $('btn-m-plus').addEventListener('click', function () {
+        if (state.answered) return;
+        state.userClock.m = (state.userClock.m + state.stepMinutes) % 60;
+        renderAnalogSVG($('svg-game-clock'), { h: state.userClock.h, m: state.userClock.m, style: state.clockStyle });
+      });
+
+      $('btn-m-minus').addEventListener('click', function () {
+        if (state.answered) return;
+        state.userClock.m = (state.userClock.m - state.stepMinutes + 60) % 60;
+        renderAnalogSVG($('svg-game-clock'), { h: state.userClock.h, m: state.userClock.m, style: state.clockStyle });
+      });
+
+      $('btn-m1-plus').addEventListener('click', function () {
+        if (state.answered) return;
+        state.userClock.m = (state.userClock.m + 1) % 60;
+        renderAnalogSVG($('svg-game-clock'), { h: state.userClock.h, m: state.userClock.m, style: state.clockStyle });
+      });
+
+      $('btn-m1-minus').addEventListener('click', function () {
+        if (state.answered) return;
+        state.userClock.m = (state.userClock.m + 59) % 60;
+        renderAnalogSVG($('svg-game-clock'), { h: state.userClock.h, m: state.userClock.m, style: state.clockStyle });
+      });
+
+      // Eventos Modo 7: ¡Para el Segundero!
+      $('btn-stop-action').addEventListener('click', handleStopButtonClick);
+      $('btn-stop-again').addEventListener('click', initStopSecondGame);
+      $('select-stop-speed').addEventListener('change', initStopSecondGame);
+
+      // Eventos Modo 8: Mi Reloj en Vivo
+      $('select-live-style').addEventListener('change', function (e) {
+        state.liveStyle = e.target.value;
+        updateLiveClockUI();
+      });
+
+      $('btn-live-speak').addEventListener('click', function () {
+        const now = new Date();
+        speakSpanish('Son ' + timeToSpanishPhrase(now.getHours(), now.getMinutes(), true).toLowerCase());
+      });
+
+      $('btn-live-new-quiz').addEventListener('click', generateLiveClockQuiz);
+
+      // Inicialización
+      syncScoreWithMainApp();
+      updateHUD();
+      updateLiveClockUI();
+      state.liveIntervalId = setInterval(updateLiveClockUI, 1000);
+    })();
+  </script>
+</body>
+</html>
