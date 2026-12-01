@@ -2,6 +2,8 @@
    MOTOR CENTRAL DE LA APLICACIÓN (app.js) · 4º PRIMARIA (ALICANTE / CV)
    - Conecta automáticamente todos los archivos de la carpeta asignaturas/
    - Gestiona puntos, medallas, tablas (1 al 12), modos de repaso y modales.
+   - Soporta preguntas de elección ('choice'), numéricas ('numeric') y de
+     escribir/rellenar ('fill' con palabra y tipo: aguda, llana o esdrújula).
    ========================================================================= */
 document.addEventListener('DOMContentLoaded', function () {
   const STORAGE_KEY = 'aprende_jugando_4primaria_modular_v1';
@@ -35,7 +37,10 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!mod) return null;
 
     if (typeof mod.generateQuestion === 'function') {
-      return mod.generateQuestion(state);
+      const filterPayload = subjId === 'lengua'
+        ? (state.lenguaTopicFilter || state.valenciaStudyCat || 'all')
+        : state;
+      return mod.generateQuestion(filterPayload);
     }
 
     const list = mod.questions || [];
@@ -89,6 +94,7 @@ document.addEventListener('DOMContentLoaded', function () {
     valenciaViewType: 'quiz',
     studySubjectId: 'valencia',
     valenciaStudyCat: 'accentuacio',
+    lenguaTopicFilter: 'all',
     hideValenciaResults: false,
     revealedValenciaCells: {},
     selectedVideoSection: null,
@@ -409,6 +415,7 @@ document.addEventListener('DOMContentLoaded', function () {
       valBar.style.display = 'none';
       genBar.style.display = 'none';
     }
+    renderLenguaTopicBar(mode === 'subject' && state.currentSubject === 'lengua');
 
     const list = [];
     const allSubjIds = SUBJECTS.map(function (s) { return s.id; });
@@ -455,6 +462,93 @@ document.addEventListener('DOMContentLoaded', function () {
     return 1;
   }
 
+  function ensureFillContainer(optGrid) {
+    let fillBox = document.getElementById('play-fill-area');
+    if (!fillBox) {
+      fillBox = document.createElement('div');
+      fillBox.id = 'play-fill-area';
+      fillBox.style.display = 'none';
+      fillBox.style.flexDirection = 'column';
+      fillBox.style.gap = '10px';
+      fillBox.style.marginTop = '8px';
+      fillBox.innerHTML =
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' +
+          '<input id="play-fill-word-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" ' +
+            'style="flex:1 1 180px;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:15px;background:#ffffff;color:#0f172a;" />' +
+          '<input id="play-fill-type-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" ' +
+            'style="flex:1 1 180px;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:15px;background:#ffffff;color:#0f172a;" />' +
+          '<button type="button" id="play-fill-submit-btn" class="mode-btn active-green" ' +
+            'style="padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer;">Comprobar</button>' +
+        '</div>';
+      optGrid.parentNode.insertBefore(fillBox, optGrid.nextSibling);
+
+      const submitBtn = document.getElementById('play-fill-submit-btn');
+      const wordInp = document.getElementById('play-fill-word-input');
+      const typeInp = document.getElementById('play-fill-type-input');
+
+      submitBtn.addEventListener('click', function () {
+        evaluateFillAnswer();
+      });
+
+      [wordInp, typeInp].forEach(function (inp) {
+        inp.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter') {
+            ev.preventDefault();
+            if (!state.answered) {
+              evaluateFillAnswer();
+            } else {
+              const nextBtn = document.getElementById('btn-play-next');
+              if (nextBtn) nextBtn.click();
+            }
+          }
+        });
+      });
+    }
+    return fillBox;
+  }
+
+  function evaluateFillAnswer() {
+    if (state.answered) return;
+    const q = state.questions[state.qIndex];
+    if (!q || q.type !== 'fill') return;
+
+    const wordInp = document.getElementById('play-fill-word-input');
+    const typeInp = document.getElementById('play-fill-type-input');
+    const submitBtn = document.getElementById('play-fill-submit-btn');
+
+    const userWord = wordInp ? wordInp.value.trim() : '';
+    const userType = typeInp ? typeInp.value.trim() : '';
+
+    const needsWord = Array.isArray(q.acceptWords) && q.acceptWords.length > 0;
+    const needsType = Array.isArray(q.acceptTypes) && q.acceptTypes.length > 0;
+
+    if ((needsWord && !userWord) || (needsType && !userType)) {
+      showToast('✍️ Escribe la respuesta antes de comprobar');
+      return;
+    }
+
+    state.answered = true;
+    if (wordInp) wordInp.disabled = true;
+    if (typeInp) typeInp.disabled = true;
+    if (submitBtn) submitBtn.disabled = true;
+
+    const mod = MODULES[q.subject];
+    let isCorrect = false;
+    if (mod && typeof mod.checkFillAnswer === 'function') {
+      const res = mod.checkFillAnswer(q, userWord, userType);
+      isCorrect = !!(res && res.correct);
+    } else {
+      const norm = function (v) {
+        return String(v || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      };
+      const wOk = !needsWord || q.acceptWords.map(norm).includes(norm(userWord));
+      const tOk = !needsType || q.acceptTypes.map(norm).includes(norm(userType));
+      isCorrect = wOk && tOk;
+    }
+
+    completeQuestionStep(isCorrect, q, q.answer || q.ok || '');
+  }
+
   function renderCurrentQuestion() {
     const total = state.questions.length;
     const q = state.questions[state.qIndex];
@@ -492,16 +586,54 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const numArea = document.getElementById('play-numeric-area');
     const optGrid = document.getElementById('play-options-grid');
+    const fillArea = ensureFillContainer(optGrid);
 
     if (q.type === 'numeric') {
       numArea.classList.add('visible');
       optGrid.style.display = 'none';
+      fillArea.style.display = 'none';
       document.getElementById('play-math-expr').textContent = q.expr;
       const ansEl = document.getElementById('play-math-ans');
       ansEl.className = 'math-answer-box empty';
       ansEl.textContent = '?';
+    } else if (q.type === 'fill') {
+      numArea.classList.remove('visible');
+      optGrid.style.display = 'none';
+      fillArea.style.display = 'flex';
+
+      const wordInp = document.getElementById('play-fill-word-input');
+      const typeInp = document.getElementById('play-fill-type-input');
+      const submitBtn = document.getElementById('play-fill-submit-btn');
+
+      const needsWord = Array.isArray(q.acceptWords) && q.acceptWords.length > 0;
+      const needsType = Array.isArray(q.acceptTypes) && q.acceptTypes.length > 0;
+
+      if (wordInp) {
+        wordInp.value = '';
+        wordInp.disabled = false;
+        wordInp.placeholder = q.placeholderWord || 'Escribe aquí';
+        wordInp.style.display = needsWord || !needsType ? 'block' : 'none';
+      }
+      if (typeInp) {
+        typeInp.value = '';
+        typeInp.disabled = false;
+        typeInp.placeholder = q.placeholderType || 'aguda, llana o esdrújula';
+        typeInp.style.display = needsType ? 'block' : 'none';
+      }
+      if (submitBtn) {
+        submitBtn.disabled = false;
+      }
+      if (q.prompt && !q.q.includes('"' + q.prompt + '"')) {
+        document.getElementById('play-question').textContent = q.q + '  [' + q.prompt + ']';
+      }
+      if (wordInp && wordInp.style.display !== 'none') {
+        setTimeout(function () { wordInp.focus(); }, 30);
+      } else if (typeInp && typeInp.style.display !== 'none') {
+        setTimeout(function () { typeInp.focus(); }, 30);
+      }
     } else {
       numArea.classList.remove('visible');
+      fillArea.style.display = 'none';
       optGrid.style.display = 'grid';
       const letters = ['A', 'B', 'C', 'D'];
       optGrid.innerHTML = q.options.map(function (opt, idx) {
@@ -830,6 +962,30 @@ document.addEventListener('DOMContentLoaded', function () {
     const currentCat = blocks[state.valenciaStudyCat] || blocks[keys[0]];
     document.getElementById('valencia-study-title').textContent = currentCat.title;
 
+    let guideBox = document.getElementById('subject-study-guide-box');
+    const rowsContainer = document.getElementById('valencia-study-rows');
+    if (!guideBox && rowsContainer && rowsContainer.parentNode) {
+      guideBox = document.createElement('div');
+      guideBox.id = 'subject-study-guide-box';
+      guideBox.style.marginBottom = '12px';
+      guideBox.style.padding = '10px 12px';
+      guideBox.style.borderRadius = '12px';
+      guideBox.style.background = '#f8fafc';
+      guideBox.style.border = '1px solid #e2e8f0';
+      rowsContainer.parentNode.insertBefore(guideBox, rowsContainer);
+    }
+    if (guideBox) {
+      if (currentCat && currentCat.guide && currentCat.guide.svg) {
+        guideBox.style.display = 'block';
+        guideBox.innerHTML =
+          (currentCat.guide.caption ? '<div style="font-size:12px;font-weight:700;color:#334155;margin-bottom:6px;">' + currentCat.guide.caption + '</div>' : '') +
+          currentCat.guide.svg;
+      } else {
+        guideBox.style.display = 'none';
+        guideBox.innerHTML = '';
+      }
+    }
+
     const rowsEl = document.getElementById('valencia-study-rows');
     rowsEl.innerHTML = currentCat.items.map(function (item, idx) {
       const isHidden = state.hideValenciaResults && !state.revealedValenciaCells[idx];
@@ -850,6 +1006,48 @@ document.addEventListener('DOMContentLoaded', function () {
         const rIdx = parseInt(rb.getAttribute('data-vrow'), 10);
         state.revealedValenciaCells[rIdx] = !state.revealedValenciaCells[rIdx];
         renderSubjectStudyView();
+      });
+    });
+  }
+
+  function renderLenguaTopicBar(show) {
+    const genBar = document.getElementById('subject-study-toolbar');
+    if (!genBar) return;
+    let bar = document.getElementById('lengua-topics-bar');
+    const mod = MODULES.lengua;
+    if (!show || !mod || !Array.isArray(mod.topicOptions)) {
+      if (bar) bar.style.display = 'none';
+      return;
+    }
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'lengua-topics-bar';
+      bar.style.display = 'flex';
+      bar.style.flexWrap = 'wrap';
+      bar.style.gap = '6px';
+      bar.style.marginTop = '8px';
+      bar.style.width = '100%';
+      genBar.parentNode.insertBefore(bar, genBar.nextSibling);
+    }
+    bar.style.display = 'flex';
+    const allOpts = [{ id: 'all', label: '🎲 Todos los temas' }].concat(mod.topicOptions);
+    bar.innerHTML = allOpts.map(function (opt) {
+      const active = state.lenguaTopicFilter === opt.id;
+      return (
+        '<button type="button" class="pill-btn' + (active ? ' active' : '') + '" data-ltopic="' + opt.id + '">' +
+          opt.label +
+        '</button>'
+      );
+    }).join('');
+
+    bar.querySelectorAll('[data-ltopic]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const chosen = btn.getAttribute('data-ltopic') || 'all';
+        state.lenguaTopicFilter = chosen;
+        if (typeof mod.startTopicPractice === 'function') {
+          mod.startTopicPractice(chosen);
+        }
+        startRound('subject', 'lengua');
       });
     });
   }
@@ -1275,7 +1473,7 @@ document.addEventListener('DOMContentLoaded', function () {
       stage.style.display = 'none';
       stage.innerHTML = '';
     }
-    if (subtitle) subtitle.textContent = 'Elige uno de los 10 minijuegos de 4º de Primaria y suma puntos';
+    if (subtitle) subtitle.textContent = 'Elige uno de los minijuegos de 4º de Primaria y suma puntos';
 
     if (!menuGrid) return;
     menuGrid.style.display = 'grid';
